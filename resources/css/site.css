@@ -1,0 +1,254 @@
+@theme inline {
+    --color-ink: var(--ink);
+    --color-surface-alt: var(--surface-alt);
+    --color-primary-hover: var(--primary-hover);
+    --color-highlight: var(--highlight);
+    --color-whatsapp: var(--whatsapp);
+    --color-hero-bg: var(--hero-bg);
+    --color-hero-foreground: var(--hero-foreground);
+    --color-hero-muted: var(--hero-muted);
+}
+
+.public-site {
+    --wall: var(--brand-charcoal);
+    --wall-dark: color-mix(in srgb, var(--brand-charcoal) 95%, black);
+    --wall-light: color-mix(in srgb, var(--brand-orange) 24%, transparent);
+    --frame: color-mix(in srgb, var(--brand-charcoal) 80%, var(--brand-orange));
+    --radius: 0.5rem;
+    --ink: var(--brand-charcoal);
+    --surface-alt: var(--secondary);
+    --primary-hover: color-mix(
+        in srgb,
+        var(--brand-rust) 78%,
+        var(--brand-charcoal)
+    );
+    --highlight: var(--brand-rust);
+    --whatsapp: var(--brand-rust);
+    --hero-bg: var(--brand-charcoal);
+    --hero-foreground: var(--brand-white);
+    --hero-muted: color-mix(
+        in srgb,
+        var(--brand-white) 85%,
+        var(--brand-charcoal)
+    );
+    --hero-overlay: linear-gradient(
+        100deg,
+        color-mix(in srgb, var(--hero-bg) 96%, transparent) 0%,
+        color-mix(in srgb, var(--hero-bg) 85%, transparent) 45%,
+        color-mix(in srgb, var(--hero-bg) 25%, transparent) 100%
+    );
+    --hero-glow: radial-gradient(
+        60% 60% at 15% 85%,
+        color-mix(in srgb, var(--brand-orange) 32%, transparent),
+        transparent 70%
+    );
+}
+
+.public-site .site-hero {
+    --highlight: var(--brand-amber);
+}
+
+@layer base {
+    .public-site * {
+        border-color: var(--border);
+    }
+    html:has(.public-site) {
+        scroll-behavior: smooth;
+    }
+    .public-site {
+        background-color: var(--background);
+        color: var(--foreground);
+        font-family: var(--brand-font);
+        -webkit-font-smoothing: antialiased;
+    }
+    .public-site :is(h1, h2, h3, h4) {
+        color: var(--ink);
+        letter-spacing: -0.015em;
+    }
+    .public-site :focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html:has(.public-site) {
+            scroll-behavior: auto;
+        }
+        .public-site *,
+        .public-site *::before,
+        .public-site *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+}
+
+@utility container-page {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    @media (min-width: 768px) {
+        padding-inline: 2rem;
+    }
+}
+@utility eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.02em;
+}
+
+@keyframes hero-zoom {
+    from {
+        transform: scale(1.02);
+    }
+    to {
+        transform: scale(1.12);
+    }
+}
+@keyframes hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+        filter: blur(6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}
+@keyframes hero-line {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+@keyframes hero-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-14px);
+    }
+}
+@keyframes hero-progress {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+@utility hero-overlay {
+    background: var(--hero-overlay);
+}
+@utility hero-glow {
+    background: var(--hero-glow);
+}
+@utility animate-hero-zoom {
+    animation: hero-zoom 20s ease-out forwards;
+}
+@utility animate-hero-rise {
+    animation: hero-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@utility animate-hero-line {
+    animation: hero-line 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both;
+    transform-origin: left;
+}
+@utility animate-hero-float {
+    animation: hero-float 6s ease-in-out infinite;
+}
+@utility animate-hero-progress {
+    animation: hero-progress 6s linear forwards;
+    transform-origin: left;
+}
+@media (prefers-reduced-motion: reduce) {
+    .animate-hero-zoom,
+    .animate-hero-rise,
+    .animate-hero-line,
+    .animate-hero-float,
+    .animate-hero-progress {
+        animation: none !important;
+    }
+}
+
+@keyframes page-dive {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(2.6);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(3.2);
+    }
+}
+@keyframes page-zoom-out {
+    0% {
+        opacity: 1;
+        transform: scale(3.2);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+}
+@keyframes cert-open {
+    from {
+        opacity: 0;
+        transform: scale(0.35);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@keyframes cert-sway {
+    0%,
+    100% {
+        transform: rotate(-1.2deg);
+    }
+    50% {
+        transform: rotate(1.2deg);
+    }
+}
+@utility animate-page-dive {
+    animation: page-dive 0.9s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+@utility animate-page-zoom-out {
+    animation: page-zoom-out 0.9s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+@utility animate-cert-open {
+    animation: cert-open 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@utility animate-cert-sway {
+    animation: cert-sway 7s ease-in-out infinite;
+    transform-origin: 50% 0;
+}
+@utility cert-wall {
+    background:
+        radial-gradient(ellipse at 50% 0%, var(--wall-light), transparent 65%),
+        repeating-linear-gradient(
+            90deg,
+            var(--wall) 0 2px,
+            var(--wall-dark) 2px 120px
+        ),
+        var(--wall);
+}
+@media (prefers-reduced-motion: reduce) {
+    .animate-cert-open,
+    .animate-cert-sway {
+        animation: none !important;
+    }
+}

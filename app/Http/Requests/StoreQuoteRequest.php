@@ -1,0 +1,63 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\File;
+use Illuminate\Validation\Rule;
+
+class StoreQuoteRequest extends FormRequest
+{
+    /**
+     * @return array<string, array<mixed>>
+     */
+    public function rules(): array
+    {
+        if ($this->filled('website')) {
+            return [];
+        }
+
+        $productIds = array_keys(File::json(resource_path('js/data/product-slugs.json')));
+
+        return [
+            'company' => ['required', 'string', 'max:200'],
+            'contact' => ['required', 'string', 'max:200'],
+            'email' => ['required', 'email', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:50'],
+            'country' => ['nullable', 'string', 'max:100'],
+            'products' => ['required', 'list', 'max:6'],
+            'products.*' => ['required', 'string', 'distinct', Rule::in([...$productIds, 'other'])],
+            'quantity' => ['nullable', 'string', 'max:20', 'regex:/^\d+(?:[.,]\d+)?$/', 'not_regex:/^0+(?:[.,]0+)?$/'],
+            'unit' => ['required', Rule::in(['kg', 'tonne'])],
+            'delivery' => ['nullable', 'string', 'max:500'],
+            'message' => ['nullable', 'string', 'max:3000'],
+            'consent' => ['required', 'accepted'],
+            'language' => ['required', Rule::in(['en', 'tr'])],
+            'sourceProduct' => ['nullable', Rule::in($productIds)],
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'required' => 'required',
+            'company.max' => 'tooLong',
+            'contact.max' => 'tooLong',
+            'email.email' => 'email',
+            'email.max' => 'tooLong',
+            'phone.max' => 'tooLong',
+            'country.max' => 'tooLong',
+            'products.required' => 'products',
+            'products.*.in' => 'products',
+            'quantity.max' => 'tooLong',
+            'quantity.regex' => 'number',
+            'quantity.not_regex' => 'number',
+            'delivery.max' => 'tooLong',
+            'message.max' => 'tooLong',
+            'consent.accepted' => 'consent',
+        ];
+    }
+}

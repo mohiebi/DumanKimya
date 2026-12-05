@@ -1,0 +1,367 @@
+import { useHttp } from '@inertiajs/react';
+import { CheckCircle2 } from 'lucide-react';
+import type { FormEvent, ReactNode } from 'react';
+import { useState } from 'react';
+import { Button } from '@/components/site/ui/button';
+import { Textarea } from '@/components/site/ui/textarea';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { PRODUCTS } from '@/data/products';
+import type { ProductId } from '@/data/products';
+import { useLang } from '@/i18n/use-lang';
+import { cn } from '@/lib/utils';
+import { store } from '@/routes/quote-requests';
+
+type ProductOption = ProductId | 'other';
+type ErrorKey = keyof ReturnType<typeof useLang>['d']['form']['errors'];
+
+const fields = [
+    { name: 'company', autoComplete: 'organization', required: true },
+    { name: 'contact', autoComplete: 'name', required: true },
+    { name: 'email', autoComplete: 'email', type: 'email', required: true },
+    { name: 'phone', autoComplete: 'tel', type: 'tel' },
+    { name: 'country', autoComplete: 'country-name' },
+] as const satisfies readonly {
+    name: string;
+    autoComplete: string;
+    type?: string;
+    required?: boolean;
+}[];
+
+export function QuoteForm({ preselect }: { preselect?: ProductId }) {
+    const { lang, d } = useLang();
+    const f = d.form;
+    const [serverError, setServerError] = useState<ErrorKey | null>(null);
+    const form = useHttp({
+        company: '',
+        contact: '',
+        email: '',
+        phone: '',
+        country: '',
+        quantity: '',
+        unit: 'tonne',
+        products: preselect
+            ? ([preselect] as ProductOption[])
+            : ([] as ProductOption[]),
+        delivery: '',
+        message: '',
+        consent: false,
+        website: '',
+        language: lang,
+        sourceProduct: preselect,
+    });
+
+    function errorMessage(message: string | undefined) {
+        return message
+            ? f.errors[
+                  Object.hasOwn(f.errors, message)
+                      ? (message as ErrorKey)
+                      : 'generic'
+              ]
+            : undefined;
+    }
+
+    async function submit(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        setServerError(null);
+
+        try {
+            await form.submit(store(), {
+                onHttpException: (response) => {
+                    setServerError(
+                        response.status === 429 ? 'rate' : 'generic',
+                    );
+                    return false;
+                },
+                onNetworkError: () => {
+                    setServerError('generic');
+                    return false;
+                },
+            });
+        } catch {
+            // The request callbacks populate the validation and submission feedback.
+        }
+    }
+
+    if (form.wasSuccessful) {
+        return (
+            <div
+                role="status"
+                className="flex items-start gap-3 rounded-lg border border-primary/30 bg-accent p-6"
+            >
+                <CheckCircle2
+                    className="mt-0.5 size-6 shrink-0 text-primary"
+                    aria-hidden="true"
+                />
+                <p className="text-base font-medium text-ink">{f.success}</p>
+            </div>
+        );
+    }
+
+    const products = [
+        ...PRODUCTS.map((product) => ({
+            id: product.id as ProductOption,
+            label: product.name[lang],
+        })),
+        { id: 'other' as const, label: f.other },
+    ];
+    const productError =
+        form.errors.products ??
+        Object.entries(form.errors).find(([key]) =>
+            key.startsWith('products.'),
+        )?.[1];
+
+    return (
+        <form
+            onSubmit={submit}
+            noValidate
+            className="grid gap-5 sm:grid-cols-2"
+            lang={lang}
+        >
+            {fields.map(({ name, autoComplete, ...attributes }) => (
+                <Field
+                    key={name}
+                    id={name}
+                    label={f[name]}
+                    required={'required' in attributes}
+                    error={errorMessage(form.errors[name])}
+                >
+                    <Input
+                        id={name}
+                        name={name}
+                        autoComplete={autoComplete}
+                        aria-invalid={Boolean(form.errors[name])}
+                        aria-describedby={
+                            form.errors[name] ? `${name}-error` : undefined
+                        }
+                        value={form.data[name]}
+                        onChange={(event) =>
+                            form.setData(name, event.target.value)
+                        }
+                        {...attributes}
+                    />
+                </Field>
+            ))}
+
+            <Field
+                id="quantity"
+                label={f.quantity}
+                error={errorMessage(form.errors.quantity)}
+            >
+                <div className="flex gap-2">
+                    <Input
+                        id="quantity"
+                        inputMode="decimal"
+                        className="flex-1"
+                        aria-invalid={Boolean(form.errors.quantity)}
+                        aria-describedby={
+                            form.errors.quantity ? 'quantity-error' : undefined
+                        }
+                        value={form.data.quantity}
+                        onChange={(event) =>
+                            form.setData('quantity', event.target.value)
+                        }
+                    />
+                    <select
+                        aria-label={f.unit}
+                        className="h-9 rounded-md border border-input bg-background px-3 text-sm"
+                        value={form.data.unit}
+                        onChange={(event) =>
+                            form.setData('unit', event.target.value)
+                        }
+                    >
+                        <option value="kg">{f.kg}</option>
+                        <option value="tonne">{f.tonne}</option>
+                    </select>
+                </div>
+            </Field>
+
+            <fieldset
+                className="sm:col-span-2"
+                aria-describedby={productError ? 'products-error' : undefined}
+            >
+                <legend className="mb-3 text-sm font-medium text-ink">
+                    {f.products}{' '}
+                    <span className="text-primary" aria-hidden="true">
+                        *
+                    </span>
+                </legend>
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                    {products.map(({ id, label }) => {
+                        const checked = form.data.products.includes(id);
+
+                        return (
+                            <label
+                                key={id}
+                                className={cn(
+                                    'flex cursor-pointer items-center gap-3 rounded-md border px-3 py-2.5 text-sm transition-colors',
+                                    checked && 'border-primary bg-accent',
+                                )}
+                            >
+                                <Checkbox
+                                    checked={checked}
+                                    onCheckedChange={(selected) =>
+                                        form.setData(
+                                            'products',
+                                            selected === true
+                                                ? [...form.data.products, id]
+                                                : form.data.products.filter(
+                                                      (value) => value !== id,
+                                                  ),
+                                        )
+                                    }
+                                />
+                                <span>{label}</span>
+                            </label>
+                        );
+                    })}
+                </div>
+                {productError && (
+                    <p
+                        id="products-error"
+                        className="mt-2 text-sm text-destructive"
+                    >
+                        {errorMessage(productError)}
+                    </p>
+                )}
+            </fieldset>
+
+            <Field
+                id="delivery"
+                label={f.delivery}
+                className="sm:col-span-2"
+                error={errorMessage(form.errors.delivery)}
+            >
+                <Input
+                    id="delivery"
+                    aria-invalid={Boolean(form.errors.delivery)}
+                    aria-describedby={
+                        form.errors.delivery ? 'delivery-error' : undefined
+                    }
+                    value={form.data.delivery}
+                    onChange={(event) =>
+                        form.setData('delivery', event.target.value)
+                    }
+                />
+            </Field>
+            <Field
+                id="message"
+                label={f.message}
+                className="sm:col-span-2"
+                error={errorMessage(form.errors.message)}
+            >
+                <Textarea
+                    id="message"
+                    rows={4}
+                    aria-invalid={Boolean(form.errors.message)}
+                    aria-describedby={
+                        form.errors.message ? 'message-error' : undefined
+                    }
+                    value={form.data.message}
+                    onChange={(event) =>
+                        form.setData('message', event.target.value)
+                    }
+                />
+            </Field>
+
+            <div
+                aria-hidden="true"
+                className="absolute -left-[9999px] h-px w-px overflow-hidden"
+            >
+                <label htmlFor="website">Website</label>
+                <input
+                    id="website"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={form.data.website}
+                    onChange={(event) =>
+                        form.setData('website', event.target.value)
+                    }
+                />
+            </div>
+
+            <div className="sm:col-span-2">
+                <label className="flex cursor-pointer items-start gap-3 text-sm">
+                    <Checkbox
+                        className="mt-0.5"
+                        checked={form.data.consent}
+                        onCheckedChange={(checked) =>
+                            form.setData('consent', checked === true)
+                        }
+                        aria-invalid={Boolean(form.errors.consent)}
+                        aria-describedby={
+                            form.errors.consent ? 'consent-error' : undefined
+                        }
+                    />
+                    <span>{f.consent}</span>
+                </label>
+                {form.errors.consent && (
+                    <p
+                        id="consent-error"
+                        className="mt-2 text-sm text-destructive"
+                    >
+                        {errorMessage(form.errors.consent)}
+                    </p>
+                )}
+            </div>
+
+            {serverError && (
+                <p
+                    role="alert"
+                    className="text-sm text-destructive sm:col-span-2"
+                >
+                    {f.errors[serverError]}
+                </p>
+            )}
+
+            <div className="sm:col-span-2">
+                <Button
+                    type="submit"
+                    size="lg"
+                    disabled={form.processing}
+                    className="w-full sm:w-auto"
+                >
+                    {form.processing ? f.sending : f.submit}
+                </Button>
+            </div>
+        </form>
+    );
+}
+
+function Field({
+    id,
+    label,
+    required,
+    error,
+    className,
+    children,
+}: {
+    id: string;
+    label: string;
+    required?: boolean;
+    error?: string;
+    className?: string;
+    children: ReactNode;
+}) {
+    return (
+        <div className={cn('space-y-2', className)}>
+            <Label htmlFor={id}>
+                {label}
+                {required && (
+                    <span className="text-primary" aria-hidden="true">
+                        {' '}
+                        *
+                    </span>
+                )}
+            </Label>
+            {children}
+            {error && (
+                <p id={`${id}-error`} className="text-sm text-destructive">
+                    {error}
+                </p>
+            )}
+        </div>
+    );
+}
