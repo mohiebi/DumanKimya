@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react';
 import { useMemo } from 'react';
+import { publishedProducts } from '@/data/products';
 import { CONTACT, type Lang, type PageKey } from './config';
 import { DICT, type Dict } from './dict';
 import { langFromPath } from './paths';
@@ -94,6 +95,14 @@ export function useLang() {
         [props.cmsPages, props.cmsPreview],
     );
     const d = useMemo(() => applyCopy(lang, pages), [lang, pages]);
+    const catalog = useMemo(
+        () =>
+            publishedProducts(
+                pages.products,
+                props.cmsPreview?.page === 'products',
+            ),
+        [pages.products, props.cmsPreview?.page],
+    );
 
     const details = pages.contact?.shared;
     const contact = {
@@ -118,6 +127,7 @@ export function useLang() {
         d,
         pathname,
         pages,
+        catalog,
         contact,
         preview: props.cmsPreview?.page,
     };

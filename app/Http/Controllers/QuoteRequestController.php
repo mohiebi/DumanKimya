@@ -18,8 +18,16 @@ class QuoteRequestController extends Controller
         $quote = $request->validated();
         $email = strtolower($quote['email']);
         $lock = Cache::lock('quote-request:'.hash('sha256', $email), 10);
+        $requestedProducts = [...$quote['products'], $quote['sourceProduct'] ?? null];
+        $productSnapshot = collect($request->productCatalog())
+            ->whereInStrict('id', $requestedProducts)
+            ->mapWithKeys(fn (array $product): array => [$product['id'] => [
+                'en' => $product['en']['name'],
+                'tr' => $product['tr']['name'],
+                'formula' => $product['shared']['formula'] ?? null,
+            ]])->all();
 
-        $stored = $lock->get(function () use ($quote, $email): bool {
+        $stored = $lock->get(function () use ($quote, $email, $productSnapshot): bool {
             $now = now();
             $recentCount = DB::table('quote_requests')
                 ->where('email', $email)
@@ -46,6 +54,7 @@ class QuoteRequestController extends Controller
                 'consent' => true,
                 'language' => $quote['language'],
                 'source_product' => $quote['sourceProduct'] ?? null,
+                'product_snapshot' => json_encode((object) $productSnapshot, JSON_THROW_ON_ERROR),
                 'created_at' => $now,
             ]);
         });

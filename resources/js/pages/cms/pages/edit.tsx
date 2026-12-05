@@ -4,7 +4,12 @@ import { AssetField } from '@/components/cms/asset-field';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { certificateEntries } from '@/data/certificates';
-import { industryEntries } from '@/data/industries';
+import {
+    industryEntries,
+    publishedIndustries,
+    type Industry,
+} from '@/data/industries';
+import { productEntries } from '@/data/products';
 import { LANGS, type Lang, type PageKey } from '@/i18n/config';
 import { DICT } from '@/i18n/dict';
 import {
@@ -13,12 +18,13 @@ import {
     type PageContent,
     type PageEntry,
 } from '@/i18n/use-lang';
-import { preview, restore, store } from '@/routes/cms/pages';
+import { preview, previewProduct, restore, store } from '@/routes/cms/pages';
 
 type Fields = Record<string, [string, ...string[]]>;
 const defaultEntries: Record<string, () => PageEntry[]> = {
     certificates: certificateEntries,
     industries: industryEntries,
+    products: productEntries,
 };
 
 type Props = {
@@ -30,6 +36,7 @@ type Props = {
         entries?: { label: string; fields: Fields; sharedFields?: Fields };
     };
     revision: { id: number; content: string; published: boolean } | null;
+    industryContent: PageContent | null;
     history: {
         id: number;
         author: string | null;
@@ -60,10 +67,18 @@ export default function PageEditor(props: Props) {
     );
 }
 
-function EditorForm({ pageKey, definition, revision, history }: Props) {
+function EditorForm({
+    pageKey,
+    definition,
+    revision,
+    history,
+    industryContent,
+}: Props) {
     const saved: PageContent = revision ? JSON.parse(revision.content) : {};
     const fields = Object.entries(definition.fields);
     const [activeUploads, setActiveUploads] = useState(0);
+    const savedItems = saved.items ?? defaultEntries[pageKey]?.() ?? [];
+    const industries = publishedIndustries(industryContent ?? undefined);
 
     function initialFields(lang: Lang): LocalizedFields {
         return Object.fromEntries(
@@ -84,7 +99,7 @@ function EditorForm({ pageKey, definition, revision, history }: Props) {
             ...(definition.sharedFields ? { shared: saved.shared ?? {} } : {}),
             ...(definition.entries
                 ? {
-                      items: saved.items ?? defaultEntries[pageKey]?.() ?? [],
+                      items: savedItems,
                   }
                 : {}),
         },
@@ -101,6 +116,7 @@ function EditorForm({ pageKey, definition, revision, history }: Props) {
             <EditorField
                 key={field}
                 page={pageKey}
+                industries={industries}
                 definition={fieldDefinition}
                 value={values[field] ?? ''}
                 error={
@@ -322,6 +338,30 @@ function EditorForm({ pageKey, definition, revision, history }: Props) {
                                         >
                                             Remove
                                         </Button>
+                                        {pageKey === 'products' &&
+                                            savedItems.some(
+                                                ({ id }) => id === item.id,
+                                            ) &&
+                                            LANGS.map((lang) => (
+                                                <Button
+                                                    key={lang}
+                                                    asChild
+                                                    variant="outline"
+                                                    size="sm"
+                                                >
+                                                    <a
+                                                        href={previewProduct.url(
+                                                            [item.id, lang],
+                                                        )}
+                                                        target="_blank"
+                                                        rel="noreferrer"
+                                                    >
+                                                        {lang === 'en'
+                                                            ? 'Preview English'
+                                                            : 'Preview Türkçe'}
+                                                    </a>
+                                                </Button>
+                                            ))}
                                     </div>
                                     <div className="grid gap-4 md:grid-cols-2">
                                         {LANGS.map((lang) => (
@@ -438,6 +478,7 @@ function EditorForm({ pageKey, definition, revision, history }: Props) {
 
 function EditorField({
     page,
+    industries,
     definition: [label, ...options],
     value,
     error,
@@ -445,6 +486,7 @@ function EditorField({
     onBusyChange,
 }: {
     page: string;
+    industries: Industry[];
     definition: Fields[string];
     value: string;
     error?: string;
@@ -476,6 +518,44 @@ function EditorField({
                     </p>
                 )}
             </div>
+        );
+    }
+
+    if (options.includes('industries')) {
+        const selected = value ? value.split(',') : [];
+        const choices = [
+            ...industries.map(({ id, name }) => ({ id, label: name.en })),
+            ...selected
+                .filter((id) => !industries.some((item) => item.id === id))
+                .map((id) => ({ id, label: `${id} (unpublished)` })),
+        ];
+        return (
+            <fieldset className="space-y-2">
+                <legend className="font-bold">{label}</legend>
+                {choices.map(({ id, label }) => (
+                    <label className="flex items-center gap-2 text-sm" key={id}>
+                        <input
+                            type="checkbox"
+                            className="size-4 accent-primary"
+                            checked={selected.includes(id)}
+                            onChange={({ target }) =>
+                                onChange(
+                                    (target.checked
+                                        ? [...selected, id]
+                                        : selected.filter((item) => item !== id)
+                                    ).join(','),
+                                )
+                            }
+                        />
+                        {label}
+                    </label>
+                ))}
+                {error && (
+                    <p role="alert" className="text-sm text-destructive">
+                        {error}
+                    </p>
+                )}
+            </fieldset>
         );
     }
 

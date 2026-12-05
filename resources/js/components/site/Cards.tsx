@@ -1,17 +1,24 @@
-import { ArrowRight, Factory } from 'lucide-react';
+import { ArrowRight, Factory, FlaskConical } from 'lucide-react';
 import type { Product } from '@/data/products';
 import { productPath } from '@/data/products';
 import type { Industry } from '@/data/industries';
 import { useLang } from '@/i18n/use-lang';
+import { previewProduct } from '@/routes/cms/pages';
 import { LocalLink } from './LocalLink';
 import { PRODUCT_ICONS, INDUSTRY_ICONS } from './icons';
 
 export function ProductCard({ product }: { product: Product }) {
-    const { lang, d } = useLang();
-    const Icon = PRODUCT_ICONS[product.id];
+    const { lang, d, preview } = useLang();
+    const Icon = Object.hasOwn(PRODUCT_ICONS, product.id)
+        ? PRODUCT_ICONS[product.id]
+        : FlaskConical;
+    const path =
+        preview === 'products'
+            ? previewProduct.url([product.id, lang])
+            : productPath(lang, product);
     return (
         <LocalLink
-            to={productPath(lang, product)}
+            to={path}
             className="group flex h-full flex-col rounded-lg border bg-card p-6 transition-colors hover:border-primary"
         >
             <div className="flex items-start justify-between">

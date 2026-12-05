@@ -9,7 +9,7 @@ import {
 import { PATHS, type Lang } from '@/i18n/config';
 import { DICT } from '@/i18n/dict';
 import { useLang } from '@/i18n/use-lang';
-import { PRODUCTS, productPath, type Product } from '@/data/products';
+import { productPath, type Product } from '@/data/products';
 import { publishedIndustries } from '@/data/industries';
 import { LocalLink } from '@/components/site/LocalLink';
 import { ProductCard, IndustryItem } from '@/components/site/Cards';
@@ -27,7 +27,7 @@ const home = (lang: Lang) => ({
 });
 
 export function HomePage({ lang }: { lang: Lang }) {
-    const { d, pages } = useLang();
+    const { d, pages, catalog } = useLang();
     return (
         <>
             <Hero />
@@ -37,7 +37,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                     {d.home.productsSub}
                 </p>
                 <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-                    {PRODUCTS.map((p) => (
+                    {catalog.map((p) => (
                         <ProductCard key={p.id} product={p} />
                     ))}
                 </div>
@@ -95,7 +95,7 @@ export function HomePage({ lang }: { lang: Lang }) {
 }
 
 export function ProductsPage({ lang }: { lang: Lang }) {
-    const { d } = useLang();
+    const { d, catalog } = useLang();
     return (
         <>
             <PageHeader
@@ -105,7 +105,7 @@ export function ProductsPage({ lang }: { lang: Lang }) {
             />
             <section className="container-page py-12 md:py-16">
                 <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    {PRODUCTS.map((p) => (
+                    {catalog.map((p) => (
                         <ProductCard key={p.id} product={p} />
                     ))}
                 </div>
@@ -231,7 +231,7 @@ export function ProductPage({
 }
 
 export function IndustriesPage({ lang }: { lang: Lang }) {
-    const { d, pages } = useLang();
+    const { d, pages, catalog } = useLang();
     return (
         <>
             <PageHeader
@@ -241,7 +241,7 @@ export function IndustriesPage({ lang }: { lang: Lang }) {
             />
             <section className="container-page grid gap-5 py-12 md:grid-cols-2 md:py-16">
                 {publishedIndustries(pages.industries).map((i) => {
-                    const used = PRODUCTS.filter((p) =>
+                    const used = catalog.filter((p) =>
                         p.industries.includes(i.id),
                     );
                     return (

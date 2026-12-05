@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Cms;
 
+use App\Actions\Cms\ProductCatalog;
 use App\Http\Controllers\Controller;
 use Closure;
 use Illuminate\Contracts\Cache\LockTimeoutException;
@@ -19,6 +20,8 @@ use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 class PageEditorController extends Controller
 {
+    public function __construct(private ProductCatalog $catalog) {}
+
     public function edit(string $page): Response
     {
         $definition = $this->definition($page);
@@ -27,6 +30,9 @@ class PageEditorController extends Controller
         return Inertia::render('cms/pages/edit', [
             'pageKey' => $page,
             'definition' => $definition,
+            'industryContent' => $page === 'products'
+                ? json_decode($this->revisions('industries')->where('published', true)->latest('id')->value('content') ?? '{}', true, flags: JSON_THROW_ON_ERROR)
+                : null,
             'revision' => $revisions->latest('id')->first(),
             'history' => $this->revisions($page)
                 ->leftJoin('users', 'users.id', '=', 'cms_page_revisions.author_id')
@@ -60,6 +66,9 @@ class PageEditorController extends Controller
             $rules['content.items'] = ['sometimes', 'array', 'list', 'max:50'];
             $rules['content.items.*'] = ['required', 'array:id,en,tr,shared'];
             $rules['content.items.*.id'] = ['required', 'string', 'alpha_dash:ascii', 'max:64', 'distinct'];
+            if ($page === 'products') {
+                $rules['content.items.*.id'][] = 'not_in:other';
+            }
             $sections['items.*.en'] = $entries['fields'];
             $sections['items.*.tr'] = $entries['fields'];
             $sections['items.*.shared'] = $entries['sharedFields'] ?? [];
@@ -78,7 +87,7 @@ class PageEditorController extends Controller
 
         $validated = $request->validate($rules, [], $attributes);
 
-        $this->writeRevision($request, $page, isset($validated['base_revision']) ? (int) $validated['base_revision'] : null, (bool) $validated['publish'], function (array $previous) use ($validated, $publishRules, $attributes): array {
+        $this->writeRevision($request, $page, isset($validated['base_revision']) ? (int) $validated['base_revision'] : null, (bool) $validated['publish'], function (array $previous) use ($validated, $publishRules, $attributes, $page): array {
             $content = array_replace_recursive($previous, $validated['content']);
             if (array_key_exists('items', $validated['content'])) {
                 $content['items'] = $validated['content']['items'];
@@ -86,6 +95,9 @@ class PageEditorController extends Controller
 
             if ($validated['publish']) {
                 Validator::make(['content' => $content], $publishRules, [], $attributes)->validate();
+                if ($page === 'products' && array_key_exists('items', $content)) {
+                    $this->catalog->reserveSlugs($content['items']);
+                }
             }
 
             return $content;
@@ -99,14 +111,33 @@ class PageEditorController extends Controller
         $this->definition($page);
         $revision = $this->revisions($page)->latest('id')->first();
 
-        return Inertia::render('site/index', [
+        return $this->previewResponse($request, 'site/index', [
             'page' => $page,
             'lang' => $lang,
             'cmsPreview' => [
                 'page' => $page,
                 'content' => $revision ? json_decode($revision->content, true, flags: JSON_THROW_ON_ERROR) : [],
             ],
-        ])->toResponse($request)->withHeaders([
+        ]);
+    }
+
+    public function previewProduct(Request $request, string $product, string $lang): SymfonyResponse
+    {
+        $content = $this->catalog->content(false);
+        $entry = collect($content['items'] ?? $this->catalog->defaults())->first(fn (array $entry): bool => $entry['id'] === $product);
+        abort_if(! $entry, 404);
+
+        return $this->previewResponse($request, 'site/product', [
+            'lang' => $lang,
+            'slug' => $entry[$lang]['slug'] ?? $entry['id'],
+            'productEntry' => $entry,
+            'cmsPreview' => ['page' => 'products', 'content' => $content],
+        ]);
+    }
+
+    private function previewResponse(Request $request, string $component, array $props): SymfonyResponse
+    {
+        return Inertia::render($component, $props)->toResponse($request)->withHeaders([
             'Cache-Control' => 'private, no-store',
             'X-Robots-Tag' => 'noindex, nofollow',
         ]);
@@ -151,6 +182,8 @@ class PageEditorController extends Controller
             'string',
             match (true) {
                 in_array('long', $options, true) => 'max:20000',
+                in_array('industries', $options, true) => 'max:3299',
+                in_array('slug', $options, true) => 'max:100',
                 in_array('url', $options, true) => 'max:2048',
                 default => 'max:200',
             },
@@ -162,6 +195,8 @@ class PageEditorController extends Controller
                 'phone' => 'regex:/^\+?[0-9][0-9 ()-]{5,29}$/D',
                 'digits' => 'regex:/^[1-9][0-9]{6,14}$/D',
                 'url' => 'url:https',
+                'slug' => 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',
+                'industries' => 'regex:/^[a-zA-Z0-9_-]{1,64}(?:,[a-zA-Z0-9_-]{1,64}){0,49}$/D',
                 'image', 'pdf' => function (string $attribute, mixed $value, Closure $fail) use ($page, $option): void {
                     if (! is_string($value)
                         || ! preg_match('/^'.PageMediaController::ASSET_PATTERN.'$/D', $value)

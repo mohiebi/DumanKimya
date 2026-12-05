@@ -2,12 +2,11 @@ import { ArrowDown, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/site/ui/button';
 import { PATHS } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
-import { PRODUCTS } from '@/data/products';
 import { HERO_PHOTO } from '@/data/facility';
 import { LocalLink } from './LocalLink';
 
 export function Hero() {
-    const { lang, d } = useLang();
+    const { lang, d, catalog } = useLang();
     const h = d.home;
 
     return (
@@ -22,24 +21,26 @@ export function Hero() {
             <div className="absolute inset-0 -z-10 hero-glow" />
 
             {/* Floating formula chips, scattered across the hero */}
-            {[...new Set(PRODUCTS.map((p) => p.formula))].map((f, n) => {
-                const spots = [
-                    'left-[5%] top-[9%]',
-                    'left-[42%] top-[16%]',
-                    'right-[6%] top-[8%]',
-                    'right-[14%] top-[46%]',
-                ];
-                return (
-                    <span
-                        key={f}
-                        aria-hidden="true"
-                        style={{ animationDelay: `${n * 0.8}s` }}
-                        className={`pointer-events-none absolute hidden ${spots[n % spots.length]} animate-hero-float rounded-full border border-hero-foreground/20 bg-hero-bg/40 px-5 py-2 font-display text-lg font-bold backdrop-blur-md lg:block`}
-                    >
-                        {f}
-                    </span>
-                );
-            })}
+            {[...new Set(catalog.map((p) => p.formula).filter(Boolean))].map(
+                (f, n) => {
+                    const spots = [
+                        'left-[5%] top-[9%]',
+                        'left-[42%] top-[16%]',
+                        'right-[6%] top-[8%]',
+                        'right-[14%] top-[46%]',
+                    ];
+                    return (
+                        <span
+                            key={f}
+                            aria-hidden="true"
+                            style={{ animationDelay: `${n * 0.8}s` }}
+                            className={`pointer-events-none absolute hidden ${spots[n % spots.length]} animate-hero-float rounded-full border border-hero-foreground/20 bg-hero-bg/40 px-5 py-2 font-display text-lg font-bold backdrop-blur-md lg:block`}
+                        >
+                            {f}
+                        </span>
+                    );
+                },
+            )}
 
             <div className="relative container-page w-full pt-24 pb-10 md:pb-14">
                 <p className="flex animate-hero-rise items-center gap-3 text-sm font-bold tracking-[0.2em] text-highlight uppercase">

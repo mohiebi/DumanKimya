@@ -150,6 +150,26 @@ return [
                 'quotePanel' => ['Product quote heading'],
                 'quotePanelSub' => ['Product quote introduction', 'long'],
             ],
+            'entries' => [
+                'label' => 'Product',
+                'fields' => [
+                    'name' => ['Product name', 'required'],
+                    'slug' => ['URL slug', 'required', 'slug'],
+                    'summary' => ['Product description', 'required', 'long'],
+                    'grade' => ['Grade or purity'],
+                    'packaging' => ['Packaging'],
+                    'seoTitle' => ['SEO title'],
+                    'seoDescription' => ['SEO description', 'long'],
+                ],
+                'sharedFields' => [
+                    'formula' => ['Chemical formula'],
+                    'cas' => ['CAS number'],
+                    'industries' => ['Related industries', 'industries'],
+                    'tds' => ['Technical data sheet', 'pdf'],
+                    'sds' => ['Safety data sheet', 'pdf'],
+                    'coa' => ['Certificate of analysis', 'pdf'],
+                ],
+            ],
         ],
     ],
 ];

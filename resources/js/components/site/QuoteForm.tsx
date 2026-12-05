@@ -7,7 +7,6 @@ import { Textarea } from '@/components/site/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { PRODUCTS } from '@/data/products';
 import type { ProductId } from '@/data/products';
 import { useLang } from '@/i18n/use-lang';
 import { cn } from '@/lib/utils';
@@ -30,7 +29,7 @@ const fields = [
 }[];
 
 export function QuoteForm({ preselect }: { preselect?: ProductId }) {
-    const { lang, d, preview } = useLang();
+    const { lang, d, preview, catalog } = useLang();
     const f = d.form;
     const [serverError, setServerError] = useState<ErrorKey | null>(null);
     const form = useHttp({
@@ -101,7 +100,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
     }
 
     const products = [
-        ...PRODUCTS.map((product) => ({
+        ...catalog.map((product) => ({
             id: product.id as ProductOption,
             label: product.name[lang],
         })),

@@ -7,6 +7,7 @@ type Props = {
     path: string;
     title: string;
     description: string;
+    alternates?: Record<Lang, string>;
     type?: string;
     jsonLd?: object;
 };
@@ -16,11 +17,14 @@ export function SiteHead({
     path,
     title,
     description,
+    alternates,
     type = 'website',
     jsonLd,
 }: Props) {
-    const en = lang === 'en' ? path : alternatePath(path, 'en');
-    const tr = lang === 'tr' ? path : alternatePath(path, 'tr');
+    const en =
+        alternates?.en ?? (lang === 'en' ? path : alternatePath(path, 'en'));
+    const tr =
+        alternates?.tr ?? (lang === 'tr' ? path : alternatePath(path, 'tr'));
 
     return (
         <Head title={title}>

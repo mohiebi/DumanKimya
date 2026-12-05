@@ -6,14 +6,10 @@ use App\Http\Controllers\Cms\PageMediaController;
 use App\Http\Controllers\Cms\QuoteInboxController;
 use App\Http\Controllers\Cms\StaffController;
 use App\Http\Controllers\QuoteRequestController;
-use Illuminate\Support\Facades\File;
+use App\Http\Controllers\SiteProductController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
-use Inertia\Response;
 
 Route::inertia('/', 'welcome')->name('home');
-
-$productSlugs = File::json(resource_path('js/data/product-slugs.json'));
 
 $localizedSegments = [
     'en' => [
@@ -37,15 +33,13 @@ $localizedSegments = [
 ];
 
 foreach ($localizedSegments as $lang => $segments) {
-    Route::prefix($lang)->name("site.{$lang}.")->group(function () use ($lang, $productSlugs, $segments): void {
+    Route::prefix($lang)->name("site.{$lang}.")->group(function () use ($lang, $segments): void {
         foreach ($segments as $page => $segment) {
             Route::inertia($segment, 'site/index', ['lang' => $lang, 'page' => $page])->name($page);
         }
 
-        Route::get($segments['products'].'/{slug}', fn (string $slug): Response => Inertia::render('site/product', [
-            'lang' => $lang,
-            'slug' => $slug,
-        ]))->whereIn('slug', array_column($productSlugs, $lang))->name('product');
+        Route::get($segments['products'].'/{slug}', SiteProductController::class)
+            ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->defaults('lang', $lang)->name('product');
     });
 }
 
@@ -64,6 +58,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('{page}', [PageEditorController::class, 'edit'])->name('edit');
         Route::post('{page}', [PageEditorController::class, 'store'])->name('store');
         Route::get('{page}/preview/{lang}', [PageEditorController::class, 'preview'])->whereIn('lang', ['en', 'tr'])->name('preview');
+        Route::get('products/preview/{product}/{lang}', [PageEditorController::class, 'previewProduct'])
+            ->where('product', '[A-Za-z0-9_-]+')->whereIn('lang', ['en', 'tr'])->name('preview-product');
         Route::post('{page}/restore/{revision}', [PageEditorController::class, 'restore'])->whereNumber('revision')->name('restore');
         Route::post('{page}/media/{kind}', [PageMediaController::class, 'upload'])->whereIn('kind', ['image', 'pdf'])->name('media.upload');
         Route::get('{page}/media/{asset}', [PageMediaController::class, 'preview'])->where('asset', PageMediaController::ASSET_PATTERN)->name('media.preview');

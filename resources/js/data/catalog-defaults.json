@@ -1,0 +1,127 @@
+[
+    {
+        "id": "liquid-caustic-soda",
+        "en": {
+            "slug": "liquid-caustic-soda",
+            "name": "Liquid caustic soda 48%",
+            "summary": "Our own production: a strong base for neutralisation, cleaning and process chemistry.",
+            "grade": "48% solution",
+            "packaging": null
+        },
+        "tr": {
+            "slug": "sivi-kostik-soda",
+            "name": "Sıvı kostik soda %48",
+            "summary": "Kendi üretimimiz: nötralizasyon, temizlik ve proses kimyası için güçlü bir baz.",
+            "grade": "%48 çözelti",
+            "packaging": null
+        },
+        "shared": {
+            "formula": "NaOH",
+            "cas": null,
+            "industries": "water,detergents,textile,paper,chemical,metal",
+            "tds": null,
+            "sds": null,
+            "coa": null
+        }
+    },
+    {
+        "id": "flake-caustic-soda",
+        "en": {
+            "slug": "flake-caustic-soda",
+            "name": "Flake caustic soda",
+            "summary": "Solid caustic soda in flake form for soaps, detergents and chemical processing.",
+            "grade": null,
+            "packaging": null
+        },
+        "tr": {
+            "slug": "pul-kostik-soda",
+            "name": "Pul kostik soda",
+            "summary": "Sabun, deterjan ve kimyasal işlemler için pul formda katı kostik soda.",
+            "grade": null,
+            "packaging": null
+        },
+        "shared": {
+            "formula": "NaOH",
+            "cas": null,
+            "industries": "water,detergents,textile,chemical,metal",
+            "tds": null,
+            "sds": null,
+            "coa": null
+        }
+    },
+    {
+        "id": "hydrogen-peroxide",
+        "en": {
+            "slug": "hydrogen-peroxide",
+            "name": "Hydrogen peroxide",
+            "summary": "An oxidiser for bleaching, disinfection and wastewater treatment.",
+            "grade": null,
+            "packaging": null
+        },
+        "tr": {
+            "slug": "hidrojen-peroksit",
+            "name": "Hidrojen peroksit",
+            "summary": "Ağartma, dezenfeksiyon ve atık su arıtımı için oksitleyici.",
+            "grade": null,
+            "packaging": null
+        },
+        "shared": {
+            "formula": "H₂O₂",
+            "cas": null,
+            "industries": "water,textile,paper,food,chemical",
+            "tds": null,
+            "sds": null,
+            "coa": null
+        }
+    },
+    {
+        "id": "calcium-chloride",
+        "en": {
+            "slug": "calcium-chloride",
+            "name": "Calcium chloride",
+            "summary": "A salt for drying, de-icing, construction and oil and gas.",
+            "grade": null,
+            "packaging": null
+        },
+        "tr": {
+            "slug": "kalsiyum-klorur",
+            "name": "Kalsiyum klorür",
+            "summary": "Nem alma, buz çözme, inşaat ve petrol-gaz için tuz.",
+            "grade": null,
+            "packaging": null
+        },
+        "shared": {
+            "formula": "CaCl₂",
+            "cas": null,
+            "industries": "construction,oilgas,food,water",
+            "tds": null,
+            "sds": null,
+            "coa": null
+        }
+    },
+    {
+        "id": "aluminium-sulfate",
+        "en": {
+            "slug": "aluminium-sulfate",
+            "name": "Aluminium sulfate",
+            "summary": "A coagulant for water treatment, paper sizing and textile dyeing.",
+            "grade": null,
+            "packaging": null
+        },
+        "tr": {
+            "slug": "aluminyum-sulfat",
+            "name": "Alüminyum sülfat",
+            "summary": "Su arıtma, kâğıt tutkallama ve tekstil boyama için koagülan.",
+            "grade": null,
+            "packaging": null
+        },
+        "shared": {
+            "formula": "Al₂(SO₄)₃",
+            "cas": null,
+            "industries": "water,paper,textile,food",
+            "tds": null,
+            "sds": null,
+            "coa": null
+        }
+    }
+]

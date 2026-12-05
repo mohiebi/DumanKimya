@@ -2,12 +2,19 @@
 
 namespace App\Http\Requests;
 
+use App\Actions\Cms\ProductCatalog;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\File;
 use Illuminate\Validation\Rule;
 
 class StoreQuoteRequest extends FormRequest
 {
+    private ?array $productCatalog = null;
+
+    public function productCatalog(): array
+    {
+        return $this->productCatalog ??= app(ProductCatalog::class)->live();
+    }
+
     /**
      * @return array<string, array<mixed>>
      */
@@ -17,7 +24,7 @@ class StoreQuoteRequest extends FormRequest
             return [];
         }
 
-        $productIds = array_keys(File::json(resource_path('js/data/product-slugs.json')));
+        $productIds = array_column($this->productCatalog(), 'id');
 
         return [
             'company' => ['required', 'string', 'max:200'],
