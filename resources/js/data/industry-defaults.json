@@ -1,0 +1,112 @@
+[
+    {
+        "id": "water",
+        "en": {
+            "name": "Water and wastewater treatment",
+            "text": "pH control, disinfection and precipitation."
+        },
+        "tr": {
+            "name": "Su ve atık su arıtma",
+            "text": "pH ayarı, dezenfeksiyon ve çöktürme."
+        }
+    },
+    {
+        "id": "detergents",
+        "en": {
+            "name": "Detergents and cleaning",
+            "text": "Saponification, bleaching and descaling."
+        },
+        "tr": {
+            "name": "Deterjan ve temizlik ürünleri",
+            "text": "Sabunlaştırma, ağartma ve kireç çözme."
+        }
+    },
+    {
+        "id": "textile",
+        "en": {
+            "name": "Textile",
+            "text": "Scouring, mercerising and bleaching."
+        },
+        "tr": {
+            "name": "Tekstil",
+            "text": "Ön terbiye, merserizasyon ve ağartma."
+        }
+    },
+    {
+        "id": "paper",
+        "en": {
+            "name": "Paper and pulp",
+            "text": "Pulping and pulp bleaching."
+        },
+        "tr": {
+            "name": "Kâğıt ve selüloz",
+            "text": "Hamur hazırlama ve selüloz ağartma."
+        }
+    },
+    {
+        "id": "food",
+        "en": {
+            "name": "Food and beverage",
+            "text": "Acidity regulation and processing aids."
+        },
+        "tr": {
+            "name": "Gıda ve içecek",
+            "text": "Asitlik düzenleme ve işlem yardımcıları."
+        }
+    },
+    {
+        "id": "pharma",
+        "en": {
+            "name": "Pharmaceuticals",
+            "text": "Process chemicals and pH adjustment."
+        },
+        "tr": {
+            "name": "İlaç",
+            "text": "Proses kimyasalları ve pH ayarı."
+        }
+    },
+    {
+        "id": "chemical",
+        "en": {
+            "name": "Chemical industry",
+            "text": "Raw materials for synthesis and neutralisation."
+        },
+        "tr": {
+            "name": "Kimya sanayi",
+            "text": "Sentez ve nötralizasyon için hammaddeler."
+        }
+    },
+    {
+        "id": "oilgas",
+        "en": {
+            "name": "Oil and gas",
+            "text": "Drilling fluids and refining."
+        },
+        "tr": {
+            "name": "Petrol ve gaz",
+            "text": "Sondaj sıvıları ve rafinasyon."
+        }
+    },
+    {
+        "id": "construction",
+        "en": {
+            "name": "Construction",
+            "text": "Concrete accelerators and dust control."
+        },
+        "tr": {
+            "name": "İnşaat",
+            "text": "Beton hızlandırıcılar ve toz kontrolü."
+        }
+    },
+    {
+        "id": "metal",
+        "en": {
+            "name": "Metal processing",
+            "text": "Surface cleaning and treatment."
+        },
+        "tr": {
+            "name": "Metal işleme",
+            "text": "Yüzey temizleme ve işlem."
+        }
+    }
+]

@@ -1,0 +1,35 @@
+<?php
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+
+uses(LazilyRefreshDatabase::class);
+
+test('import populates the original site once and preserves existing staff revisions', function () {
+    $this->withoutVite();
+    Storage::fake('local');
+    $editor = User::factory()->create(['cms_role' => 'editor']);
+    $this->actingAs($editor)->post(route('cms.pages.store', 'home'), [
+        'content' => ['en' => ['heroTitle' => 'Staff draft']],
+        'publish' => false,
+    ])->assertRedirect();
+
+    $this->artisan('cms:import')->expectsOutput('Skipped Home page')->assertSuccessful();
+    $this->assertDatabaseCount('cms_page_revisions', 7);
+    $this->get(route('site.tr.products'))->assertInertia(fn ($page) => $page
+        ->where('cmsPages.products.tr.title', 'Ürünler')
+        ->has('cmsPages.products.items', 5)
+        ->has('cmsPages.industries.items', 10)
+        ->missing('cmsPages.home'));
+    $about = json_decode(DB::table('cms_page_revisions')->where('page', 'about')->value('content'), true);
+    $photo = $about['shared']['mainImage'];
+    Storage::disk('local')->assertExists("cms/about/{$photo}");
+    $this->get(route('site.media.show', ['about', $photo]))->assertOk();
+
+    $this->artisan('cms:import')->expectsOutput('Skipped About page')->assertSuccessful();
+    $this->assertDatabaseCount('cms_page_revisions', 7);
+    expect(DB::table('cms_page_revisions')->where('page', 'home')->value('content'))
+        ->toContain('Staff draft');
+});
