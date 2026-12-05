@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid, Mail, FileText } from 'lucide-react';
+import { BookOpen, FolderGit2, LayoutGrid, Mail, FileText, Users } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -16,6 +16,7 @@ import {
 import { dashboard } from '@/routes';
 import { index as quotesIndex } from '@/routes/cms/quotes';
 import { edit as editHome } from '@/routes/cms/home';
+import { index as staffIndex } from '@/routes/cms/staff';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
@@ -40,11 +41,12 @@ const footerNavItems: NavItem[] = [
 ];
 
 export function AppSidebar() {
-    const { canManageQuotes, canManageCms } = usePage().props;
+    const { canManageQuotes, canManageCms, canManageStaff } = usePage().props;
     const items = [
         ...mainNavItems,
         ...(canManageCms ? [{ title: 'Home page', href: editHome(), icon: FileText }] : []),
         ...(canManageQuotes ? [{ title: 'Quote requests', href: quotesIndex(), icon: Mail }] : []),
+        ...(canManageStaff ? [{ title: 'Staff', href: staffIndex(), icon: Users }] : []),
     ];
     return (
         <Sidebar collapsible="icon" variant="inset">

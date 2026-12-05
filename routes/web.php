@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Auth\InitialPasswordController;
 use App\Http\Controllers\Cms\PageEditorController;
 use App\Http\Controllers\Cms\QuoteInboxController;
+use App\Http\Controllers\Cms\StaffController;
 use App\Http\Controllers\QuoteRequestController;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
@@ -48,6 +50,11 @@ foreach ($localizedSegments as $lang => $segments) {
 
 Route::post('quote-requests', QuoteRequestController::class)->name('quote-requests.store');
 
+Route::middleware('auth')->group(function () {
+    Route::get('initial-password', [InitialPasswordController::class, 'edit'])->name('initial-password.edit');
+    Route::put('initial-password', [InitialPasswordController::class, 'update'])->name('initial-password.update');
+});
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
     Route::get('dashboard/content/home', [PageEditorController::class, 'edit'])->middleware('can:manage-cms')->name('cms.home.edit');
@@ -55,6 +62,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard/quotes', [QuoteInboxController::class, 'index'])->middleware('can:manage-quotes')->name('cms.quotes.index');
     Route::get('dashboard/quotes/{quote}', [QuoteInboxController::class, 'show'])->middleware('can:manage-quotes')->name('cms.quotes.show');
     Route::patch('dashboard/quotes/{quote}', [QuoteInboxController::class, 'update'])->middleware('can:manage-quotes')->name('cms.quotes.update');
+    Route::get('dashboard/staff', [StaffController::class, 'index'])->middleware('can:manage-staff')->name('cms.staff.index');
+    Route::post('dashboard/staff', [StaffController::class, 'store'])->middleware('can:manage-staff')->name('cms.staff.store');
+    Route::patch('dashboard/staff/{user}', [StaffController::class, 'update'])->middleware('can:manage-staff')->name('cms.staff.update');
 });
 
 require __DIR__.'/settings.php';

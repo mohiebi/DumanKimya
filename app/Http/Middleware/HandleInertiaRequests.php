@@ -45,6 +45,7 @@ class HandleInertiaRequests extends Middleware
             ],
             'canManageQuotes' => $request->user()?->can('manage-quotes') ?? false,
             'canManageCms' => $request->user()?->can('manage-cms') ?? false,
+            'canManageStaff' => $request->user()?->can('manage-staff') ?? false,
             'cmsHome' => fn () => Schema::hasTable('cms_page_revisions')
                 ? (($row = DB::table('cms_page_revisions')->where('page', 'home')->where('published', true)->orderByDesc('id')->first()) ? json_decode($row->content, true) : null)
                 : null,

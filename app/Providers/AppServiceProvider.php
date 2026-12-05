@@ -28,6 +28,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configureDefaults();
         Gate::define('manage-cms', fn (User $user): bool => in_array($user->cms_role, ['admin', 'editor'], true));
         Gate::define('manage-quotes', fn (User $user): bool => $user->cms_role === 'admin');
+        Gate::define('manage-staff', fn (User $user): bool => $user->cms_role === 'admin');
     }
 
     /**
