@@ -60,7 +60,7 @@ class ProfileController extends Controller
             }
             $user->delete();
         });
-        Auth::logout();
+        Auth::guard('web')->logoutCurrentDevice();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
