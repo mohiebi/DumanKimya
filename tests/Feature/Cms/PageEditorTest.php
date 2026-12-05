@@ -119,6 +119,7 @@ test('a localized page can be edited and published while other pages keep their 
     'certificates' => ['certificates', ['sub' => 'Certificates introduction']],
     'about' => ['about', ['sub' => 'About introduction', 'body' => 'Company history']],
     'industries' => ['industries', ['sub' => 'Industry introduction']],
+    'products' => ['products', ['sub' => 'Products introduction']],
 ]);
 
 test('certificate files stay private until a live entry references them', function () {
