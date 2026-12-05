@@ -9,8 +9,8 @@ import {
 } from '@/components/site/Pages';
 import type { Lang, PageKey } from '@/i18n/config';
 import { PATHS } from '@/i18n/config';
-import { DICT } from '@/i18n/dict';
 import { organizationLd, SiteHead } from '@/i18n/seo';
+import { useLang } from '@/i18n/use-lang';
 
 const pages = {
     about: AboutPage,
@@ -30,13 +30,14 @@ export default function SitePage({
     page: PageKey;
 }) {
     const Page = pages[page];
+    const { d } = useLang();
 
     return (
         <>
             <SiteHead
                 lang={lang}
                 path={PATHS[page][lang]}
-                {...DICT[lang].meta[page]}
+                {...d.meta[page]}
                 jsonLd={page === 'home' ? organizationLd : undefined}
             />
             <Page lang={lang} />

@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { PATHS, CONTACT, type Lang } from '@/i18n/config';
 import { DICT } from '@/i18n/dict';
+import { useLang } from '@/i18n/use-lang';
 import { PRODUCTS, productPath, type Product } from '@/data/products';
 import { INDUSTRIES } from '@/data/industries';
 import { LocalLink } from '@/components/site/LocalLink';
@@ -26,7 +27,7 @@ const home = (lang: Lang) => ({
 });
 
 export function HomePage({ lang }: { lang: Lang }) {
-    const d = DICT[lang];
+    const { d } = useLang();
     return (
         <>
             <Hero />
@@ -94,7 +95,7 @@ export function HomePage({ lang }: { lang: Lang }) {
 }
 
 export function ProductsPage({ lang }: { lang: Lang }) {
-    const d = DICT[lang];
+    const { d } = useLang();
     return (
         <>
             <PageHeader
@@ -121,7 +122,7 @@ export function ProductPage({
     lang: Lang;
     product: Product;
 }) {
-    const d = DICT[lang];
+    const { d } = useLang();
     const p = d.products;
     const specs: [string, string][] = [
         [p.cas, product.specs.cas ?? p.tbd],
@@ -230,7 +231,7 @@ export function ProductPage({
 }
 
 export function IndustriesPage({ lang }: { lang: Lang }) {
-    const d = DICT[lang];
+    const { d } = useLang();
     return (
         <>
             <PageHeader
@@ -274,7 +275,7 @@ export function IndustriesPage({ lang }: { lang: Lang }) {
 }
 
 export function CertificatesPage({ lang }: { lang: Lang }) {
-    const d = DICT[lang];
+    const { d } = useLang();
     return (
         <>
             <PageHeader
@@ -289,7 +290,7 @@ export function CertificatesPage({ lang }: { lang: Lang }) {
 }
 
 export function AboutPage({ lang }: { lang: Lang }) {
-    const d = DICT[lang];
+    const { d } = useLang();
     return (
         <>
             <PageHeader
@@ -354,7 +355,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
 }
 
 export function ContactPage({ lang }: { lang: Lang }) {
-    const d = DICT[lang];
+    const { d } = useLang();
     const wa = CONTACT.whatsappNumber
         ? `https://wa.me/${CONTACT.whatsappNumber}`
         : undefined;
@@ -422,7 +423,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
 }
 
 export function PrivacyPage({ lang }: { lang: Lang }) {
-    const d = DICT[lang];
+    const { d } = useLang();
     return (
         <>
             <PageHeader

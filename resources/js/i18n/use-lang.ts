@@ -1,15 +1,91 @@
 import { usePage } from '@inertiajs/react';
+import { useMemo } from 'react';
+import type { Lang, PageKey } from './config';
+import { DICT, type Dict } from './dict';
 import { langFromPath } from './paths';
-import { DICT } from './dict';
-import type { Lang } from './config';
+
+export type LocalizedFields = Record<string, string | null>;
+export type PageContent = Partial<Record<Lang, LocalizedFields>>;
+export type PublishedPages = Record<string, PageContent | undefined>;
+
+export function readField(section: unknown, key: string): unknown {
+    let value = section;
+    for (const part of key.split('__')) {
+        if (
+            typeof value !== 'object' ||
+            value === null ||
+            !Object.hasOwn(value, part)
+        ) {
+            return undefined;
+        }
+        value = (value as Record<string, unknown>)[part];
+    }
+    return value;
+}
+
+function applyFields(section: object, fields: LocalizedFields) {
+    for (const [key, value] of Object.entries(fields)) {
+        if (typeof value !== 'string') continue;
+
+        const parts = key.split('__');
+        const field = parts.pop()!;
+        const parent = parts.length
+            ? readField(section, parts.join('__'))
+            : section;
+        if (
+            typeof parent !== 'object' ||
+            parent === null ||
+            !Object.hasOwn(parent, field)
+        )
+            continue;
+
+        const target = parent as Record<string, unknown>;
+        if (typeof target[field] === 'string') {
+            target[field] = value;
+        } else if (Array.isArray(target[field])) {
+            target[field] = value
+                .split(/\r?\n\s*\r?\n/)
+                .map((text) => text.trim())
+                .filter(Boolean);
+        }
+    }
+}
+
+function applyCopy(lang: Lang, pages: PublishedPages): Dict {
+    const dict = structuredClone(DICT[lang]);
+    for (const page of Object.keys(dict.meta) as PageKey[]) {
+        const fields = pages[page]?.[lang];
+        if (!fields) continue;
+
+        applyFields(dict[page], fields);
+        dict.meta[page].title = fields.seoTitle ?? dict.meta[page].title;
+        dict.meta[page].description =
+            fields.seoDescription ?? dict.meta[page].description;
+    }
+    return dict;
+}
 
 export function useLang() {
-    const { url, props } = usePage();
+    const { url, props } = usePage<{
+        lang?: Lang;
+        cmsPages?: PublishedPages;
+        cmsPreview?: { page: string; content: PageContent };
+    }>();
     const pathname =
         new URL(url, 'https://dumankimya.com').pathname.replace(/\/$/, '') ||
         '/';
-  const lang = langFromPath(pathname);
-    const home = props.cmsHome as Partial<Record<Lang, Partial<typeof DICT.en.home>>> | null;
-    const d = home?.[lang] ? { ...DICT[lang], home: { ...DICT[lang].home, ...home[lang] } } : DICT[lang];
-    return { lang, d, pathname };
+    const lang = props.lang ?? langFromPath(pathname);
+    const pages = useMemo(
+        () =>
+            props.cmsPreview
+                ? {
+                      ...props.cmsPages,
+                      [props.cmsPreview.page]: props.cmsPreview.content,
+                  }
+                : (props.cmsPages ?? {}),
+        [props.cmsPages, props.cmsPreview],
+    );
+    const d = useMemo(() => applyCopy(lang, pages), [lang, pages]);
+
+    return { lang, d, pathname, pages, preview: props.cmsPreview?.page };
 }

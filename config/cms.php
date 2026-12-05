@@ -1,0 +1,37 @@
+<?php
+
+return [
+    'pages' => [
+        'home' => [
+            'title' => 'Home page',
+            'fields' => [
+                'heroTitle' => ['Headline', 'required'],
+                'heroAccent' => ['Headline accent', 'required'],
+                'heroSub' => ['Introduction', 'required', 'long'],
+                'heroEyebrow' => ['Hero eyebrow'],
+                'heroImage' => ['Hero image alt text'],
+                'heroScroll' => ['Scroll label'],
+                'heroStats__0__0' => ['First statistic value'],
+                'heroStats__0__1' => ['First statistic label'],
+                'heroStats__1__0' => ['Second statistic value'],
+                'heroStats__1__1' => ['Second statistic label'],
+                'heroStats__2__0' => ['Third statistic value'],
+                'heroStats__2__1' => ['Third statistic label'],
+                'productsTitle' => ['Products heading'],
+                'productsSub' => ['Products introduction', 'long'],
+                'certTitle' => ['Certificates heading'],
+                'certLink' => ['Certificates link label'],
+                'industriesTitle' => ['Industries heading'],
+                'valuesTitle' => ['Values heading'],
+                'values__0__title' => ['First value heading'],
+                'values__0__text' => ['First value description', 'long'],
+                'values__1__title' => ['Second value heading'],
+                'values__1__text' => ['Second value description', 'long'],
+                'values__2__title' => ['Third value heading'],
+                'values__2__text' => ['Third value description', 'long'],
+                'bandTitle' => ['Quote banner heading'],
+                'bandSub' => ['Quote banner description', 'long'],
+            ],
+        ],
+    ],
+];

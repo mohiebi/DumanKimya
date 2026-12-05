@@ -26,7 +26,7 @@ test('only admins can create staff and staff must change their password', functi
     expect($user->must_change_password)->toBeTrue();
     Notification::assertSentTo($user, StaffAccountCreated::class);
     $this->actingAs($user)->get(route('dashboard'))->assertRedirect(route('initial-password.edit'));
-    $this->actingAs($user)->get(route('cms.home.edit'))->assertRedirect(route('initial-password.edit'));
+    $this->actingAs($user)->get(route('cms.pages.edit', 'home'))->assertRedirect(route('initial-password.edit'));
 });
 
 test('the last administrator cannot be demoted', function () {

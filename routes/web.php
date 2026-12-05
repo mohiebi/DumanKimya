@@ -57,8 +57,12 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
-    Route::get('dashboard/content/home', [PageEditorController::class, 'edit'])->middleware('can:manage-cms')->name('cms.home.edit');
-    Route::post('dashboard/content/home', [PageEditorController::class, 'store'])->middleware('can:manage-cms')->name('cms.home.store');
+    Route::prefix('dashboard/content')->name('cms.pages.')->middleware('can:manage-cms')->group(function () {
+        Route::get('{page}', [PageEditorController::class, 'edit'])->name('edit');
+        Route::post('{page}', [PageEditorController::class, 'store'])->name('store');
+        Route::get('{page}/preview/{lang}', [PageEditorController::class, 'preview'])->whereIn('lang', ['en', 'tr'])->name('preview');
+        Route::post('{page}/restore/{revision}', [PageEditorController::class, 'restore'])->whereNumber('revision')->name('restore');
+    });
     Route::get('dashboard/quotes', [QuoteInboxController::class, 'index'])->middleware('can:manage-quotes')->name('cms.quotes.index');
     Route::get('dashboard/quotes/{quote}', [QuoteInboxController::class, 'show'])->middleware('can:manage-quotes')->name('cms.quotes.show');
     Route::patch('dashboard/quotes/{quote}', [QuoteInboxController::class, 'update'])->middleware('can:manage-quotes')->name('cms.quotes.update');

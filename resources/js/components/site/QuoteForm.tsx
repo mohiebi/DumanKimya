@@ -30,7 +30,7 @@ const fields = [
 }[];
 
 export function QuoteForm({ preselect }: { preselect?: ProductId }) {
-    const { lang, d } = useLang();
+    const { lang, d, preview } = useLang();
     const f = d.form;
     const [serverError, setServerError] = useState<ErrorKey | null>(null);
     const form = useHttp({
@@ -64,6 +64,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
 
     async function submit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
+        if (preview) return;
         setServerError(null);
 
         try {
@@ -320,7 +321,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                 <Button
                     type="submit"
                     size="lg"
-                    disabled={form.processing}
+                    disabled={form.processing || Boolean(preview)}
                     className="w-full sm:w-auto"
                 >
                     {form.processing ? f.sending : f.submit}

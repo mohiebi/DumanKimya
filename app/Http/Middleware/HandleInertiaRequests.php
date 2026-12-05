@@ -46,9 +46,13 @@ class HandleInertiaRequests extends Middleware
             'canManageQuotes' => $request->user()?->can('manage-quotes') ?? false,
             'canManageCms' => $request->user()?->can('manage-cms') ?? false,
             'canManageStaff' => $request->user()?->can('manage-staff') ?? false,
-            'cmsHome' => fn () => Schema::hasTable('cms_page_revisions')
-                ? (($row = DB::table('cms_page_revisions')->where('page', 'home')->where('published', true)->orderByDesc('id')->first()) ? json_decode($row->content, true) : null)
-                : null,
+            'cmsNavigation' => fn () => $request->user()?->can('manage-cms')
+                ? collect(config('cms.pages'))->map(fn (array $page, string $key) => ['key' => $key, 'title' => $page['title']])->values()->all()
+                : [],
+            'cmsPages' => fn () => $request->routeIs('site.*', 'cms.pages.preview') && Schema::hasTable('cms_page_revisions')
+                ? DB::table('cms_page_revisions')->where('published', true)->orderBy('id')->pluck('content', 'page')
+                    ->map(fn (string $content) => json_decode($content, true))->all()
+                : [],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }
