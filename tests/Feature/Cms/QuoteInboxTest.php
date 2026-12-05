@@ -24,6 +24,7 @@ test('an administrator can search and update quote requests', function () {
         'contact_person' => 'Buyer',
         'email' => 'buyer@example.com',
         'products' => '["calcium-chloride"]',
+        'product_snapshot' => '{"calcium-chloride":{"en":"Calcium chloride","tr":"Kalsiyum klorür","formula":"CaCl₂"}}',
         'consent' => true,
         'language' => 'en',
         'created_at' => now(),
@@ -31,7 +32,8 @@ test('an administrator can search and update quote requests', function () {
 
     $this->actingAs($admin)->get(route('cms.quotes.index', ['search' => 'Example']))
         ->assertOk()->assertInertia(fn ($page) => $page->component('cms/quotes/index')->has('quotes.data', 1)->where('newCount', 1));
-    $this->actingAs($admin)->get(route('cms.quotes.show', $id))->assertOk();
+    $this->actingAs($admin)->get(route('cms.quotes.show', $id))->assertOk()
+        ->assertInertia(fn ($page) => $page->where('quote.product_snapshot.calcium-chloride.en', 'Calcium chloride'));
     $this->actingAs($admin)->patch(route('cms.quotes.update', $id), [
         'status' => 'in_progress',
         'internal_notes' => 'Preparing a response',

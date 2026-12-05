@@ -44,6 +44,7 @@ class QuoteInboxController extends Controller
         $record = DB::table('quote_requests')->where('id', $quote)->first();
         abort_if($record === null, 404);
         $record->products = json_decode($record->products, true, flags: JSON_THROW_ON_ERROR);
+        $record->product_snapshot = json_decode($record->product_snapshot ?? '{}', true, flags: JSON_THROW_ON_ERROR);
 
         return Inertia::render('cms/quotes/show', ['quote' => $record]);
     }
