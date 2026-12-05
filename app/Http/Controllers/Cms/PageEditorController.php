@@ -37,35 +37,36 @@ class PageEditorController extends Controller
     public function store(Request $request, string $page): RedirectResponse
     {
         $definition = $this->definition($page);
-        $fields = $definition['fields'];
+        $sections = ['en' => $definition['fields'], 'tr' => $definition['fields']];
+        if (! empty($definition['sharedFields'])) {
+            $sections['shared'] = $definition['sharedFields'];
+        }
+
         $rules = [
             'base_revision' => ['nullable', 'integer'],
-            'content' => ['required', 'array:en,tr'],
+            'content' => ['required', 'array:'.implode(',', array_keys($sections))],
             'publish' => ['required', 'boolean'],
         ];
+        $attributes = [];
+        $publishRules = [];
 
-        foreach (['en', 'tr'] as $lang) {
-            $rules["content.{$lang}"] = ['sometimes', 'array:'.implode(',', array_keys($fields))];
+        foreach ($sections as $section => $fields) {
+            $rules["content.{$section}"] = ['sometimes', 'array:'.implode(',', array_keys($fields))];
             foreach ($fields as $key => $field) {
-                $rules["content.{$lang}.{$key}"] = $this->fieldRules(array_slice($field, 1), false);
-                $attributes["content.{$lang}.{$key}"] = $field[0];
+                $path = "content.{$section}.{$key}";
+                $options = array_slice($field, 1);
+                $rules[$path] = $this->fieldRules($options, false);
+                $publishRules[$path] = $this->fieldRules($options, true);
+                $attributes[$path] = $field[0];
             }
         }
 
         $validated = $request->validate($rules, [], $attributes);
 
-        $this->writeRevision($request, $page, isset($validated['base_revision']) ? (int) $validated['base_revision'] : null, (bool) $validated['publish'], function (array $previous) use ($validated, $fields, $attributes): array {
+        $this->writeRevision($request, $page, isset($validated['base_revision']) ? (int) $validated['base_revision'] : null, (bool) $validated['publish'], function (array $previous) use ($validated, $publishRules, $attributes): array {
             $content = array_replace_recursive($previous, $validated['content']);
 
             if ($validated['publish']) {
-                $publishRules = [];
-                foreach (['en', 'tr'] as $lang) {
-                    foreach ($fields as $key => $field) {
-                        $path = "content.{$lang}.{$key}";
-                        $publishRules[$path] = $this->fieldRules(array_slice($field, 1), true);
-                    }
-                }
-
                 Validator::make(['content' => $content], $publishRules, [], $attributes)->validate();
             }
 
@@ -127,11 +128,30 @@ class PageEditorController extends Controller
 
     private function fieldRules(array $options, bool $publish): array
     {
-        return [
+        $rules = [
             $publish && in_array('required', $options, true) ? 'required' : 'nullable',
             'string',
-            in_array('long', $options, true) ? 'max:20000' : 'max:200',
+            match (true) {
+                in_array('long', $options, true) => 'max:20000',
+                in_array('url', $options, true) => 'max:2048',
+                default => 'max:200',
+            },
         ];
+
+        foreach ($options as $option) {
+            $rule = match ($option) {
+                'email' => 'email',
+                'phone' => 'regex:/^\+?[0-9][0-9 ()-]{5,29}$/D',
+                'digits' => 'regex:/^[1-9][0-9]{6,14}$/D',
+                'url' => 'url:https',
+                default => null,
+            };
+            if ($rule) {
+                $rules[] = $rule;
+            }
+        }
+
+        return $rules;
     }
 
     private function writeRevision(Request $request, string $page, ?int $base, bool $publish, Closure $content): void

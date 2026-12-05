@@ -10,11 +10,14 @@ import {
 } from '@/i18n/use-lang';
 import { preview, restore, store } from '@/routes/cms/pages';
 
+type Fields = Record<string, [string, ...string[]]>;
+
 type Props = {
     pageKey: string;
     definition: {
         title: string;
-        fields: Record<string, [string, ...string[]]>;
+        fields: Fields;
+        sharedFields?: Fields;
     };
     revision: { id: number; content: string; published: boolean } | null;
     history: {
@@ -64,9 +67,33 @@ function EditorForm({ pageKey, definition, revision, history }: Props) {
 
     const form = useForm({
         base_revision: revision?.id ?? null,
-        content: { en: initialFields('en'), tr: initialFields('tr') },
+        content: {
+            en: initialFields('en'),
+            tr: initialFields('tr'),
+            ...(definition.sharedFields ? { shared: saved.shared ?? {} } : {}),
+        },
         publish: false,
     });
+
+    function renderFields(section: Lang | 'shared', fields: Fields) {
+        return Object.entries(fields).map(([field, definition]) => (
+            <EditorField
+                key={field}
+                definition={definition}
+                value={form.data.content[section]?.[field] ?? ''}
+                error={form.errors[`content.${section}.${field}`]}
+                onChange={(value) =>
+                    form.setData('content', {
+                        ...form.data.content,
+                        [section]: {
+                            ...form.data.content[section],
+                            [field]: value,
+                        },
+                    })
+                }
+            />
+        ));
+    }
 
     function save(publish: boolean) {
         form.transform((data) => ({ ...data, publish }));
@@ -130,73 +157,18 @@ function EditorForm({ pageKey, definition, revision, history }: Props) {
                             <legend className="px-2 font-bold">
                                 {lang === 'en' ? 'English' : 'Türkçe'}
                             </legend>
-                            {fields.map(([field, [label, ...options]]) => {
-                                const error =
-                                    form.errors[`content.${lang}.${field}`];
-                                const attributes = {
-                                    value: form.data.content[lang][field] ?? '',
-                                    'aria-invalid': Boolean(error),
-                                    onChange: (
-                                        event: React.ChangeEvent<
-                                            | HTMLInputElement
-                                            | HTMLTextAreaElement
-                                        >,
-                                    ) =>
-                                        form.setData('content', {
-                                            ...form.data.content,
-                                            [lang]: {
-                                                ...form.data.content[lang],
-                                                [field]: event.target.value,
-                                            },
-                                        }),
-                                };
-                                return (
-                                    <label
-                                        key={field}
-                                        className="block space-y-1"
-                                    >
-                                        <span className="font-bold" lang="en">
-                                            {label}
-                                        </span>
-                                        {options.includes('long') ? (
-                                            <textarea
-                                                {...attributes}
-                                                rows={
-                                                    options.includes(
-                                                        'paragraphs',
-                                                    )
-                                                        ? 8
-                                                        : 3
-                                                }
-                                                className="block w-full rounded-md border border-input bg-background p-2 text-sm focus-visible:outline-ring"
-                                            />
-                                        ) : (
-                                            <Input {...attributes} />
-                                        )}
-                                        {options.includes('paragraphs') && (
-                                            <span
-                                                className="text-sm text-muted-foreground"
-                                                lang="en"
-                                            >
-                                                Separate paragraphs with a blank
-                                                line.
-                                            </span>
-                                        )}
-                                        {error && (
-                                            <span
-                                                role="alert"
-                                                className="block text-sm text-destructive"
-                                                lang="en"
-                                            >
-                                                {error}
-                                            </span>
-                                        )}
-                                    </label>
-                                );
-                            })}
+                            {renderFields(lang, definition.fields)}
                         </fieldset>
                     ))}
                 </div>
+                {definition.sharedFields && (
+                    <fieldset className="grid gap-4 rounded-lg border p-4 sm:p-5 md:grid-cols-2">
+                        <legend className="px-2 font-bold">
+                            Shared by both languages
+                        </legend>
+                        {renderFields('shared', definition.sharedFields)}
+                    </fieldset>
+                )}
                 <div className="flex flex-wrap gap-3">
                     <Button
                         type="submit"
@@ -264,5 +236,56 @@ function EditorForm({ pageKey, definition, revision, history }: Props) {
                 </section>
             )}
         </div>
+    );
+}
+
+function EditorField({
+    definition: [label, ...options],
+    value,
+    error,
+    onChange,
+}: {
+    definition: Fields[string];
+    value: string;
+    error?: string;
+    onChange: (value: string) => void;
+}) {
+    const attributes = {
+        value,
+        'aria-invalid': Boolean(error),
+        onChange: (
+            event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+        ) => onChange(event.target.value),
+    };
+
+    return (
+        <label className="block space-y-1">
+            <span className="font-bold" lang="en">
+                {label}
+            </span>
+            {options.includes('long') ? (
+                <textarea
+                    {...attributes}
+                    rows={options.includes('paragraphs') ? 8 : 3}
+                    className="block w-full rounded-md border border-input bg-background p-2 text-sm focus-visible:outline-ring"
+                />
+            ) : (
+                <Input {...attributes} />
+            )}
+            {options.includes('paragraphs') && (
+                <span className="text-sm text-muted-foreground" lang="en">
+                    Separate paragraphs with a blank line.
+                </span>
+            )}
+            {error && (
+                <span
+                    role="alert"
+                    className="block text-sm text-destructive"
+                    lang="en"
+                >
+                    {error}
+                </span>
+            )}
+        </label>
     );
 }

@@ -33,5 +33,25 @@ return [
                 'bandSub' => ['Quote banner description', 'long'],
             ],
         ],
+        'contact' => [
+            'title' => 'Contact page',
+            'fields' => [
+                'title' => ['Heading', 'required'],
+                'sub' => ['Introduction', 'required', 'long'],
+                'formTitle' => ['Quote form heading'],
+                'address' => ['Address label'],
+                'phone' => ['Phone label'],
+                'whatsapp' => ['WhatsApp label'],
+                'email' => ['Email label'],
+                'map' => ['Map link label'],
+                'companyAddress' => ['Company address', 'long'],
+            ],
+            'sharedFields' => [
+                'phone' => ['Company phone', 'phone'],
+                'whatsappNumber' => ['WhatsApp number (digits with country code)', 'digits'],
+                'email' => ['Company email', 'email'],
+                'mapUrl' => ['Map URL', 'url'],
+            ],
+        ],
     ],
 ];

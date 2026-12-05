@@ -67,3 +67,29 @@ test('restoring an older revision creates a draft and leaves the published copy 
     $this->get(route('cms.pages.preview', ['home', 'en']))
         ->assertInertia(fn ($page) => $page->where('cmsPreview.content.en.heroTitle', 'Original'));
 });
+
+test('contact details and localized copy are shared with the public site only after publishing', function () {
+    $editor = User::factory()->create(['cms_role' => 'editor']);
+    $content = [
+        'en' => ['title' => 'Contact sales', 'sub' => 'Get in touch', 'companyAddress' => 'English address'],
+        'tr' => ['title' => 'Satış ekibi', 'sub' => 'Bize ulaşın', 'companyAddress' => 'Türkçe adres'],
+        'shared' => ['phone' => '+90 212 555 1234', 'email' => 'sales@example.com', 'mapUrl' => 'https://example.com/map'],
+    ];
+
+    $this->actingAs($editor)->post(route('cms.pages.store', 'contact'), [
+        'content' => array_replace($content, ['shared' => ['mapUrl' => 'http://example.com/map']]),
+        'publish' => false,
+    ])->assertSessionHasErrors('content.shared.mapUrl');
+    $this->post(route('cms.pages.store', 'contact'), ['content' => $content, 'publish' => false])->assertRedirect();
+    $this->get(route('site.en.about'))->assertInertia(fn ($page) => $page->missing('cmsPages.contact'));
+
+    $this->post(route('cms.pages.store', 'contact'), [
+        'base_revision' => DB::table('cms_page_revisions')->value('id'),
+        'content' => $content,
+        'publish' => true,
+    ])->assertRedirect();
+    $this->get(route('site.tr.contact'))->assertInertia(fn ($page) => $page
+        ->where('cmsPages.contact.tr.companyAddress', 'Türkçe adres'));
+    $this->get(route('site.en.home'))->assertInertia(fn ($page) => $page
+        ->where('cmsPages.contact.shared.email', 'sales@example.com'));
+});

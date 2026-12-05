@@ -1,11 +1,11 @@
-import { NAV, PATHS, CONTACT } from '@/i18n/config';
+import { NAV, PATHS } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
 import { LocalLink } from './LocalLink';
 import { Logo } from './Logo';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 export function Footer() {
-    const { lang, d } = useLang();
+    const { lang, d, contact } = useLang();
     return (
         <footer className="border-t bg-surface-alt">
             <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -35,12 +35,12 @@ export function Footer() {
                         {d.footer.contact}
                     </h2>
                     <address className="space-y-2 text-sm not-italic">
-                        <p>{CONTACT.address}</p>
+                        <p>{contact.address}</p>
                         <p>
-                            {d.contact.phone}: {CONTACT.phone}
+                            {d.contact.phone}: {contact.phone}
                         </p>
                         <p>
-                            {d.contact.email}: {CONTACT.email}
+                            {d.contact.email}: {contact.email}
                         </p>
                     </address>
                     <div className="mt-6">

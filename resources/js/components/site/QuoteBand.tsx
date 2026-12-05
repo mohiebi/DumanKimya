@@ -1,11 +1,11 @@
 import { Phone } from 'lucide-react';
 import { Button } from '@/components/site/ui/button';
-import { PATHS, CONTACT } from '@/i18n/config';
+import { PATHS } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
 import { LocalLink } from './LocalLink';
 
 export function QuoteBand() {
-    const { lang, d } = useLang();
+    const { lang, d, contact } = useLang();
     return (
         <section className="bg-primary text-primary-foreground">
             <div className="container-page flex flex-col gap-8 py-14 md:flex-row md:items-center md:justify-between md:py-16">
@@ -24,11 +24,11 @@ export function QuoteBand() {
                         </LocalLink>
                     </Button>
                     <a
-                        href={CONTACT.phoneHref || undefined}
+                        href={contact.phoneHref}
                         className="inline-flex h-12 items-center justify-center gap-2 rounded-md border border-primary-foreground/40 px-6 text-[0.9375rem] font-medium"
                     >
                         <Phone className="size-4" aria-hidden="true" />
-                        {CONTACT.phone}
+                        {contact.phone}
                     </a>
                 </div>
             </div>

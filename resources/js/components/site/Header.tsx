@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Menu, X, Phone } from 'lucide-react';
 import { Button } from '@/components/site/ui/button';
-import { NAV, PATHS, CONTACT } from '@/i18n/config';
+import { NAV, PATHS } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
 import { LocalLink } from './LocalLink';
 import { Logo } from './Logo';
@@ -9,7 +9,7 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 import { cn } from '@/lib/utils';
 
 export function Header() {
-    const { lang, d, pathname } = useLang();
+    const { lang, d, pathname, contact } = useLang();
     const [open, setOpen] = useState(false);
     const isActive = (path: string) =>
         path === PATHS.home[lang]
@@ -100,11 +100,11 @@ export function Header() {
                             </Button>
                             <div className="flex items-center justify-between">
                                 <a
-                                    href={CONTACT.phoneHref || undefined}
+                                    href={contact.phoneHref}
                                     className="flex items-center gap-2 text-sm text-ink"
                                 >
                                     <Phone className="size-4 text-primary" />
-                                    {CONTACT.phone}
+                                    {contact.phone}
                                 </a>
                                 <LanguageSwitcher />
                             </div>

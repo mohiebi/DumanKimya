@@ -6,7 +6,7 @@ import {
     MessageCircle,
     Phone,
 } from 'lucide-react';
-import { PATHS, CONTACT, type Lang } from '@/i18n/config';
+import { PATHS, type Lang } from '@/i18n/config';
 import { DICT } from '@/i18n/dict';
 import { useLang } from '@/i18n/use-lang';
 import { PRODUCTS, productPath, type Product } from '@/data/products';
@@ -355,25 +355,27 @@ export function AboutPage({ lang }: { lang: Lang }) {
 }
 
 export function ContactPage({ lang }: { lang: Lang }) {
-    const { d } = useLang();
-    const wa = CONTACT.whatsappNumber
-        ? `https://wa.me/${CONTACT.whatsappNumber}`
-        : undefined;
+    const { d, contact } = useLang();
     const rows = [
-        { Icon: MapPin, label: d.contact.address, value: CONTACT.address },
+        { Icon: MapPin, label: d.contact.address, value: contact.address },
         {
             Icon: Phone,
             label: d.contact.phone,
-            value: CONTACT.phone,
-            href: CONTACT.phoneHref || undefined,
+            value: contact.phone,
+            href: contact.phoneHref,
         },
         {
             Icon: MessageCircle,
             label: d.contact.whatsapp,
-            value: CONTACT.phone,
-            href: wa,
+            value: contact.whatsapp,
+            href: contact.whatsappHref,
         },
-        { Icon: Mail, label: d.contact.email, value: CONTACT.email },
+        {
+            Icon: Mail,
+            label: d.contact.email,
+            value: contact.email,
+            href: contact.emailHref,
+        },
     ];
     return (
         <>
@@ -391,31 +393,49 @@ export function ContactPage({ lang }: { lang: Lang }) {
                 </section>
                 <aside className="space-y-6">
                     <ul className="space-y-5">
-                        {rows.map(({ Icon, label, value, href }) => (
-                            <li key={label} className="flex gap-3">
-                                <Icon
-                                    className="mt-0.5 size-5 shrink-0 text-primary"
-                                    aria-hidden="true"
-                                />
-                                <div>
-                                    <p className="text-sm text-muted-foreground">
-                                        {label}
-                                    </p>
-                                    {href ? (
-                                        <a href={href} className="font-medium">
-                                            {value}
-                                        </a>
-                                    ) : (
-                                        <p className="font-medium">{value}</p>
-                                    )}
-                                </div>
-                            </li>
-                        ))}
+                        {rows
+                            .filter(({ value }) => value)
+                            .map(({ Icon, label, value, href }) => (
+                                <li key={label} className="flex gap-3">
+                                    <Icon
+                                        className="mt-0.5 size-5 shrink-0 text-primary"
+                                        aria-hidden="true"
+                                    />
+                                    <div>
+                                        <p className="text-sm text-muted-foreground">
+                                            {label}
+                                        </p>
+                                        {href ? (
+                                            <a
+                                                href={href}
+                                                className="font-medium"
+                                            >
+                                                {value}
+                                            </a>
+                                        ) : (
+                                            <p className="font-medium">
+                                                {value}
+                                            </p>
+                                        )}
+                                    </div>
+                                </li>
+                            ))}
                     </ul>
-                    <Placeholder
-                        label={d.contact.map}
-                        className="aspect-[4/3] w-full"
-                    />
+                    {contact.mapUrl ? (
+                        <a
+                            href={contact.mapUrl}
+                            className="font-bold text-primary underline"
+                            target="_blank"
+                            rel="noreferrer"
+                        >
+                            {d.contact.map}
+                        </a>
+                    ) : (
+                        <Placeholder
+                            label={d.contact.map}
+                            className="aspect-[4/3] w-full"
+                        />
+                    )}
                 </aside>
             </div>
         </>

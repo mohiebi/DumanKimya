@@ -1,11 +1,11 @@
 import { usePage } from '@inertiajs/react';
 import { useMemo } from 'react';
-import type { Lang, PageKey } from './config';
+import { CONTACT, type Lang, type PageKey } from './config';
 import { DICT, type Dict } from './dict';
 import { langFromPath } from './paths';
 
 export type LocalizedFields = Record<string, string | null>;
-export type PageContent = Partial<Record<Lang, LocalizedFields>>;
+export type PageContent = Partial<Record<Lang | 'shared', LocalizedFields>>;
 export type PublishedPages = Record<string, PageContent | undefined>;
 
 export function readField(section: unknown, key: string): unknown {
@@ -87,5 +87,30 @@ export function useLang() {
     );
     const d = useMemo(() => applyCopy(lang, pages), [lang, pages]);
 
-    return { lang, d, pathname, pages, preview: props.cmsPreview?.page };
+    const details = pages.contact?.shared;
+    const contact = {
+        address: pages.contact?.[lang]?.companyAddress ?? CONTACT.address,
+        email: details?.email ?? CONTACT.email,
+        emailHref: details?.email ? `mailto:${details.email}` : undefined,
+        phone: details?.phone ?? CONTACT.phone,
+        phoneHref: details?.phone
+            ? `tel:${details.phone.replace(/[^+\d]/g, '')}`
+            : undefined,
+        whatsapp: details?.whatsappNumber
+            ? `+${details.whatsappNumber}`
+            : undefined,
+        whatsappHref: details?.whatsappNumber
+            ? `https://wa.me/${details.whatsappNumber}`
+            : undefined,
+        mapUrl: details?.mapUrl ?? undefined,
+    };
+
+    return {
+        lang,
+        d,
+        pathname,
+        pages,
+        contact,
+        preview: props.cmsPreview?.page,
+    };
 }

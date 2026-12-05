@@ -1,16 +1,13 @@
 import { MessageCircle } from 'lucide-react';
-import { CONTACT } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
 
 export function WhatsAppButton() {
-    const { d } = useLang();
-    // TODO: set CONTACT.whatsappNumber once Duman Kimya supplies it.
-    const href = CONTACT.whatsappNumber
-        ? `https://wa.me/${CONTACT.whatsappNumber}`
-        : undefined;
+    const { d, contact } = useLang();
+    if (!contact.whatsappHref) return null;
+
     return (
         <a
-            href={href}
+            href={contact.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={d.cta.whatsapp}

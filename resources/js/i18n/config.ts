@@ -38,8 +38,6 @@ export const LANG_STORAGE_KEY = 'dk-lang';
 /** Contact placeholders — to be supplied by Duman Kimya. */
 export const CONTACT = {
     phone: '[+90 phone number]',
-    phoneHref: '',
-    whatsappNumber: '', // digits only, e.g. 905xxxxxxxxx — TODO: supply
     email: '[email address]',
     address: '[company address]',
 };
