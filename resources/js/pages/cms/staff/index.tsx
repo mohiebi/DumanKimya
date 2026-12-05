@@ -5,7 +5,7 @@ type Staff = { id: number; name: string; email: string; cms_role: 'admin' | 'edi
 
 export default function StaffIndex({ staff }: { staff: Staff[] }) {
     return (
-        <div className="max-w-4xl space-y-8 p-6">
+        <div className="w-full min-w-0 space-y-8 p-4 sm:p-6">
             <Head title="Staff" />
             <div><h1 className="text-2xl font-bold">Staff</h1><p className="text-muted-foreground">Create accounts and manage roles.</p></div>
             <Form {...store.form()} resetOnSuccess className="grid gap-3 rounded-lg border p-5 md:grid-cols-4">
