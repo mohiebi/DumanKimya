@@ -29,7 +29,7 @@ function HomeEditorForm({ revision }: { revision: Revision | null }) {
             <h1 className="text-2xl font-bold">Home page</h1>
             <p className="text-muted-foreground">Edit the main headline and introduction in both languages.</p>
             {form.errors.base_revision && <p role="alert" className="text-destructive">{form.errors.base_revision}</p>}
-            {(['en', 'tr'] as const).map((language) => (
+            <div className="grid gap-4 lg:grid-cols-2">{(['en', 'tr'] as const).map((language) => (
                 <fieldset key={language} className="space-y-4 rounded-lg border p-5">
                     <legend className="px-2 font-bold">{language === 'en' ? 'English' : 'Türkçe'}</legend>
                     {([['heroTitle', 'Headline'], ['heroAccent', 'Headline accent'], ['heroSub', 'Introduction']] as const).map(([field, label]) => (
@@ -40,7 +40,7 @@ function HomeEditorForm({ revision }: { revision: Revision | null }) {
                         </label>
                     ))}
                 </fieldset>
-            ))}
+            ))}</div>
             <div className="flex gap-3">
                 <button type="button" disabled={form.processing} onClick={() => save(false)} className="rounded-md border px-4 py-2">Save draft</button>
                 <button type="button" disabled={form.processing} onClick={() => save(true)} className="rounded-md bg-primary px-4 py-2 text-primary-foreground">Publish both languages</button>
