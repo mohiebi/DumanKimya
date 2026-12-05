@@ -7,6 +7,10 @@ type HomeText = { heroTitle: string; heroAccent: string; heroSub: string };
 type Revision = { id: number; content: string; published: boolean; created_at: string };
 
 export default function HomeEditor({ revision }: { revision: Revision | null }) {
+    return <HomeEditorForm key={revision?.id ?? 'new'} revision={revision} />;
+}
+
+function HomeEditorForm({ revision }: { revision: Revision | null }) {
     const defaults = (language: Language): HomeText => {
         const { heroTitle, heroAccent, heroSub } = DICT[language].home;
         return { heroTitle, heroAccent, heroSub };
