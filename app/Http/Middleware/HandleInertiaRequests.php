@@ -3,6 +3,8 @@
 namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -42,6 +44,10 @@ class HandleInertiaRequests extends Middleware
                 'user' => $request->user(),
             ],
             'canManageQuotes' => $request->user()?->can('manage-quotes') ?? false,
+            'canManageCms' => $request->user()?->can('manage-cms') ?? false,
+            'cmsHome' => fn () => Schema::hasTable('cms_page_revisions')
+                ? (($row = DB::table('cms_page_revisions')->where('page', 'home')->where('published', true)->orderByDesc('id')->first()) ? json_decode($row->content, true) : null)
+                : null,
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }

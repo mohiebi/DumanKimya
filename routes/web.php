@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Cms\PageEditorController;
 use App\Http\Controllers\Cms\QuoteInboxController;
 use App\Http\Controllers\QuoteRequestController;
 use Illuminate\Support\Facades\File;
@@ -49,6 +50,8 @@ Route::post('quote-requests', QuoteRequestController::class)->name('quote-reques
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard/content/home', [PageEditorController::class, 'edit'])->middleware('can:manage-cms')->name('cms.home.edit');
+    Route::post('dashboard/content/home', [PageEditorController::class, 'store'])->middleware('can:manage-cms')->name('cms.home.store');
     Route::get('dashboard/quotes', [QuoteInboxController::class, 'index'])->middleware('can:manage-quotes')->name('cms.quotes.index');
     Route::get('dashboard/quotes/{quote}', [QuoteInboxController::class, 'show'])->middleware('can:manage-quotes')->name('cms.quotes.show');
     Route::patch('dashboard/quotes/{quote}', [QuoteInboxController::class, 'update'])->middleware('can:manage-quotes')->name('cms.quotes.update');
