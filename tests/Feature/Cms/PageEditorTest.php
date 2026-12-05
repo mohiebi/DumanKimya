@@ -117,6 +117,7 @@ test('a localized page can be edited and published while other pages keep their 
 })->with([
     'privacy policy' => ['privacy', ['body' => "First paragraph.\n\nSecond paragraph."]],
     'certificates' => ['certificates', ['sub' => 'Certificates introduction']],
+    'about' => ['about', ['sub' => 'About introduction', 'body' => 'Company history']],
 ]);
 
 test('certificate files stay private until a live entry references them', function () {

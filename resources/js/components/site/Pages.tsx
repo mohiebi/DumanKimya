@@ -17,7 +17,7 @@ import { QuoteBand } from '@/components/site/QuoteBand';
 import { QuoteForm } from '@/components/site/QuoteForm';
 import { PageHeader } from '@/components/site/PageHeader';
 import { Placeholder } from '@/components/site/Placeholder';
-import { FACILITY_PHOTOS, ABOUT_PHOTO } from '@/data/facility';
+import { aboutPhotos } from '@/data/facility';
 import { Hero } from '@/components/site/Hero';
 import { CertificateWall } from '@/components/site/CertificateWall';
 
@@ -290,7 +290,8 @@ export function CertificatesPage({ lang }: { lang: Lang }) {
 }
 
 export function AboutPage({ lang }: { lang: Lang }) {
-    const { d } = useLang();
+    const { d, pages, preview } = useLang();
+    const photos = aboutPhotos(pages.about, preview === 'about');
     return (
         <>
             <PageHeader
@@ -319,7 +320,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
                     </dl>
                 </div>
                 <img
-                    src={ABOUT_PHOTO}
+                    src={photos.main}
                     alt={d.about.image}
                     className="aspect-[4/5] w-full rounded-lg object-cover lg:aspect-auto lg:h-full"
                     loading="lazy"
@@ -331,9 +332,9 @@ export function AboutPage({ lang }: { lang: Lang }) {
                         {d.about.galleryTitle}
                     </h2>
                     <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-                        {FACILITY_PHOTOS.map((src, i) => (
+                        {photos.gallery.map((src, i) => (
                             <figure
-                                key={src}
+                                key={i}
                                 className={
                                     i === 0 ? 'col-span-2 row-span-2' : ''
                                 }
