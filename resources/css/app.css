@@ -136,6 +136,23 @@
     --chart-2: var(--brand-white);
 }
 
+.cms-sidebar {
+    --sidebar: var(--brand-charcoal);
+    --sidebar-foreground: var(--brand-white);
+    --sidebar-accent: color-mix(
+        in srgb,
+        var(--brand-charcoal) 86%,
+        var(--brand-white)
+    );
+    --sidebar-accent-foreground: var(--brand-white);
+    --sidebar-border: color-mix(
+        in srgb,
+        var(--brand-charcoal) 74%,
+        var(--brand-white)
+    );
+    --sidebar-ring: var(--brand-amber);
+}
+
 @layer base {
     * {
         @apply border-border outline-ring/50;

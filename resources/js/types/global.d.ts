@@ -12,6 +12,10 @@ declare module '@inertiajs/core' {
             name: string;
             auth: Auth;
             sidebarOpen: boolean;
+            canManageCms: boolean;
+            canManageQuotes: boolean;
+            canManageStaff: boolean;
+            cmsNavigation: { key: string; title: string }[];
             [key: string]: unknown;
         };
     }

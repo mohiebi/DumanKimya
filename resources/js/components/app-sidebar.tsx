@@ -1,16 +1,9 @@
 import { Link, usePage } from '@inertiajs/react';
-import {
-    BookOpen,
-    FolderGit2,
-    LayoutGrid,
-    Mail,
-    FileText,
-    Users,
-} from 'lucide-react';
+import { LayoutGrid, X } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
-import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
+import { Button } from '@/components/ui/button';
 import {
     Sidebar,
     SidebarContent,
@@ -19,77 +12,81 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
+    useSidebar,
 } from '@/components/ui/sidebar';
+import { cmsPages, quoteRequests, staffManagement } from '@/lib/cms-navigation';
 import { dashboard } from '@/routes';
-import { index as quotesIndex } from '@/routes/cms/quotes';
-import { edit as editPage } from '@/routes/cms/pages';
-import { index as staffIndex } from '@/routes/cms/staff';
 import type { NavItem } from '@/types';
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-];
-
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        href: 'https://github.com/laravel/react-starter-kit',
-        icon: FolderGit2,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
-    },
+const overview: NavItem[] = [
+    { title: 'Dashboard', href: dashboard(), icon: LayoutGrid },
 ];
 
 export function AppSidebar() {
     const { canManageQuotes, canManageCms, canManageStaff, cmsNavigation } =
-        usePage<{
-            cmsNavigation: { key: string; title: string }[];
-        }>().props;
-    const items = [
-        ...mainNavItems,
-        ...(canManageCms
-            ? cmsNavigation.map(({ key, title }) => ({
-                  title,
-                  href: editPage(key),
-                  icon: FileText,
-              }))
-            : []),
-        ...(canManageQuotes
-            ? [{ title: 'Quote requests', href: quotesIndex(), icon: Mail }]
-            : []),
-        ...(canManageStaff
-            ? [{ title: 'Staff', href: staffIndex(), icon: Users }]
-            : []),
+        usePage().props;
+    const { isMobile, setOpenMobile } = useSidebar();
+    const pages = canManageCms ? cmsPages(cmsNavigation) : [];
+    const operations = [
+        ...(canManageQuotes ? [quoteRequests] : []),
+        ...(canManageStaff ? [staffManagement] : []),
     ];
+
     return (
-        <Sidebar collapsible="icon" variant="inset">
-            <SidebarHeader>
-                <SidebarMenu>
-                    <SidebarMenuItem>
-                        <SidebarMenuButton size="lg" asChild>
-                            <Link href={dashboard()} prefetch>
-                                <AppLogo />
-                            </Link>
-                        </SidebarMenuButton>
-                    </SidebarMenuItem>
-                </SidebarMenu>
-            </SidebarHeader>
+        <Sidebar collapsible="icon">
+            <div className="cms-sidebar flex min-h-0 flex-1 flex-col bg-sidebar text-sidebar-foreground">
+                <SidebarHeader className="min-h-16 shrink-0 flex-row items-center border-b border-sidebar-border">
+                    <SidebarMenu className="min-w-0 flex-1">
+                        <SidebarMenuItem>
+                            <SidebarMenuButton
+                                size="lg"
+                                asChild
+                                className="cursor-pointer rounded-sm px-3 group-data-[collapsible=icon]:justify-center hover:bg-transparent"
+                            >
+                                <Link
+                                    href={dashboard()}
+                                    aria-label="Duman Kimya dashboard"
+                                    onSuccess={() => setOpenMobile(false)}
+                                >
+                                    <AppLogo onCharcoal />
+                                </Link>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                    </SidebarMenu>
+                    {isMobile && (
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            className="size-11 shrink-0 cursor-pointer text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:ring-sidebar-ring"
+                            aria-label="Close navigation"
+                            onClick={() => setOpenMobile(false)}
+                        >
+                            <X aria-hidden="true" />
+                        </Button>
+                    )}
+                </SidebarHeader>
 
-            <SidebarContent>
-                <NavMain items={items} />
-            </SidebarContent>
+                <SidebarContent className="py-3">
+                    <nav aria-label="CMS navigation" className="space-y-2">
+                        <NavMain items={overview} />
+                        {pages.length > 0 && (
+                            <NavMain items={pages} label="Website pages" />
+                        )}
+                        {operations.length > 0 && (
+                            <NavMain
+                                items={operations}
+                                label="Operations"
+                                includeChildren
+                            />
+                        )}
+                    </nav>
+                </SidebarContent>
 
-            <SidebarFooter>
-                <NavFooter items={footerNavItems} className="mt-auto" />
-                <NavUser />
-            </SidebarFooter>
+                <SidebarFooter className="border-t border-sidebar-border">
+                    <NavUser />
+                </SidebarFooter>
+            </div>
         </Sidebar>
     );
 }
