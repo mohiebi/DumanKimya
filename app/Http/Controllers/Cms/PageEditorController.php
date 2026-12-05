@@ -135,12 +135,16 @@ class PageEditorController extends Controller
         ]);
     }
 
+    /** @param array<string, mixed> $props */
     private function previewResponse(Request $request, string $component, array $props): SymfonyResponse
     {
-        return Inertia::render($component, $props)->toResponse($request)->withHeaders([
+        $response = Inertia::render($component, $props)->toResponse($request);
+        $response->headers->add([
             'Cache-Control' => 'private, no-store',
             'X-Robots-Tag' => 'noindex, nofollow',
         ]);
+
+        return $response;
     }
 
     public function restore(Request $request, string $page, int $revision): RedirectResponse
@@ -148,15 +152,16 @@ class PageEditorController extends Controller
         $this->definition($page);
         $validated = $request->validate(['base_revision' => ['required', 'integer']]);
         $this->writeRevision($request, $page, (int) $validated['base_revision'], false, function () use ($page, $revision): array {
-            $source = $this->revisions($page)->find($revision);
-            abort_if(! $source, 404);
+            $source = $this->revisions($page)->where('id', $revision)->value('content');
+            abort_unless(is_string($source), 404);
 
-            return json_decode($source->content, true, flags: JSON_THROW_ON_ERROR);
+            return json_decode($source, true, flags: JSON_THROW_ON_ERROR);
         });
 
         return to_route('cms.pages.edit', $page);
     }
 
+    /** @return array{title: string, fields: array<string, non-empty-list<string>>, sharedFields?: array<string, non-empty-list<string>>, entries?: array{label: string, fields: array<string, non-empty-list<string>>, sharedFields?: array<string, non-empty-list<string>>}} */
     private function definition(string $page): array
     {
         $definition = config('cms.pages')[$page] ?? null;
@@ -175,6 +180,10 @@ class PageEditorController extends Controller
         return DB::table('cms_page_revisions')->where('page', $page);
     }
 
+    /**
+     * @param  list<string>  $options
+     * @return list<string|Closure>
+     */
     private function fieldRules(string $page, array $options, bool $publish): array
     {
         $rules = [

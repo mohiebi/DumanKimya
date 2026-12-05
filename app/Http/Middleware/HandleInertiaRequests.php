@@ -47,7 +47,7 @@ class HandleInertiaRequests extends Middleware
             'canManageCms' => $request->user()?->can('manage-cms') ?? false,
             'canManageStaff' => $request->user()?->can('manage-staff') ?? false,
             'cmsNavigation' => fn () => $request->user()?->can('manage-cms')
-                ? collect(config('cms.pages'))->map(fn (array $page, string $key) => ['key' => $key, 'title' => $page['title']])->values()->all()
+                ? collect(config()->array('cms.pages'))->map(fn (array $page, string $key) => ['key' => $key, 'title' => $page['title']])->values()->all()
                 : [],
             'cmsPages' => fn () => $request->routeIs('site.*', 'cms.pages.preview') && Schema::hasTable('cms_page_revisions')
                 ? DB::table('cms_page_revisions')->where('published', true)->orderBy('id')->pluck('content', 'page')

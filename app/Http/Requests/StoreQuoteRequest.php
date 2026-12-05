@@ -6,10 +6,13 @@ use App\Actions\Cms\ProductCatalog;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/** @phpstan-import-type PublishedProduct from ProductCatalog */
 class StoreQuoteRequest extends FormRequest
 {
+    /** @var list<PublishedProduct>|null */
     private ?array $productCatalog = null;
 
+    /** @return list<PublishedProduct> */
     public function productCatalog(): array
     {
         return $this->productCatalog ??= app(ProductCatalog::class)->live();

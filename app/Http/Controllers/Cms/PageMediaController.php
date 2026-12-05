@@ -27,7 +27,7 @@ class PageMediaController extends Controller
 
         $extension = $uploaded->guessExtension();
         $name = Str::uuid().'.'.$extension;
-        abort_unless(preg_match('/^'.self::ASSET_PATTERN.'$/D', $name), 422);
+        abort_unless(preg_match('/^'.self::ASSET_PATTERN.'$/D', $name) === 1, 422);
         abort_unless($uploaded->storeAs("cms/{$page}", $name, 'local'), 500);
 
         return response()->json(['asset' => $name], 201);

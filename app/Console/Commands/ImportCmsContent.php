@@ -27,7 +27,8 @@ class ImportCmsContent extends Command
                     return false;
                 }
 
-                $content = $this->localizedCopy($copy, $page, array_keys($definition['fields']));
+                $fields = array_values(array_filter(array_keys($definition['fields']), is_string(...)));
+                $content = $this->localizedCopy($copy, $page, $fields);
                 if ($page === 'products') {
                     $content['items'] = $catalog->defaults();
                 }
@@ -55,6 +56,11 @@ class ImportCmsContent extends Command
         return self::SUCCESS;
     }
 
+    /**
+     * @param  array<string, array<string, mixed>>  $copy
+     * @param  list<string>  $fields
+     * @return array<string, array<string, string>>
+     */
     private function localizedCopy(array $copy, string $page, array $fields): array
     {
         $content = [];
@@ -74,6 +80,7 @@ class ImportCmsContent extends Command
         return $content;
     }
 
+    /** @return array<string, string> */
     private function facilityPhotos(): array
     {
         $photos = [

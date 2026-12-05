@@ -9,6 +9,7 @@ use Inertia\Response;
 
 class SiteProductController extends Controller
 {
+    /** @param 'en'|'tr' $lang */
     public function __invoke(ProductCatalog $catalog, string $slug, string $lang): Response|RedirectResponse
     {
         $entry = $catalog->resolve($lang, $slug);

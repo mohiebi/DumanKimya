@@ -6,19 +6,35 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
+use UnexpectedValueException;
 
+/**
+ * @phpstan-type PublishedTranslation array{slug: string, name: string, summary: string, grade?: string|null, packaging?: string|null, seoTitle?: string|null, seoDescription?: string|null}
+ * @phpstan-type PublishedProduct array{id: string, en: PublishedTranslation, tr: PublishedTranslation, shared?: array<string, string|null>}
+ * @phpstan-type DraftProduct array{id: string, en?: array<string, string|null>, tr?: array<string, string|null>, shared?: array<string, string|null>}
+ */
 class ProductCatalog
 {
+    /** @return list<PublishedProduct> */
     public function defaults(): array
     {
-        return File::json(resource_path('js/data/catalog-defaults.json'));
+        $entries = File::json(resource_path('js/data/catalog-defaults.json'), JSON_THROW_ON_ERROR);
+        if (! array_is_list($entries)) {
+            throw new UnexpectedValueException('The default product catalog must be a list.');
+        }
+
+        return $entries;
     }
 
+    /** @return list<PublishedProduct> */
     public function live(): array
     {
         return $this->content(true)['items'] ?? $this->defaults();
     }
 
+    /**
+     * @return ($published is true ? array{items?: list<PublishedProduct>, ...} : array{items?: list<DraftProduct>, ...})
+     */
     public function content(bool $published): array
     {
         if (! Schema::hasTable('cms_page_revisions')) {
@@ -32,6 +48,10 @@ class ProductCatalog
         return $revision ? json_decode($revision, true, flags: JSON_THROW_ON_ERROR) : [];
     }
 
+    /**
+     * @param  'en'|'tr'  $lang
+     * @return PublishedProduct|null
+     */
     public function resolve(string $lang, string $slug): ?array
     {
         $live = $this->live();
@@ -48,6 +68,7 @@ class ProductCatalog
         return collect($live)->first(fn (array $entry): bool => $entry['id'] === $id);
     }
 
+    /** @param list<PublishedProduct> $items */
     public function reserveSlugs(array $items): void
     {
         $claims = [];
@@ -75,6 +96,10 @@ class ProductCatalog
         }
     }
 
+    /**
+     * @param  'en'|'tr'  $lang
+     * @return array<array-key, string>
+     */
     private function originalSlugs(string $lang): array
     {
         return collect($this->defaults())->mapWithKeys(fn (array $entry): array => [$entry[$lang]['slug'] => $entry['id']])->all();

@@ -170,11 +170,13 @@ export function ProductPage({
                     <section>
                         <h2 className="text-xl font-bold">{p.industries}</h2>
                         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                            {publishedIndustries(pages.industries).filter((i) =>
-                                product.industries.includes(i.id),
-                            ).map((i) => (
-                                <IndustryItem key={i.id} industry={i} />
-                            ))}
+                            {publishedIndustries(pages.industries)
+                                .filter((i) =>
+                                    product.industries.includes(i.id),
+                                )
+                                .map((i) => (
+                                    <IndustryItem key={i.id} industry={i} />
+                                ))}
                         </div>
                     </section>
                     <section>

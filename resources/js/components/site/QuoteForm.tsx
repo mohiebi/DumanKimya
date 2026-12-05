@@ -12,7 +12,6 @@ import { useLang } from '@/i18n/use-lang';
 import { cn } from '@/lib/utils';
 import { store } from '@/routes/quote-requests';
 
-type ProductOption = ProductId | 'other';
 type ErrorKey = keyof ReturnType<typeof useLang>['d']['form']['errors'];
 
 const fields = [
@@ -40,9 +39,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
         country: '',
         quantity: '',
         unit: 'tonne',
-        products: preselect
-            ? ([preselect] as ProductOption[])
-            : ([] as ProductOption[]),
+        products: preselect ? [preselect] : [],
         delivery: '',
         message: '',
         consent: false,
@@ -101,7 +98,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
 
     const products = [
         ...catalog.map((product) => ({
-            id: product.id as ProductOption,
+            id: product.id,
             label: product.name[lang],
         })),
         { id: 'other' as const, label: f.other },
