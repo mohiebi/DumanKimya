@@ -32,6 +32,9 @@ return [
                 'bandTitle' => ['Quote banner heading'],
                 'bandSub' => ['Quote banner description', 'long'],
             ],
+            'sharedFields' => [
+                'heroImage' => ['Replace hero photo', 'image'],
+            ],
         ],
         'contact' => [
             'title' => 'Contact page',

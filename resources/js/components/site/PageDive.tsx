@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { HERO_PHOTO } from '@/data/facility';
+import { heroPhoto } from '@/data/facility';
 import { PATHS } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
 import { cn } from '@/lib/utils';
 
 export function PageDive() {
-    const { lang, pathname } = useLang();
+    const { lang, pathname, pages, preview } = useLang();
     const [transition, setTransition] = useState({
         pathname,
         count: 0,
@@ -34,7 +34,7 @@ export function PageDive() {
             )}
         >
             <img
-                src={HERO_PHOTO}
+                src={heroPhoto(pages.home, preview === 'home')}
                 alt=""
                 className="h-full w-full object-cover"
             />

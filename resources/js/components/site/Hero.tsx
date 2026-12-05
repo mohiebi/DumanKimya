@@ -2,17 +2,17 @@ import { ArrowDown, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/site/ui/button';
 import { PATHS } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
-import { HERO_PHOTO } from '@/data/facility';
+import { heroPhoto } from '@/data/facility';
 import { LocalLink } from './LocalLink';
 
 export function Hero() {
-    const { lang, d, catalog } = useLang();
+    const { lang, d, catalog, pages, preview } = useLang();
     const h = d.home;
 
     return (
         <section className="site-hero relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-hero-bg text-hero-foreground">
             <img
-                src={HERO_PHOTO}
+                src={heroPhoto(pages.home, preview === 'home')}
                 alt={h.heroImage}
                 fetchPriority="high"
                 className="absolute inset-0 -z-20 h-full w-full animate-hero-zoom object-cover"

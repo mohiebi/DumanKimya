@@ -19,8 +19,17 @@ export const FACILITY_PHOTOS = [
     storageHall,
     siteYard,
 ];
-export const HERO_PHOTO = warehouseExterior;
+const HERO_PHOTO = warehouseExterior;
 export const ABOUT_PHOTO = officeFacade;
+
+export function heroPhoto(
+    content: PageContent | undefined,
+    draft: boolean,
+): string {
+    const asset = content?.shared?.heroImage;
+    const url = draft ? preview.url : show.url;
+    return asset ? url(['home', asset]) : HERO_PHOTO;
+}
 
 export function aboutPhotos(content: PageContent | undefined, draft: boolean) {
     const url = draft ? preview.url : show.url;
