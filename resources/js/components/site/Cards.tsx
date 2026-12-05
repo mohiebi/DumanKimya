@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Factory } from 'lucide-react';
 import type { Product } from '@/data/products';
 import { productPath } from '@/data/products';
 import type { Industry } from '@/data/industries';
@@ -47,7 +47,9 @@ export function IndustryItem({
     showText?: boolean;
 }) {
     const { lang } = useLang();
-    const Icon = INDUSTRY_ICONS[industry.id];
+    const Icon = Object.hasOwn(INDUSTRY_ICONS, industry.id)
+        ? INDUSTRY_ICONS[industry.id]
+        : Factory;
     return (
         <div className="flex items-start gap-3.5">
             <Icon
