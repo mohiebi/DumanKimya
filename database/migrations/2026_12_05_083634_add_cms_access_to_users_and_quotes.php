@@ -11,8 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('users_and_quotes', function (Blueprint $table) {
-            //
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('cms_role')->nullable();
+        });
+        Schema::table('quote_requests', function (Blueprint $table) {
+            $table->string('status')->default('new');
+            $table->text('internal_notes')->nullable();
         });
     }
 
@@ -21,8 +25,11 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('users_and_quotes', function (Blueprint $table) {
-            //
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn('cms_role');
+        });
+        Schema::table('quote_requests', function (Blueprint $table) {
+            $table->dropColumn(['status', 'internal_notes']);
         });
     }
 };
