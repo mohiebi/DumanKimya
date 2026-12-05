@@ -6,6 +6,10 @@ use Illuminate\Support\Facades\DB;
 
 uses(LazilyRefreshDatabase::class);
 
+beforeEach(function () {
+    $this->withoutVite();
+});
+
 test('only staff can access the home page editor', function () {
     $this->get(route('cms.pages.edit', 'home'))->assertRedirect(route('login'));
     $this->get(route('cms.pages.preview', ['home', 'en']))->assertRedirect(route('login'));
@@ -93,3 +97,21 @@ test('contact details and localized copy are shared with the public site only af
     $this->get(route('site.en.home'))->assertInertia(fn ($page) => $page
         ->where('cmsPages.contact.shared.email', 'sales@example.com'));
 });
+
+test('a localized page can be edited and published while other pages keep their revisions', function (string $key, array $fields) {
+    $editor = User::factory()->create(['cms_role' => 'editor']);
+    $content = [
+        'en' => ['title' => 'English heading', 'seoTitle' => 'English SEO'] + $fields,
+        'tr' => ['title' => 'Türkçe başlık', 'seoTitle' => 'Türkçe SEO'] + $fields,
+    ];
+
+    $this->actingAs($editor)->get(route('cms.pages.edit', $key))->assertOk()
+        ->assertInertia(fn ($page) => $page->component('cms/pages/edit')->where('pageKey', $key));
+    $this->post(route('cms.pages.store', $key), ['content' => $content, 'publish' => true])->assertRedirect();
+    $this->get(route("site.tr.{$key}"))->assertInertia(fn ($page) => $page
+        ->where("cmsPages.{$key}.tr.title", 'Türkçe başlık')
+        ->where("cmsPages.{$key}.tr.seoTitle", 'Türkçe SEO')
+        ->missing('cmsPages.home'));
+})->with([
+    'privacy policy' => ['privacy', ['body' => "First paragraph.\n\nSecond paragraph."]],
+]);

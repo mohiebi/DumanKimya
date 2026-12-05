@@ -53,5 +53,12 @@ return [
                 'mapUrl' => ['Map URL', 'url'],
             ],
         ],
+        'privacy' => [
+            'title' => 'Privacy policy page',
+            'fields' => [
+                'title' => ['Heading', 'required'],
+                'body' => ['Policy copy', 'required', 'long', 'paragraphs'],
+            ],
+        ],
     ],
 ];
