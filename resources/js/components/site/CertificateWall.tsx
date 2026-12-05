@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Download, FileBadge, X } from 'lucide-react';
 import { Button } from '@/components/site/ui/button';
-import { CERTIFICATES, type Certificate } from '@/data/certificates';
+import { publishedCertificates, type Certificate } from '@/data/certificates';
 import { useLang } from '@/i18n/use-lang';
 
 function Sheet({ cert, big }: { cert: Certificate; big?: boolean }) {
@@ -36,7 +36,11 @@ function Sheet({ cert, big }: { cert: Certificate; big?: boolean }) {
 }
 
 export function CertificateWall() {
-    const { lang, d } = useLang();
+    const { lang, d, pages, preview } = useLang();
+    const certificates = publishedCertificates(
+        pages.certificates,
+        preview === 'certificates',
+    );
     const [open, setOpen] = useState<Certificate | null>(null);
     useEffect(() => {
         if (!open) return;
@@ -48,7 +52,7 @@ export function CertificateWall() {
     return (
         <section className="py-16 cert-wall md:py-24">
             <div className="container-page grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-4">
-                {CERTIFICATES.map((c, n) => (
+                {certificates.map((c, n) => (
                     <div key={c.id} className="flex flex-col items-center">
                         <span
                             className="size-3 rounded-full bg-highlight shadow-[0_2px_4px_rgb(0_0_0/.6)]"
@@ -79,9 +83,13 @@ export function CertificateWall() {
                                 <Sheet cert={c} />
                             </button>
                         </div>
-                        <p className="mt-6 text-center text-sm text-hero-muted">
-                            {c.issuer} · {c.validUntil}
-                        </p>
+                        {(c.issuer || c.validUntil) && (
+                            <p className="mt-6 text-center text-sm text-hero-muted">
+                                {[c.issuer, c.validUntil]
+                                    .filter(Boolean)
+                                    .join(' · ')}
+                            </p>
+                        )}
                     </div>
                 ))}
             </div>

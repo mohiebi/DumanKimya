@@ -1,12 +1,16 @@
 import { Head, Link, useForm } from '@inertiajs/react';
+import { useState } from 'react';
+import { AssetField } from '@/components/cms/asset-field';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { certificateEntries } from '@/data/certificates';
 import { LANGS, type Lang, type PageKey } from '@/i18n/config';
 import { DICT } from '@/i18n/dict';
 import {
     readField,
     type LocalizedFields,
     type PageContent,
+    type PageEntry,
 } from '@/i18n/use-lang';
 import { preview, restore, store } from '@/routes/cms/pages';
 
@@ -18,6 +22,7 @@ type Props = {
         title: string;
         fields: Fields;
         sharedFields?: Fields;
+        entries?: { label: string; fields: Fields; sharedFields?: Fields };
     };
     revision: { id: number; content: string; published: boolean } | null;
     history: {
@@ -53,6 +58,7 @@ export default function PageEditor(props: Props) {
 function EditorForm({ pageKey, definition, revision, history }: Props) {
     const saved: PageContent = revision ? JSON.parse(revision.content) : {};
     const fields = Object.entries(definition.fields);
+    const [activeUploads, setActiveUploads] = useState(0);
 
     function initialFields(lang: Lang): LocalizedFields {
         return Object.fromEntries(
@@ -71,31 +77,90 @@ function EditorForm({ pageKey, definition, revision, history }: Props) {
             en: initialFields('en'),
             tr: initialFields('tr'),
             ...(definition.sharedFields ? { shared: saved.shared ?? {} } : {}),
+            ...(definition.entries
+                ? {
+                      items:
+                          saved.items ??
+                          (pageKey === 'certificates'
+                              ? certificateEntries()
+                              : []),
+                  }
+                : {}),
         },
         publish: false,
     });
 
-    function renderFields(section: Lang | 'shared', fields: Fields) {
-        return Object.entries(fields).map(([field, definition]) => (
+    function renderFields(
+        fields: Fields,
+        path: string,
+        values: LocalizedFields,
+        onChange: (field: string, value: string) => void,
+    ) {
+        return Object.entries(fields).map(([field, fieldDefinition]) => (
             <EditorField
                 key={field}
-                definition={definition}
-                value={form.data.content[section]?.[field] ?? ''}
-                error={form.errors[`content.${section}.${field}`]}
-                onChange={(value) =>
-                    form.setData('content', {
-                        ...form.data.content,
-                        [section]: {
-                            ...form.data.content[section],
-                            [field]: value,
-                        },
-                    })
+                page={pageKey}
+                definition={fieldDefinition}
+                value={values[field] ?? ''}
+                error={
+                    form.errors[
+                        `content.${path}.${field}` as keyof typeof form.errors
+                    ]
+                }
+                onChange={(value) => onChange(field, value)}
+                onBusyChange={(busy) =>
+                    setActiveUploads((count) => count + (busy ? 1 : -1))
                 }
             />
         ));
     }
 
+    function renderSection(section: Lang | 'shared', fields: Fields) {
+        return renderFields(
+            fields,
+            section,
+            form.data.content[section] ?? {},
+            (field, value) => {
+                form.setData((current) => ({
+                    ...current,
+                    content: {
+                        ...current.content,
+                        [section]: {
+                            ...current.content[section],
+                            [field]: value,
+                        },
+                    },
+                }));
+            },
+        );
+    }
+
+    function updateItems(update: (items: PageEntry[]) => PageEntry[]) {
+        form.setData((current) => ({
+            ...current,
+            content: {
+                ...current.content,
+                items: update(current.content.items ?? []),
+            },
+        }));
+    }
+
+    function moveItem(index: number, offset: number) {
+        updateItems((items) => {
+            const ordered = [...items];
+            const destination = index + offset;
+            [ordered[index], ordered[destination]] = [
+                ordered[destination],
+                ordered[index],
+            ];
+            return ordered;
+        });
+    }
+
+    const busy = form.processing || activeUploads > 0;
+
     function save(publish: boolean) {
+        if (busy) return;
         form.transform((data) => ({ ...data, publish }));
         form.post(store.url(pageKey), { preserveScroll: true });
     }
@@ -157,7 +222,7 @@ function EditorForm({ pageKey, definition, revision, history }: Props) {
                             <legend className="px-2 font-bold">
                                 {lang === 'en' ? 'English' : 'Türkçe'}
                             </legend>
-                            {renderFields(lang, definition.fields)}
+                            {renderSection(lang, definition.fields)}
                         </fieldset>
                     ))}
                 </div>
@@ -166,20 +231,151 @@ function EditorForm({ pageKey, definition, revision, history }: Props) {
                         <legend className="px-2 font-bold">
                             Shared by both languages
                         </legend>
-                        {renderFields('shared', definition.sharedFields)}
+                        {renderSection('shared', definition.sharedFields)}
                     </fieldset>
                 )}
+                {definition.entries && form.data.content.items && (
+                    <section className="space-y-4">
+                        <h2 className="text-lg font-bold">
+                            {definition.entries.label} entries
+                        </h2>
+                        {form.errors['content.items'] && (
+                            <p
+                                role="alert"
+                                className="text-sm text-destructive"
+                            >
+                                {form.errors['content.items']}
+                            </p>
+                        )}
+                        {form.data.content.items.map((item, index, items) => {
+                            const { label, fields, sharedFields } =
+                                definition.entries!;
+                            function entryFields(
+                                section: Lang | 'shared',
+                                fields: Fields,
+                            ) {
+                                return renderFields(
+                                    fields,
+                                    `items.${index}.${section}`,
+                                    item[section] ?? {},
+                                    (field, value) => {
+                                        updateItems((current) =>
+                                            current.map((entry) =>
+                                                entry.id === item.id
+                                                    ? {
+                                                          ...entry,
+                                                          [section]: {
+                                                              ...entry[section],
+                                                              [field]: value,
+                                                          },
+                                                      }
+                                                    : entry,
+                                            ),
+                                        );
+                                    },
+                                );
+                            }
+                            return (
+                                <fieldset
+                                    key={item.id}
+                                    className="min-w-0 space-y-3 rounded-lg border p-4 sm:p-5"
+                                >
+                                    <legend className="px-2 font-bold">
+                                        {label} {index + 1}
+                                    </legend>
+                                    <div className="flex flex-wrap gap-2">
+                                        <Button
+                                            type="button"
+                                            size="sm"
+                                            variant="outline"
+                                            disabled={index === 0}
+                                            onClick={() => moveItem(index, -1)}
+                                        >
+                                            Move up
+                                        </Button>
+                                        <Button
+                                            type="button"
+                                            size="sm"
+                                            variant="outline"
+                                            disabled={
+                                                index === items.length - 1
+                                            }
+                                            onClick={() => moveItem(index, 1)}
+                                        >
+                                            Move down
+                                        </Button>
+                                        <Button
+                                            type="button"
+                                            size="sm"
+                                            variant="outline"
+                                            disabled={activeUploads > 0}
+                                            onClick={() =>
+                                                updateItems((current) =>
+                                                    current.filter(
+                                                        (entry) =>
+                                                            entry.id !==
+                                                            item.id,
+                                                    ),
+                                                )
+                                            }
+                                        >
+                                            Remove
+                                        </Button>
+                                    </div>
+                                    <div className="grid gap-4 md:grid-cols-2">
+                                        {LANGS.map((lang) => (
+                                            <fieldset
+                                                key={lang}
+                                                lang={lang}
+                                                className="min-w-0 space-y-3 rounded-md border p-3"
+                                            >
+                                                <legend className="px-2 font-bold">
+                                                    {lang === 'en'
+                                                        ? 'English'
+                                                        : 'Türkçe'}
+                                                </legend>
+                                                {entryFields(lang, fields)}
+                                            </fieldset>
+                                        ))}
+                                    </div>
+                                    {sharedFields && (
+                                        <div className="grid gap-4 md:grid-cols-2">
+                                            {entryFields(
+                                                'shared',
+                                                sharedFields,
+                                            )}
+                                        </div>
+                                    )}
+                                </fieldset>
+                            );
+                        })}
+                        <Button
+                            type="button"
+                            variant="outline"
+                            disabled={form.data.content.items.length >= 50}
+                            onClick={() => {
+                                const id = Array.from(
+                                    crypto.getRandomValues(new Uint8Array(16)),
+                                    (byte) =>
+                                        byte.toString(16).padStart(2, '0'),
+                                ).join('');
+                                updateItems((items) => [
+                                    ...items,
+                                    { id, en: {}, tr: {} },
+                                ]);
+                            }}
+                        >
+                            Add {definition.entries.label.toLowerCase()}
+                        </Button>
+                    </section>
+                )}
                 <div className="flex flex-wrap gap-3">
-                    <Button
-                        type="submit"
-                        variant="outline"
-                        disabled={form.processing}
-                    >
+                    <Button type="submit" variant="outline" disabled={busy}>
                         Save draft
                     </Button>
                     <Button
                         type="button"
-                        disabled={form.processing}
+                        disabled={busy}
                         onClick={() => save(true)}
                     >
                         Publish both languages
@@ -240,15 +436,19 @@ function EditorForm({ pageKey, definition, revision, history }: Props) {
 }
 
 function EditorField({
+    page,
     definition: [label, ...options],
     value,
     error,
     onChange,
+    onBusyChange,
 }: {
+    page: string;
     definition: Fields[string];
     value: string;
     error?: string;
     onChange: (value: string) => void;
+    onBusyChange: (busy: boolean) => void;
 }) {
     const attributes = {
         value,
@@ -257,6 +457,26 @@ function EditorField({
             event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
         ) => onChange(event.target.value),
     };
+
+    const kind = options.includes('image')
+        ? 'image'
+        : options.includes('pdf')
+          ? 'pdf'
+          : null;
+    if (kind) {
+        return (
+            <div className="space-y-2">
+                <AssetField
+                    {...{ page, kind, label, value, onChange, onBusyChange }}
+                />
+                {error && (
+                    <p role="alert" className="text-sm text-destructive">
+                        {error}
+                    </p>
+                )}
+            </div>
+        );
+    }
 
     return (
         <label className="block space-y-1">

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\InitialPasswordController;
 use App\Http\Controllers\Cms\PageEditorController;
+use App\Http\Controllers\Cms\PageMediaController;
 use App\Http\Controllers\Cms\QuoteInboxController;
 use App\Http\Controllers\Cms\StaffController;
 use App\Http\Controllers\QuoteRequestController;
@@ -49,6 +50,8 @@ foreach ($localizedSegments as $lang => $segments) {
 }
 
 Route::post('quote-requests', QuoteRequestController::class)->name('quote-requests.store');
+Route::get('site-media/{page}/{asset}', [PageMediaController::class, 'show'])
+    ->where('asset', PageMediaController::ASSET_PATTERN)->name('site.media.show');
 
 Route::middleware('auth')->group(function () {
     Route::get('initial-password', [InitialPasswordController::class, 'edit'])->name('initial-password.edit');
@@ -62,6 +65,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('{page}', [PageEditorController::class, 'store'])->name('store');
         Route::get('{page}/preview/{lang}', [PageEditorController::class, 'preview'])->whereIn('lang', ['en', 'tr'])->name('preview');
         Route::post('{page}/restore/{revision}', [PageEditorController::class, 'restore'])->whereNumber('revision')->name('restore');
+        Route::post('{page}/media/{kind}', [PageMediaController::class, 'upload'])->whereIn('kind', ['image', 'pdf'])->name('media.upload');
+        Route::get('{page}/media/{asset}', [PageMediaController::class, 'preview'])->where('asset', PageMediaController::ASSET_PATTERN)->name('media.preview');
     });
     Route::get('dashboard/quotes', [QuoteInboxController::class, 'index'])->middleware('can:manage-quotes')->name('cms.quotes.index');
     Route::get('dashboard/quotes/{quote}', [QuoteInboxController::class, 'show'])->middleware('can:manage-quotes')->name('cms.quotes.show');

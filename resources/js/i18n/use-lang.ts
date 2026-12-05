@@ -5,7 +5,15 @@ import { DICT, type Dict } from './dict';
 import { langFromPath } from './paths';
 
 export type LocalizedFields = Record<string, string | null>;
-export type PageContent = Partial<Record<Lang | 'shared', LocalizedFields>>;
+export type PageEntry = {
+    id: string;
+    en: LocalizedFields;
+    tr: LocalizedFields;
+    shared?: LocalizedFields;
+};
+export type PageContent = Partial<Record<Lang | 'shared', LocalizedFields>> & {
+    items?: PageEntry[];
+};
 export type PublishedPages = Record<string, PageContent | undefined>;
 
 export function readField(section: unknown, key: string): unknown {

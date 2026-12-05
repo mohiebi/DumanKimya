@@ -60,5 +60,27 @@ return [
                 'body' => ['Policy copy', 'required', 'long', 'paragraphs'],
             ],
         ],
+        'certificates' => [
+            'title' => 'Certificates page',
+            'fields' => [
+                'title' => ['Heading', 'required'],
+                'sub' => ['Introduction', 'required', 'long'],
+                'placeholder' => ['Image placeholder text'],
+                'open' => ['Open certificate label'],
+                'closeView' => ['Close certificate label'],
+            ],
+            'entries' => [
+                'label' => 'Certificate',
+                'fields' => [
+                    'title' => ['Certificate title', 'required'],
+                ],
+                'sharedFields' => [
+                    'issuer' => ['Issuer'],
+                    'validUntil' => ['Validity date'],
+                    'image' => ['Certificate image', 'image'],
+                    'pdf' => ['Certificate PDF', 'pdf'],
+                ],
+            ],
+        ],
     ],
 ];

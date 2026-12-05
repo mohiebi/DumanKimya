@@ -10,6 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
@@ -41,22 +42,36 @@ class PageEditorController extends Controller
         if (! empty($definition['sharedFields'])) {
             $sections['shared'] = $definition['sharedFields'];
         }
+        $entries = $definition['entries'] ?? null;
+        $contentKeys = array_keys($sections);
+        if ($entries) {
+            $contentKeys[] = 'items';
+        }
 
         $rules = [
             'base_revision' => ['nullable', 'integer'],
-            'content' => ['required', 'array:'.implode(',', array_keys($sections))],
+            'content' => ['required', 'array:'.implode(',', $contentKeys)],
             'publish' => ['required', 'boolean'],
         ];
         $attributes = [];
         $publishRules = [];
 
+        if ($entries) {
+            $rules['content.items'] = ['sometimes', 'array', 'list', 'max:50'];
+            $rules['content.items.*'] = ['required', 'array:id,en,tr,shared'];
+            $rules['content.items.*.id'] = ['required', 'string', 'alpha_dash:ascii', 'max:64', 'distinct'];
+            $sections['items.*.en'] = $entries['fields'];
+            $sections['items.*.tr'] = $entries['fields'];
+            $sections['items.*.shared'] = $entries['sharedFields'] ?? [];
+        }
+
         foreach ($sections as $section => $fields) {
-            $rules["content.{$section}"] = ['sometimes', 'array:'.implode(',', array_keys($fields))];
+            $rules["content.{$section}"] = ['sometimes', $fields ? 'array:'.implode(',', array_keys($fields)) : 'array', ...($fields ? [] : ['max:0'])];
             foreach ($fields as $key => $field) {
                 $path = "content.{$section}.{$key}";
                 $options = array_slice($field, 1);
-                $rules[$path] = $this->fieldRules($options, false);
-                $publishRules[$path] = $this->fieldRules($options, true);
+                $rules[$path] = $this->fieldRules($page, $options, false);
+                $publishRules[$path] = $this->fieldRules($page, $options, true);
                 $attributes[$path] = $field[0];
             }
         }
@@ -65,6 +80,9 @@ class PageEditorController extends Controller
 
         $this->writeRevision($request, $page, isset($validated['base_revision']) ? (int) $validated['base_revision'] : null, (bool) $validated['publish'], function (array $previous) use ($validated, $publishRules, $attributes): array {
             $content = array_replace_recursive($previous, $validated['content']);
+            if (array_key_exists('items', $validated['content'])) {
+                $content['items'] = $validated['content']['items'];
+            }
 
             if ($validated['publish']) {
                 Validator::make(['content' => $content], $publishRules, [], $attributes)->validate();
@@ -126,7 +144,7 @@ class PageEditorController extends Controller
         return DB::table('cms_page_revisions')->where('page', $page);
     }
 
-    private function fieldRules(array $options, bool $publish): array
+    private function fieldRules(string $page, array $options, bool $publish): array
     {
         $rules = [
             $publish && in_array('required', $options, true) ? 'required' : 'nullable',
@@ -144,6 +162,14 @@ class PageEditorController extends Controller
                 'phone' => 'regex:/^\+?[0-9][0-9 ()-]{5,29}$/D',
                 'digits' => 'regex:/^[1-9][0-9]{6,14}$/D',
                 'url' => 'url:https',
+                'image', 'pdf' => function (string $attribute, mixed $value, Closure $fail) use ($page, $option): void {
+                    if (! is_string($value)
+                        || ! preg_match('/^'.PageMediaController::ASSET_PATTERN.'$/D', $value)
+                        || (str_ends_with($value, '.pdf') !== ($option === 'pdf'))
+                        || ! Storage::disk('local')->exists("cms/{$page}/{$value}")) {
+                        $fail('Choose an uploaded file for this field.');
+                    }
+                },
                 default => null,
             };
             if ($rule) {

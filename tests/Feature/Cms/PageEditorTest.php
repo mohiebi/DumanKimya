@@ -2,7 +2,9 @@
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 uses(LazilyRefreshDatabase::class);
 
@@ -114,4 +116,51 @@ test('a localized page can be edited and published while other pages keep their 
         ->missing('cmsPages.home'));
 })->with([
     'privacy policy' => ['privacy', ['body' => "First paragraph.\n\nSecond paragraph."]],
+    'certificates' => ['certificates', ['sub' => 'Certificates introduction']],
 ]);
+
+test('certificate files stay private until a live entry references them', function () {
+    Storage::fake('local');
+    $editor = User::factory()->create(['cms_role' => 'editor']);
+    $upload = route('cms.pages.media.upload', ['certificates', 'pdf']);
+    $file = UploadedFile::fake()->createWithContent('certificate.pdf', "%PDF-1.4\n%%EOF");
+
+    $this->postJson($upload, ['file' => $file])->assertUnauthorized();
+    $this->actingAs($editor)->postJson($upload, ['file' => UploadedFile::fake()->create('wrong.txt', 1)])
+        ->assertUnprocessable();
+    $asset = $this->postJson($upload, ['file' => $file])->assertCreated()->json('asset');
+    $public = route('site.media.show', ['certificates', $asset]);
+    $private = route('cms.pages.media.preview', ['certificates', $asset]);
+    $this->get($public)->assertNotFound();
+    $this->get($private)->assertOk();
+    $this->actingAs(User::factory()->create())->get($private)->assertForbidden();
+
+    $content = [
+        'en' => ['title' => 'Certificates', 'sub' => 'Quality documents'],
+        'tr' => ['title' => 'Sertifikalar', 'sub' => 'Kalite belgeleri'],
+        'items' => [[
+            'id' => 'quality',
+            'en' => ['title' => 'Quality certificate'],
+            'tr' => [],
+            'shared' => ['pdf' => $asset],
+        ]],
+    ];
+    $store = route('cms.pages.store', 'certificates');
+    $this->actingAs($editor)->post($store, ['content' => $content, 'publish' => true])
+        ->assertSessionHasErrors('content.items.0.tr.title');
+    $this->post($store, ['content' => $content, 'publish' => false])->assertRedirect();
+    $draft = DB::table('cms_page_revisions')->value('id');
+    $this->get($public)->assertNotFound();
+
+    $content['items'][0]['tr']['title'] = 'Kalite belgesi';
+    $this->post($store, ['content' => $content, 'publish' => true, 'base_revision' => $draft])->assertRedirect();
+    $this->get($public)->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
+    $this->get(route('site.tr.certificates'))->assertInertia(fn ($page) => $page
+        ->where('cmsPages.certificates.items.0.tr.title', 'Kalite belgesi'));
+
+    $live = DB::table('cms_page_revisions')->max('id');
+    $this->post($store, ['content' => ['items' => []], 'publish' => true, 'base_revision' => $live])->assertRedirect();
+    $this->get($public)->assertNotFound();
+    $this->get($private)->assertOk();
+    Storage::disk('local')->assertExists("cms/certificates/{$asset}");
+});
