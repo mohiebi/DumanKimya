@@ -4,6 +4,7 @@ import { AssetField } from '@/components/cms/asset-field';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { certificateEntries } from '@/data/certificates';
+import { industryEntries } from '@/data/industries';
 import { LANGS, type Lang, type PageKey } from '@/i18n/config';
 import { DICT } from '@/i18n/dict';
 import {
@@ -15,6 +16,10 @@ import {
 import { preview, restore, store } from '@/routes/cms/pages';
 
 type Fields = Record<string, [string, ...string[]]>;
+const defaultEntries: Record<string, () => PageEntry[]> = {
+    certificates: certificateEntries,
+    industries: industryEntries,
+};
 
 type Props = {
     pageKey: string;
@@ -79,11 +84,7 @@ function EditorForm({ pageKey, definition, revision, history }: Props) {
             ...(definition.sharedFields ? { shared: saved.shared ?? {} } : {}),
             ...(definition.entries
                 ? {
-                      items:
-                          saved.items ??
-                          (pageKey === 'certificates'
-                              ? certificateEntries()
-                              : []),
+                      items: saved.items ?? defaultEntries[pageKey]?.() ?? [],
                   }
                 : {}),
         },

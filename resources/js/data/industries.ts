@@ -1,16 +1,7 @@
 import type { Localized } from '@/i18n/config';
+import type { PageContent, PageEntry } from '@/i18n/use-lang';
 
-export type IndustryId =
-    | 'water'
-    | 'detergents'
-    | 'textile'
-    | 'paper'
-    | 'food'
-    | 'pharma'
-    | 'chemical'
-    | 'oilgas'
-    | 'construction'
-    | 'metal';
+export type IndustryId = string;
 
 export interface Industry {
     id: IndustryId;
@@ -106,3 +97,19 @@ export const INDUSTRIES: Industry[] = [
         },
     },
 ];
+
+export function industryEntries(): PageEntry[] {
+    return INDUSTRIES.map(({ id, name, text }) => ({
+        id,
+        en: { name: name.en, text: text.en },
+        tr: { name: name.tr, text: text.tr },
+    }));
+}
+
+export function publishedIndustries(content: PageContent | undefined): Industry[] {
+    return content?.items?.map(({ id, en, tr }) => ({
+        id,
+        name: { en: en?.name ?? '', tr: tr?.name ?? '' },
+        text: { en: en?.text ?? '', tr: tr?.text ?? '' },
+    })) ?? INDUSTRIES;
+}

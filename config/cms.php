@@ -116,5 +116,20 @@ return [
                 'gallery6' => ['Replace seventh gallery photo', 'image'],
             ],
         ],
+        'industries' => [
+            'title' => 'Industries page',
+            'fields' => [
+                'title' => ['Heading', 'required'],
+                'sub' => ['Introduction', 'required', 'long'],
+                'productsUsed' => ['Related products heading'],
+            ],
+            'entries' => [
+                'label' => 'Industry',
+                'fields' => [
+                    'name' => ['Industry name', 'required'],
+                    'text' => ['Industry description', 'required', 'long'],
+                ],
+            ],
+        ],
     ],
 ];
