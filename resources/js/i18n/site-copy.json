@@ -102,6 +102,8 @@
                 "Our customers are purchasing and technical teams who need consistent quality and a reliable supply."
             ],
             "factsTitle": "Company information",
+            "registeredName": "Registered company name",
+            "taxNumber": "Tax number",
             "facts": [
                 ["Founded", "[year]"],
                 ["Location", "[company address]"],
@@ -315,6 +317,8 @@
                 "Müşterilerimiz, istikrarlı kalite ve güvenilir tedarik arayan satın alma ve teknik ekiplerdir."
             ],
             "factsTitle": "Şirket bilgileri",
+            "registeredName": "Ticaret unvanı",
+            "taxNumber": "Vergi numarası",
             "facts": [
                 ["Kuruluş", "[yıl]"],
                 ["Konum", "[şirket adresi]"],

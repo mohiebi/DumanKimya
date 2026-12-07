@@ -35,12 +35,19 @@ export function Footer() {
                         {d.footer.contact}
                     </h2>
                     <address className="space-y-2 text-sm not-italic">
+                        <p className="font-bold">{contact.companyName}</p>
                         <p>{contact.address}</p>
                         <p>
                             {d.contact.phone}: {contact.phone}
                         </p>
                         <p>
-                            {d.contact.email}: {contact.email}
+                            {d.contact.email}:{' '}
+                            <a
+                                className="hover:underline"
+                                href={contact.emailHref}
+                            >
+                                {contact.email}
+                            </a>
                         </p>
                     </address>
                     <div className="mt-6">

@@ -50,6 +50,8 @@ return [
                 'companyAddress' => ['Company address', 'long'],
             ],
             'sharedFields' => [
+                'companyName' => ['Registered company name'],
+                'taxNumber' => ['Tax number'],
                 'phone' => ['Company phone', 'phone'],
                 'whatsappNumber' => ['WhatsApp number (digits with country code)', 'digits'],
                 'email' => ['Company email', 'email'],

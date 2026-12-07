@@ -292,8 +292,18 @@ export function CertificatesPage({ lang }: { lang: Lang }) {
 }
 
 export function AboutPage({ lang }: { lang: Lang }) {
-    const { d, pages, preview } = useLang();
+    const { d, pages, preview, contact } = useLang();
     const photos = aboutPhotos(pages.about, preview === 'about');
+    const facts = [
+        [d.about.registeredName, contact.companyName],
+        ...d.about.facts.map(([label, value], index) => [
+            label,
+            index === 1 && value === DICT[lang].about.facts[1][1]
+                ? contact.address
+                : value,
+        ]),
+        [d.about.taxNumber, contact.taxNumber],
+    ];
     return (
         <>
             <PageHeader
@@ -310,7 +320,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
                         {d.about.factsTitle}
                     </h2>
                     <dl className="divide-y rounded-lg border text-base">
-                        {d.about.facts.map(([k, v]) => (
+                        {facts.map(([k, v]) => (
                             <div
                                 key={k}
                                 className="grid grid-cols-2 gap-4 px-4 py-3"
@@ -395,6 +405,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
                     <QuoteForm />
                 </section>
                 <aside className="space-y-6">
+                    <p className="font-bold">{contact.companyName}</p>
                     <ul className="space-y-5">
                         {rows
                             .filter(({ value }) => value)

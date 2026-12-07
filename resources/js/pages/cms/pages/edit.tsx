@@ -10,7 +10,7 @@ import {
     type Industry,
 } from '@/data/industries';
 import { productEntries } from '@/data/products';
-import { LANGS, type Lang, type PageKey } from '@/i18n/config';
+import { CONTACT, LANGS, type Lang, type PageKey } from '@/i18n/config';
 import { DICT } from '@/i18n/dict';
 import {
     readField,
@@ -52,6 +52,7 @@ function defaultValue(page: string, field: string, lang: Lang): string {
     const key = page as PageKey;
     if (field === 'seoTitle') return dict.meta[key].title;
     if (field === 'seoDescription') return dict.meta[key].description;
+    if (key === 'contact' && field === 'companyAddress') return CONTACT.address;
 
     const value = readField(dict[key], field);
     if (Array.isArray(value)) return value.join('\n\n');
@@ -79,6 +80,14 @@ function EditorForm({
     const [activeUploads, setActiveUploads] = useState(0);
     const savedItems = saved.items ?? defaultEntries[pageKey]?.() ?? [];
     const industries = publishedIndustries(industryContent ?? undefined);
+    const sharedDefaults: LocalizedFields =
+        pageKey === 'contact'
+            ? {
+                  companyName: CONTACT.companyName,
+                  taxNumber: CONTACT.taxNumber,
+                  email: CONTACT.email,
+              }
+            : {};
 
     function initialFields(lang: Lang): LocalizedFields {
         return Object.fromEntries(
@@ -96,7 +105,9 @@ function EditorForm({
         content: {
             en: initialFields('en'),
             tr: initialFields('tr'),
-            ...(definition.sharedFields ? { shared: saved.shared ?? {} } : {}),
+            ...(definition.sharedFields
+                ? { shared: { ...sharedDefaults, ...saved.shared } }
+                : {}),
             ...(definition.entries
                 ? {
                       items: savedItems,

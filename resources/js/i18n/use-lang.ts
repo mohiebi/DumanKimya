@@ -105,10 +105,13 @@ export function useLang() {
     );
 
     const details = pages.contact?.shared;
+    const email = details?.email ?? CONTACT.email;
     const contact = {
+        companyName: details?.companyName ?? CONTACT.companyName,
+        taxNumber: details?.taxNumber ?? CONTACT.taxNumber,
         address: pages.contact?.[lang]?.companyAddress ?? CONTACT.address,
-        email: details?.email ?? CONTACT.email,
-        emailHref: details?.email ? `mailto:${details.email}` : undefined,
+        email,
+        emailHref: `mailto:${email}`,
         phone: details?.phone ?? CONTACT.phone,
         phoneHref: details?.phone
             ? `tel:${details.phone.replace(/[^+\d]/g, '')}`

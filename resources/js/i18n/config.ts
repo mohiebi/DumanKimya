@@ -1,5 +1,6 @@
 import en from '@/routes/site/en';
 import tr from '@/routes/site/tr';
+import companyDetails from '@/data/company-details.json';
 
 export type Lang = 'en' | 'tr';
 export const LANGS: Lang[] = ['en', 'tr'];
@@ -35,9 +36,7 @@ export const NAV: PageKey[] = [
 
 export const LANG_STORAGE_KEY = 'dk-lang';
 
-/** Contact placeholders — to be supplied by Duman Kimya. */
 export const CONTACT = {
+    ...companyDetails,
     phone: '[+90 phone number]',
-    email: '[email address]',
-    address: '[company address]',
 };
