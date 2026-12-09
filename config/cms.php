@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'public_product_ids' => ['liquid-caustic-soda', 'hydrogen-peroxide', 'citric-acid-monohydrate'],
+
     'pages' => [
         'home' => [
             'title' => 'Home page',
@@ -142,9 +144,13 @@ return [
                 'title' => ['Heading', 'required'],
                 'sub' => ['Introduction', 'required', 'long'],
                 'industries' => ['Typical industries heading'],
+                'applications' => ['Applications heading'],
+                'customers' => ['Typical customers heading'],
                 'specs' => ['Specifications heading'],
                 'downloads' => ['Documents heading'],
                 'cas' => ['CAS number label'],
+                'ec' => ['EC number label'],
+                'molarMass' => ['Molar mass label'],
                 'grade' => ['Grade label'],
                 'packaging' => ['Packaging label'],
                 'tbd' => ['Missing specification label'],
@@ -161,6 +167,8 @@ return [
                     'name' => ['Product name', 'required'],
                     'slug' => ['URL slug', 'required', 'slug'],
                     'summary' => ['Product description', 'required', 'long'],
+                    'applications' => ['Applications (one per line)', 'long'],
+                    'customers' => ['Typical customers', 'long'],
                     'grade' => ['Grade or purity'],
                     'packaging' => ['Packaging'],
                     'seoTitle' => ['SEO title'],
@@ -169,6 +177,8 @@ return [
                 'sharedFields' => [
                     'formula' => ['Chemical formula'],
                     'cas' => ['CAS number'],
+                    'ec' => ['EC number'],
+                    'molarMass' => ['Molar mass'],
                     'industries' => ['Related industries', 'industries'],
                     'tds' => ['Technical data sheet', 'pdf'],
                     'sds' => ['Safety data sheet', 'pdf'],

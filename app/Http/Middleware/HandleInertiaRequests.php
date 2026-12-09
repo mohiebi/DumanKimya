@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Actions\Cms\ProductCatalog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -49,11 +50,23 @@ class HandleInertiaRequests extends Middleware
             'cmsNavigation' => fn () => $request->user()?->can('manage-cms')
                 ? collect(config()->array('cms.pages'))->map(fn (array $page, string $key) => ['key' => $key, 'title' => $page['title']])->values()->all()
                 : [],
-            'cmsPages' => fn () => $request->routeIs('site.*', 'cms.pages.preview') && Schema::hasTable('cms_page_revisions')
-                ? DB::table('cms_page_revisions')->where('published', true)->orderBy('id')->pluck('content', 'page')
-                    ->map(fn (string $content) => json_decode($content, true))->all()
+            'cmsPages' => fn () => $request->routeIs('site.*', 'cms.pages.preview', 'cms.pages.preview-product')
+                ? $this->publishedPages(app(ProductCatalog::class))
                 : [],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
+    }
+
+    /** @return array<string, mixed> */
+    private function publishedPages(ProductCatalog $catalog): array
+    {
+        $pages = Schema::hasTable('cms_page_revisions')
+            ? DB::table('cms_page_revisions')->where('published', true)->orderBy('id')->pluck('content', 'page')
+                ->map(fn (string $content) => json_decode($content, true, flags: JSON_THROW_ON_ERROR))->all()
+            : [];
+
+        $pages['products']['items'] = $catalog->visible($pages['products']['items'] ?? $catalog->defaults());
+
+        return $pages;
     }
 }

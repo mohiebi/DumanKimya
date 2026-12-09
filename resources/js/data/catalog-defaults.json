@@ -3,22 +3,26 @@
         "id": "liquid-caustic-soda",
         "en": {
             "slug": "liquid-caustic-soda",
-            "name": "Liquid caustic soda 48%",
-            "summary": "Our own production: a strong base for neutralisation, cleaning and process chemistry.",
-            "grade": "48% solution",
+            "name": "Liquid caustic soda 50%",
+            "summary": "A 50% aqueous sodium hydroxide solution for industrial processing, cleaning and neutralisation.",
+            "applications": "Chemical manufacturing\nPulp and paper processing\nTextile processing\nSoap and detergent manufacturing\nAlumina and aluminium production\nOil processing and refining\nWastewater and gas treatment\nRenewable fuel production, including biodiesel",
+            "customers": "Chemical manufacturers, pulp and paper mills, textile plants, wastewater treatment facilities, soap and detergent manufacturers, alumina and aluminium producers, refineries and biodiesel producers.",
+            "grade": "50% solution",
             "packaging": null
         },
         "tr": {
             "slug": "sivi-kostik-soda",
-            "name": "Sıvı kostik soda %48",
-            "summary": "Kendi üretimimiz: nötralizasyon, temizlik ve proses kimyası için güçlü bir baz.",
-            "grade": "%48 çözelti",
+            "name": "Sıvı kostik soda %50",
+            "summary": "Endüstriyel prosesler, temizlik ve nötralizasyon için %50’lik sulu sodyum hidroksit çözeltisi.",
+            "applications": "Kimyasal üretimi\nKâğıt ve kâğıt hamuru üretimi\nTekstil işlemleri\nSabun ve deterjan üretimi\nAlümina ve alüminyum üretimi\nPetrol işleme ve rafinasyon\nAtık su ve gaz arıtımı\nBiyodizel dâhil yenilenebilir yakıt üretimi",
+            "customers": "Kimyasal üreticileri, kâğıt ve kâğıt hamuru fabrikaları, tekstil tesisleri, atık su arıtma tesisleri, sabun ve deterjan üreticileri, alümina ve alüminyum üreticileri, rafineriler ve biyodizel üreticileri.",
+            "grade": "%50 çözelti",
             "packaging": null
         },
         "shared": {
             "formula": "NaOH",
             "cas": null,
-            "industries": "water,detergents,textile,paper,chemical,metal",
+            "industries": "water,detergents,textile,paper,chemical,metal,oilgas",
             "tds": null,
             "sds": null,
             "coa": null
@@ -53,22 +57,55 @@
         "id": "hydrogen-peroxide",
         "en": {
             "slug": "hydrogen-peroxide",
-            "name": "Hydrogen peroxide",
-            "summary": "An oxidiser for bleaching, disinfection and wastewater treatment.",
-            "grade": null,
+            "name": "Hydrogen peroxide 50%",
+            "summary": "A clear, colourless aqueous solution of approximately 50% hydrogen peroxide by weight. It is a strong oxidiser and decomposes into water and oxygen.",
+            "applications": "Pulp, paper and textile bleaching\nProduction of percarbonates, perborates, peracetic acid, organic peroxides and propylene oxide\nMetal pickling and surface treatment\nWastewater treatment and environmental remediation\nControl of nitrogen and sulphur oxides (NOₓ and SOₓ) in flue gas\nDisinfection with authorised biocidal products for the approved use",
+            "customers": "Pulp and paper mills, textile and dyeing plants, chemical manufacturers, metal processors, water and wastewater treatment operators and environmental contractors.",
+            "grade": "Approximately 50% by weight",
             "packaging": null
         },
         "tr": {
             "slug": "hidrojen-peroksit",
-            "name": "Hidrojen peroksit",
-            "summary": "Ağartma, dezenfeksiyon ve atık su arıtımı için oksitleyici.",
-            "grade": null,
+            "name": "Hidrojen peroksit %50",
+            "summary": "Ağırlıkça yaklaşık %50 hidrojen peroksit içeren berrak ve renksiz sulu çözelti. Güçlü bir oksitleyicidir ve su ile oksijene ayrışır.",
+            "applications": "Kâğıt hamuru, kâğıt ve tekstil ağartma\nPerkarbonat, perborat, perasetik asit, organik peroksit ve propilen oksit üretimi\nAsitle metal temizleme ve yüzey işlemleri\nAtık su arıtımı ve çevresel iyileştirme\nBaca gazında azot ve kükürt oksitlerinin (NOₓ ve SOₓ) kontrolü\nRuhsatlı biyosidal ürünlerle izin verilen kullanımlarda dezenfeksiyon",
+            "customers": "Kâğıt ve kâğıt hamuru fabrikaları, tekstil ve boyahane tesisleri, kimyasal üreticileri, metal işleme tesisleri, su ve atık su arıtma işletmeleri ve çevre hizmeti yüklenicileri.",
+            "grade": "Ağırlıkça yaklaşık %50",
             "packaging": null
         },
         "shared": {
             "formula": "H₂O₂",
-            "cas": null,
-            "industries": "water,textile,paper,food,chemical",
+            "cas": "7722-84-1",
+            "ec": "231-765-0",
+            "molarMass": "34.02 g/mol",
+            "industries": "water,textile,paper,chemical,metal",
+            "tds": null,
+            "sds": null,
+            "coa": null
+        }
+    },
+    {
+        "id": "citric-acid-monohydrate",
+        "en": {
+            "slug": "citric-acid-monohydrate",
+            "name": "Citric acid monohydrate",
+            "summary": "A crystalline organic acid used for acidity control, descaling and industrial formulation.",
+            "applications": "Food and beverage production using the appropriate grade\nPharmaceutical formulations using the appropriate grade\nBoiler and evaporator descaling and water softening\nDetergents, cleaners, cosmetics and personal care products\nChemical manufacturing",
+            "customers": "Food and beverage manufacturers, pharmaceutical and supplement manufacturers, detergent and cleaning product manufacturers, water treatment operators, cosmetics and personal care manufacturers and chemical producers.",
+            "packaging": null
+        },
+        "tr": {
+            "slug": "sitrik-asit-monohidrat",
+            "name": "Sitrik asit monohidrat",
+            "summary": "Asitlik düzenleme, kireç giderme ve endüstriyel formülasyonlarda kullanılan kristal yapıda bir organik asit.",
+            "applications": "Uygun kalite sınıfıyla gıda ve içecek üretimi\nUygun kalite sınıfıyla ilaç formülasyonları\nKazan ve evaporatörlerde kireç giderme ve su yumuşatma\nDeterjan, temizlik, kozmetik ve kişisel bakım ürünleri\nKimyasal üretimi",
+            "customers": "Gıda ve içecek üreticileri, ilaç ve takviye edici gıda üreticileri, deterjan ve temizlik ürünü üreticileri, su arıtma işletmeleri, kozmetik ve kişisel bakım ürünü üreticileri ve kimyasal üreticileri.",
+            "packaging": null
+        },
+        "shared": {
+            "formula": "C₆H₈O₇·H₂O",
+            "cas": "5949-29-1",
+            "industries": "food,pharma,water,detergents,chemical",
             "tds": null,
             "sds": null,
             "coa": null

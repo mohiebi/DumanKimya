@@ -5,7 +5,7 @@ import { CONTACT, type Lang, type PageKey } from './config';
 import { DICT, type Dict } from './dict';
 import { langFromPath } from './paths';
 
-export type LocalizedFields = Record<string, string | null>;
+export type LocalizedFields = Partial<Record<string, string | null>>;
 export type PageEntry = {
     id: string;
     en: LocalizedFields;

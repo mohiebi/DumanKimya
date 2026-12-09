@@ -14,12 +14,12 @@ function quoteRequestPayload(): array
         'company' => 'Example Chemical Buyer',
         'contact' => 'Example Buyer',
         'email' => 'Buyer@example.com',
-        'products' => ['calcium-chloride'],
+        'products' => ['citric-acid-monohydrate'],
         'quantity' => '12,5',
         'unit' => 'tonne',
         'consent' => true,
         'language' => 'tr',
-        'sourceProduct' => 'calcium-chloride',
+        'sourceProduct' => 'citric-acid-monohydrate',
     ];
 }
 
@@ -31,12 +31,12 @@ test('stores a localized quote with its normalized email and quantity', function
         'company_name' => 'Example Chemical Buyer',
         'contact_person' => 'Example Buyer',
         'email' => 'buyer@example.com',
-        'products' => '["calcium-chloride"]',
+        'products' => '["citric-acid-monohydrate"]',
         'quantity' => 12.5,
         'quantity_unit' => 'tonne',
         'consent' => true,
         'language' => 'tr',
-        'source_product' => 'calcium-chloride',
+        'source_product' => 'citric-acid-monohydrate',
     ]);
 });
 
@@ -60,6 +60,17 @@ test('ignores a quote when the honeypot is filled', function () {
     $response = $this->postJson(route('quote-requests.store'), ['website' => 'https://example.com']);
 
     $response->assertOk()->assertExactJson(['ok' => true]);
+    $this->assertDatabaseEmpty('quote_requests');
+});
+
+test('rejects quote requests for a hidden product', function () {
+    $response = $this->postJson(route('quote-requests.store'), [
+        ...quoteRequestPayload(),
+        'products' => ['calcium-chloride'],
+        'sourceProduct' => 'calcium-chloride',
+    ]);
+
+    $response->assertUnprocessable()->assertInvalid(['products.0', 'sourceProduct']);
     $this->assertDatabaseEmpty('quote_requests');
 });
 

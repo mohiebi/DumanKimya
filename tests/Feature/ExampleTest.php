@@ -42,8 +42,10 @@ test('renders the localized product details for a direct visit', function (strin
 })->with([
     ['/en/products/liquid-caustic-soda', 'en', 'liquid-caustic-soda'],
     ['/tr/urunler/sivi-kostik-soda', 'tr', 'sivi-kostik-soda'],
-    ['/en/products/aluminium-sulfate', 'en', 'aluminium-sulfate'],
-    ['/tr/urunler/aluminyum-sulfat', 'tr', 'aluminyum-sulfat'],
+    ['/en/products/hydrogen-peroxide', 'en', 'hydrogen-peroxide'],
+    ['/tr/urunler/hidrojen-peroksit', 'tr', 'hidrojen-peroksit'],
+    ['/en/products/citric-acid-monohydrate', 'en', 'citric-acid-monohydrate'],
+    ['/tr/urunler/sitrik-asit-monohidrat', 'tr', 'sitrik-asit-monohidrat'],
 ]);
 
 test('returns 404 for a slug outside the localized catalog', function (string $path) {
@@ -51,4 +53,7 @@ test('returns 404 for a slug outside the localized catalog', function (string $p
 })->with([
     '/en/products/unknown',
     '/tr/urunler/liquid-caustic-soda',
+    '/en/products/flake-caustic-soda',
+    '/en/products/calcium-chloride',
+    '/tr/urunler/aluminyum-sulfat',
 ]);

@@ -14,9 +14,13 @@ export interface Product {
     name: Localized;
     formula: string;
     summary: Localized;
+    applications: Record<Lang, string[]>;
+    customers: Localized;
     industries: string[];
     specs: {
         cas: string | null;
+        ec: string | null;
+        molarMass: string | null;
         grade: Partial<Localized>;
         packaging: Partial<Localized>;
     };
@@ -37,6 +41,11 @@ export function productFromEntry(
         const asset = shared?.[name];
         return asset ? mediaUrl(['products', asset]) : null;
     };
+    const applicationLines = (value?: string | null) =>
+        value
+            ?.split(/\r?\n/)
+            .map((line) => line.trim())
+            .filter(Boolean) ?? [];
 
     return {
         id,
@@ -44,9 +53,16 @@ export function productFromEntry(
         name: { en: en?.name ?? '', tr: tr?.name ?? '' },
         formula: shared?.formula ?? '',
         summary: { en: en?.summary ?? '', tr: tr?.summary ?? '' },
+        applications: {
+            en: applicationLines(en?.applications),
+            tr: applicationLines(tr?.applications),
+        },
+        customers: { en: en?.customers ?? '', tr: tr?.customers ?? '' },
         industries: shared?.industries?.split(',') ?? [],
         specs: {
             cas: shared?.cas ?? null,
+            ec: shared?.ec ?? null,
+            molarMass: shared?.molarMass ?? null,
             grade: { en: en?.grade ?? undefined, tr: tr?.grade ?? undefined },
             packaging: {
                 en: en?.packaging ?? undefined,

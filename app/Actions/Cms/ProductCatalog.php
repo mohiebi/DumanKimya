@@ -9,7 +9,7 @@ use Illuminate\Validation\ValidationException;
 use UnexpectedValueException;
 
 /**
- * @phpstan-type PublishedTranslation array{slug: string, name: string, summary: string, grade?: string|null, packaging?: string|null, seoTitle?: string|null, seoDescription?: string|null}
+ * @phpstan-type PublishedTranslation array{slug: string, name: string, summary: string, applications?: string|null, customers?: string|null, grade?: string|null, packaging?: string|null, seoTitle?: string|null, seoDescription?: string|null}
  * @phpstan-type PublishedProduct array{id: string, en: PublishedTranslation, tr: PublishedTranslation, shared?: array<string, string|null>}
  * @phpstan-type DraftProduct array{id: string, en?: array<string, string|null>, tr?: array<string, string|null>, shared?: array<string, string|null>}
  */
@@ -29,7 +29,18 @@ class ProductCatalog
     /** @return list<PublishedProduct> */
     public function live(): array
     {
-        return $this->content(true)['items'] ?? $this->defaults();
+        return $this->visible($this->content(true)['items'] ?? $this->defaults());
+    }
+
+    /**
+     * @param  list<PublishedProduct>  $items
+     * @return list<PublishedProduct>
+     */
+    public function visible(array $items): array
+    {
+        $public = config()->array('cms.public_product_ids');
+
+        return array_values(array_filter($items, fn (array $item): bool => in_array($item['id'], $public, true)));
     }
 
     /**
