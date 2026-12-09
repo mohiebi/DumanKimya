@@ -4,7 +4,7 @@
             "home": "Home",
             "products": "Products",
             "industries": "Operations",
-            "certificates": "Quality",
+            "certificates": "Certificates",
             "about": "Company",
             "facility": "Facility",
             "contact": "Contact",
@@ -87,8 +87,6 @@
                     "text": "We import and export industrial chemical raw materials."
                 }
             ],
-            "qualityTitle": "Quality & documents",
-            "qualityIntro": "Find company certificates and product documentation, or reach out for the document you need.",
             "certificatesEmpty": "Contact us for current company certificates.",
             "productsEmpty": "Contact sales to discuss available raw materials.",
             "documentRequest": "Request product documents",
@@ -137,7 +135,7 @@
         },
         "certificates": {
             "title": "Certificates",
-            "sub": "Quality and compliance documents. Download any certificate as PDF.",
+            "sub": "Browse Duman Kimya’s published certificates and supporting documents.",
             "issuer": "Issuer",
             "validity": "Valid until",
             "placeholder": "[certificate image]",
@@ -275,7 +273,7 @@
             "home": "Ana Sayfa",
             "products": "Ürünler",
             "industries": "Faaliyetler",
-            "certificates": "Kalite",
+            "certificates": "Sertifikalar",
             "about": "Şirket",
             "facility": "Tesis",
             "contact": "İletişim",
@@ -358,8 +356,6 @@
                     "text": "Endüstriyel kimyasal hammaddelerin ithalat ve ihracatını yapıyoruz."
                 }
             ],
-            "qualityTitle": "Kalite ve belgeler",
-            "qualityIntro": "Şirket sertifikalarına ve ürün belgelerine ulaşın. İhtiyaç duyduğunuz diğer belgeler için bize yazın.",
             "certificatesEmpty": "Güncel şirket sertifikaları için bizimle iletişime geçin.",
             "productsEmpty": "Tedarik edilebilen hammaddeler için satış ekibimize ulaşın.",
             "documentRequest": "Ürün belgesi isteyin",
@@ -408,7 +404,7 @@
         },
         "certificates": {
             "title": "Sertifikalar",
-            "sub": "Kalite ve uygunluk belgelerimiz. Her sertifikayı PDF olarak indirebilirsiniz.",
+            "sub": "Duman Kimya’nın yayımlanan sertifikalarını ve destekleyici belgelerini inceleyin.",
             "issuer": "Veren kuruluş",
             "validity": "Geçerlilik",
             "placeholder": "[sertifika görseli]",

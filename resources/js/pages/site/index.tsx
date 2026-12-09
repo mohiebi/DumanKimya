@@ -1,6 +1,6 @@
+import { CertificatesPage } from '@/components/site/CertificatesPage';
 import {
     AboutPage,
-    CertificatesPage,
     ContactPage,
     FacilityPage,
     HomePage,

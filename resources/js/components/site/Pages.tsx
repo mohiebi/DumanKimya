@@ -5,7 +5,6 @@ import { productPath } from '@/data/products';
 import { PATHS, type Lang } from '@/i18n/config';
 import { DICT } from '@/i18n/dict';
 import { useLang } from '@/i18n/use-lang';
-import { CertificateWall } from './CertificateWall';
 import { FacilityTour } from './FacilityTour';
 import { Hero } from './Hero';
 import { LocalLink } from './LocalLink';
@@ -223,102 +222,6 @@ export function IndustriesPage({ lang }: { lang: Lang }) {
                                 </article>
                             );
                         })}
-                    </div>
-                </section>
-            )}
-            <QuoteBand />
-        </>
-    );
-}
-
-export function CertificatesPage({ lang }: { lang: Lang }) {
-    const { d, catalog, contact } = useLang();
-    const docs = [
-        ['tds', d.products.tds],
-        ['sds', d.products.sds],
-        ['coa', d.products.coa],
-    ] as const;
-    const documentedProducts = catalog.filter((product) =>
-        docs.some(([type]) => product.documents[type]),
-    );
-
-    return (
-        <>
-            <PageHeader
-                title={d.corporate.qualityTitle}
-                sub={d.corporate.qualityIntro}
-                crumbs={[home(lang), { label: d.nav.certificates }]}
-            />
-            <section className="container-page site-section">
-                <CertificateWall />
-            </section>
-            {catalog.length > 0 && (
-                <section className="border-t bg-surface-alt site-section">
-                    <div className="container-page">
-                        <SectionHeading
-                            title={d.products.downloads}
-                            label={d.nav.products}
-                        />
-                        {documentedProducts.length ? (
-                            <ul className="divide-y border-y">
-                                {documentedProducts.map((product) => (
-                                    <li
-                                        key={product.id}
-                                        className="grid gap-3 py-5 sm:grid-cols-[1fr_auto] sm:items-center"
-                                    >
-                                        <LocalLink
-                                            to={productPath(lang, product)}
-                                            className="inline-flex min-h-11 items-center gap-2 font-bold hover:text-primary"
-                                        >
-                                            {product.name[lang]}
-                                            <ArrowUpRight
-                                                className="size-4 text-primary"
-                                                aria-hidden="true"
-                                            />
-                                        </LocalLink>
-                                        <div className="flex flex-wrap gap-4">
-                                            {docs.map(([type, label]) => {
-                                                const href =
-                                                    product.documents[type];
-
-                                                return href ? (
-                                                    <a
-                                                        key={type}
-                                                        href={href}
-                                                        download
-                                                        aria-label={
-                                                            label +
-                                                            ' — ' +
-                                                            product.name[lang]
-                                                        }
-                                                        className="inline-flex min-h-11 items-center text-sm font-bold text-primary underline underline-offset-4"
-                                                    >
-                                                        {type.toUpperCase()}
-                                                    </a>
-                                                ) : null;
-                                            })}
-                                        </div>
-                                    </li>
-                                ))}
-                            </ul>
-                        ) : (
-                            <a
-                                href={
-                                    contact.emailHref +
-                                    '?subject=' +
-                                    encodeURIComponent(
-                                        d.corporate.documentRequest,
-                                    )
-                                }
-                                className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary underline underline-offset-4"
-                            >
-                                {d.corporate.documentRequest}
-                                <ArrowUpRight
-                                    className="size-4"
-                                    aria-hidden="true"
-                                />
-                            </a>
-                        )}
                     </div>
                 </section>
             )}
