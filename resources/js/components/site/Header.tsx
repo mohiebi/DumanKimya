@@ -1,117 +1,94 @@
-import { useState } from 'react';
-import { Menu, X, Phone } from 'lucide-react';
-import { Button } from '@/components/site/ui/button';
+import { Menu, X } from 'lucide-react';
+import { useId, useRef, useState } from 'react';
 import { NAV, PATHS } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
+import { cn } from '@/lib/utils';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { LocalLink } from './LocalLink';
 import { Logo } from './Logo';
-import { LanguageSwitcher } from './LanguageSwitcher';
-import { cn } from '@/lib/utils';
 
 export function Header() {
-    const { lang, d, pathname, contact } = useLang();
+    const { lang, d, pathname } = useLang();
     const [open, setOpen] = useState(false);
-    const isActive = (path: string) =>
-        path === PATHS.home[lang]
-            ? pathname === path
-            : pathname.startsWith(path);
+    const menuId = useId();
+    const menuButton = useRef<HTMLButtonElement>(null);
 
     return (
-        <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
+        <header
+            className="relative z-10 bg-brand-charcoal site-dark"
+            onKeyDown={(event) => {
+                if (event.key === 'Escape' && open) {
+                    setOpen(false);
+                    menuButton.current?.focus();
+                }
+            }}
+        >
             <a
                 href="#main"
-                className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-50 focus:rounded focus:bg-background focus:px-3 focus:py-2"
+                className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-10 focus:bg-brand-white focus:px-3 focus:py-2 focus:text-brand-charcoal"
             >
                 {d.cta.skip}
             </a>
-            <div className="container-page flex h-16 items-center justify-between gap-4 lg:h-[72px]">
-                <Logo />
-                <nav className="hidden lg:block" aria-label="Main">
-                    <ul className="flex items-center gap-1">
-                        {NAV.map((k) => (
-                            <li key={k}>
-                                <LocalLink
-                                    to={PATHS[k][lang]}
-                                    className={cn(
-                                        'rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:text-primary',
-                                        isActive(PATHS[k][lang])
-                                            ? 'text-primary'
-                                            : 'text-ink',
-                                    )}
-                                >
-                                    {d.nav[k]}
-                                </LocalLink>
-                            </li>
-                        ))}
-                    </ul>
-                </nav>
-                <div className="flex items-center gap-3">
-                    <LanguageSwitcher className="hidden sm:flex" />
-                    <Button asChild className="hidden sm:inline-flex">
-                        <LocalLink to={PATHS.contact[lang]}>
-                            {d.cta.quote}
-                        </LocalLink>
-                    </Button>
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        className="lg:hidden"
-                        onClick={() => setOpen((o) => !o)}
-                        aria-expanded={open}
-                        aria-controls="mobile-menu"
-                        aria-label={open ? d.cta.close : d.cta.menu}
-                    >
-                        {open ? <X /> : <Menu />}
-                    </Button>
-                </div>
-            </div>
-            {open && (
-                <div
-                    id="mobile-menu"
-                    className="border-t bg-background lg:hidden"
+            <div className="container-page grid min-h-[65px] grid-cols-[1fr_auto] items-center gap-x-3 lg:min-h-[77px] lg:grid-cols-[1fr_auto_1fr] lg:gap-x-5">
+                <Logo onCharcoal />
+                <nav
+                    id={menuId}
+                    aria-label={d.corporate.navigation}
+                    className={cn(
+                        'col-span-2 row-start-2 pb-4 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:block lg:pb-0',
+                        !open && 'hidden',
+                    )}
                 >
-                    <nav className="container-page py-4" aria-label="Mobile">
-                        <ul className="flex flex-col">
-                            {NAV.map((k) => (
-                                <li key={k}>
+                    <ul className="lg:flex lg:items-center lg:gap-5 xl:gap-8">
+                        {NAV.map((key) => {
+                            const path = PATHS[key][lang];
+                            const current = pathname === path;
+                            const section = pathname.startsWith(path + '/');
+
+                            return (
+                                <li key={key} className="border-t lg:border-0">
                                     <LocalLink
-                                        to={PATHS[k][lang]}
+                                        to={path}
+                                        aria-current={
+                                            current
+                                                ? 'page'
+                                                : section
+                                                  ? 'location'
+                                                  : undefined
+                                        }
                                         onClick={() => setOpen(false)}
                                         className={cn(
-                                            'block border-b py-3 text-base font-medium',
-                                            isActive(PATHS[k][lang])
-                                                ? 'text-primary'
-                                                : 'text-ink',
+                                            'flex min-h-11 items-center text-sm font-bold whitespace-nowrap hover:text-brand-amber',
+                                            (current || section) &&
+                                                'text-brand-amber',
                                         )}
                                     >
-                                        {d.nav[k]}
+                                        {d.nav[key]}
                                     </LocalLink>
                                 </li>
-                            ))}
-                        </ul>
-                        <div className="mt-4 flex flex-col gap-3">
-                            <Button asChild size="lg">
-                                <LocalLink
-                                    to={PATHS.contact[lang]}
-                                    onClick={() => setOpen(false)}
-                                >
-                                    {d.cta.quote}
-                                </LocalLink>
-                            </Button>
-                            <div className="flex items-center justify-between">
-                                <a
-                                    href={contact.phoneHref}
-                                    className="flex items-center gap-2 text-sm text-ink"
-                                >
-                                    <Phone className="size-4 text-primary" />
-                                    {contact.phone}
-                                </a>
-                                <LanguageSwitcher />
-                            </div>
-                        </div>
-                    </nav>
+                            );
+                        })}
+                    </ul>
+                </nav>
+                <div className="col-start-2 row-start-1 flex items-center gap-1 justify-self-end lg:col-start-3">
+                    <LanguageSwitcher onCharcoal />
+                    <button
+                        ref={menuButton}
+                        type="button"
+                        className="inline-grid size-11 cursor-pointer place-items-center rounded-sm border hover:border-brand-amber lg:hidden"
+                        onClick={() => setOpen(!open)}
+                        aria-expanded={open}
+                        aria-controls={menuId}
+                        aria-label={open ? d.cta.close : d.cta.menu}
+                    >
+                        {open ? (
+                            <X className="size-5" aria-hidden="true" />
+                        ) : (
+                            <Menu className="size-5" aria-hidden="true" />
+                        )}
+                    </button>
                 </div>
-            )}
+            </div>
         </header>
     );
 }

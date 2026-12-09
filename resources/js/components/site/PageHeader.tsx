@@ -14,13 +14,15 @@ export function PageHeader({
 }) {
     return (
         <section className="border-b bg-surface-alt">
-            <div className="container-page py-10 md:py-14">
+            <div className="container-page pt-6 pb-12 md:pt-8 md:pb-20">
                 <Breadcrumbs items={crumbs} />
-                <h1 className="mt-5 max-w-3xl text-3xl leading-tight font-black md:text-[2.75rem]">
-                    {title}
-                </h1>
+                <div
+                    className="mt-9 mb-4 h-0.5 w-8 bg-brand-orange md:mt-14"
+                    aria-hidden="true"
+                />
+                <h1 className="max-w-5xl site-heading">{title}</h1>
                 {sub && (
-                    <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
                         {sub}
                     </p>
                 )}

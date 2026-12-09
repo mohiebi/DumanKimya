@@ -118,6 +118,7 @@ test('a localized page can be edited and published while other pages keep their 
     'privacy policy' => ['privacy', ['body' => "First paragraph.\n\nSecond paragraph."]],
     'certificates' => ['certificates', ['sub' => 'Certificates introduction']],
     'about' => ['about', ['sub' => 'About introduction', 'body' => 'Company history']],
+    'facility' => ['facility', ['sub' => 'Facility introduction', 'tourTitle' => 'Photo tour']],
     'industries' => ['industries', ['sub' => 'Industry introduction']],
     'products' => ['products', ['sub' => 'Products introduction']],
 ]);

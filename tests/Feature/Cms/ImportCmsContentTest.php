@@ -17,7 +17,7 @@ test('import populates the original site once and preserves existing staff revis
     ])->assertRedirect();
 
     $this->artisan('cms:import')->expectsOutput('Skipped Home page')->assertSuccessful();
-    $this->assertDatabaseCount('cms_page_revisions', 7);
+    $this->assertDatabaseCount('cms_page_revisions', 8);
     $this->get(route('site.tr.products'))->assertInertia(fn ($page) => $page
         ->where('cmsPages.products.tr.title', 'Ürünler')
         ->has('cmsPages.products.items', 3)
@@ -25,6 +25,7 @@ test('import populates the original site once and preserves existing staff revis
         ->where('cmsPages.products.items.1.id', 'hydrogen-peroxide')
         ->where('cmsPages.products.items.2.id', 'citric-acid-monohydrate')
         ->has('cmsPages.industries.items', 10)
+        ->where('cmsPages.facility.tr.title', 'Ergene tesisimiz')
         ->missing('cmsPages.home'));
     $about = json_decode(DB::table('cms_page_revisions')->where('page', 'about')->value('content'), true);
     $photo = $about['shared']['mainImage'];
@@ -32,7 +33,7 @@ test('import populates the original site once and preserves existing staff revis
     $this->get(route('site.media.show', ['about', $photo]))->assertOk();
 
     $this->artisan('cms:import')->expectsOutput('Skipped About page')->assertSuccessful();
-    $this->assertDatabaseCount('cms_page_revisions', 7);
+    $this->assertDatabaseCount('cms_page_revisions', 8);
     expect(DB::table('cms_page_revisions')->where('page', 'home')->value('content'))
         ->toContain('Staff draft');
 });

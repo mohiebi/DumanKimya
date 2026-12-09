@@ -125,6 +125,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                     error={errorMessage(form.errors[name])}
                 >
                     <Input
+                        className="min-h-11 bg-background"
                         id={name}
                         name={name}
                         autoComplete={autoComplete}
@@ -150,7 +151,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                     <Input
                         id="quantity"
                         inputMode="decimal"
-                        className="flex-1"
+                        className="min-h-11 min-w-0 flex-1 bg-background"
                         aria-invalid={Boolean(form.errors.quantity)}
                         aria-describedby={
                             form.errors.quantity ? 'quantity-error' : undefined
@@ -162,7 +163,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                     />
                     <select
                         aria-label={f.unit}
-                        className="h-9 rounded-md border border-input bg-background px-3 text-sm"
+                        className="h-11 rounded-md border border-input bg-background px-3 text-sm"
                         value={form.data.unit}
                         onChange={(event) =>
                             form.setData('unit', event.target.value)
@@ -192,7 +193,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                             <label
                                 key={id}
                                 className={cn(
-                                    'flex cursor-pointer items-center gap-3 rounded-md border px-3 py-2.5 text-sm transition-colors',
+                                    'flex min-h-11 cursor-pointer items-center gap-3 rounded-md border bg-background px-3 py-2.5 text-sm transition-colors',
                                     checked && 'border-primary bg-accent',
                                 )}
                             >
@@ -231,6 +232,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                 error={errorMessage(form.errors.delivery)}
             >
                 <Input
+                    className="min-h-11 bg-background"
                     id="delivery"
                     aria-invalid={Boolean(form.errors.delivery)}
                     aria-describedby={
@@ -249,6 +251,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                 error={errorMessage(form.errors.message)}
             >
                 <Textarea
+                    className="bg-background"
                     id="message"
                     rows={4}
                     aria-invalid={Boolean(form.errors.message)}

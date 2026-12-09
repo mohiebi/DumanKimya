@@ -45,6 +45,10 @@ const pageDetails: Record<PageKey, { icon: LucideIcon; description: string }> =
             icon: Building2,
             description: 'Company information and facility photography.',
         },
+        facility: {
+            icon: Factory,
+            description: 'Facility overview and photo tour copy.',
+        },
         contact: {
             icon: MessagesSquare,
             description: 'Contact details and the quote form introduction.',
@@ -55,7 +59,7 @@ const pageDetails: Record<PageKey, { icon: LucideIcon; description: string }> =
         },
     };
 
-const pageOrder: readonly string[] = [...NAV, 'privacy'];
+const pageOrder: readonly string[] = ['home', ...NAV, 'privacy'];
 
 export function cmsPages(navigation: CmsPageLink[]): CmsDestination[] {
     const listedPages = new Map(navigation.map((page) => [page.key, page]));

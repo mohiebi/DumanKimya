@@ -12,6 +12,7 @@ export type PageKey =
     | 'industries'
     | 'certificates'
     | 'about'
+    | 'facility'
     | 'contact'
     | 'privacy';
 
@@ -21,22 +22,20 @@ export const PATHS: Record<PageKey, Localized> = {
     industries: { en: en.industries.url(), tr: tr.industries.url() },
     certificates: { en: en.certificates.url(), tr: tr.certificates.url() },
     about: { en: en.about.url(), tr: tr.about.url() },
+    facility: { en: en.facility.url(), tr: tr.facility.url() },
     contact: { en: en.contact.url(), tr: tr.contact.url() },
     privacy: { en: en.privacy.url(), tr: tr.privacy.url() },
 };
 
 export const NAV: PageKey[] = [
-    'home',
-    'products',
-    'industries',
-    'certificates',
     'about',
+    'facility',
+    'industries',
+    'products',
+    'certificates',
     'contact',
 ];
 
 export const LANG_STORAGE_KEY = 'dk-lang';
 
-export const CONTACT = {
-    ...companyDetails,
-    phone: '[+90 phone number]',
-};
+export const CONTACT = companyDetails;

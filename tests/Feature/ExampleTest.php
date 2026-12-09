@@ -18,6 +18,8 @@ test('renders the localized site page for a direct visit', function (string $url
 })->with([
     ['/en', 'en', 'home'],
     ['/tr', 'tr', 'home'],
+    ['/en/facility', 'en', 'facility'],
+    ['/tr/tesis', 'tr', 'facility'],
     ['/en/products', 'en', 'products'],
     ['/tr/urunler', 'tr', 'products'],
     ['/en/industries', 'en', 'industries'],

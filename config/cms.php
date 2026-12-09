@@ -12,7 +12,6 @@ return [
                 'heroSub' => ['Introduction', 'required', 'long'],
                 'heroEyebrow' => ['Hero eyebrow'],
                 'heroImage' => ['Hero image alt text'],
-                'heroScroll' => ['Scroll label'],
                 'heroStats__0__0' => ['First statistic value'],
                 'heroStats__0__1' => ['First statistic label'],
                 'heroStats__1__0' => ['Second statistic value'],
@@ -72,7 +71,6 @@ return [
             'fields' => [
                 'title' => ['Heading', 'required'],
                 'sub' => ['Introduction', 'required', 'long'],
-                'placeholder' => ['Image placeholder text'],
                 'open' => ['Open certificate label'],
                 'closeView' => ['Close certificate label'],
             ],
@@ -136,6 +134,15 @@ return [
                     'name' => ['Industry name', 'required'],
                     'text' => ['Industry description', 'required', 'long'],
                 ],
+            ],
+        ],
+        'facility' => [
+            'title' => 'Facility page',
+            'fields' => [
+                'title' => ['Heading', 'required'],
+                'sub' => ['Introduction', 'required', 'long'],
+                'tourTitle' => ['Photo tour heading'],
+                'tourSub' => ['Photo tour introduction', 'long'],
             ],
         ],
         'products' => [

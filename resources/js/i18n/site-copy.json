@@ -3,9 +3,10 @@
         "nav": {
             "home": "Home",
             "products": "Products",
-            "industries": "Industries",
-            "certificates": "Certificates",
-            "about": "About",
+            "industries": "Operations",
+            "certificates": "Quality",
+            "about": "Company",
+            "facility": "Facility",
             "contact": "Contact",
             "privacy": "Privacy policy"
         },
@@ -26,18 +27,18 @@
             "tagline": "Industrial chemical raw materials: supply, import and export."
         },
         "home": {
-            "heroEyebrow": "Industrial chemicals · Supply, import, export",
-            "heroTitle": "Reliable industrial chemicals,",
-            "heroAccent": "supplied with commitment.",
+            "heroEyebrow": "Tekirdağ, Türkiye",
+            "heroTitle": "Built for",
+            "heroAccent": "industrial chemistry.",
             "heroStats": [
-                ["5", "core raw materials"],
-                ["48%", "liquid caustic, own production"],
+                ["Bulk", "and packaged supply"],
+                ["Ergene", "liquid caustic soda production"],
                 ["10", "industries served"]
             ],
             "heroScroll": "Scroll",
-            "heroSub": "Liquid and flake caustic soda, hydrogen peroxide, calcium chloride and aluminium sulfate for water treatment, textile, paper, detergents, food and more.",
+            "heroSub": "Duman Kimya produces and supplies industrial chemical raw materials from its facility in Tekirdağ.",
             "productsTitle": "Our products",
-            "productsSub": "Five core raw materials. Prices and stock on request.",
+            "productsSub": "Prices and stock on request.",
             "certTitle": "Quality you can verify.",
             "certLink": "See our certificates.",
             "industriesTitle": "Industries we serve",
@@ -60,13 +61,64 @@
             "bandSub": "Tell us the product, quantity and delivery location. We reply with pricing and availability.",
             "heroImage": "The Duman Kimya plant and warehouse"
         },
+        "corporate": {
+            "explore": "Explore Duman Kimya",
+            "seeFacility": "See the facility",
+            "heroCaption": "Duman Kimya facility · Ergene",
+            "companyTitle": "Production in Tekirdağ. Supply for industry.",
+            "companyIntro": "Duman Kimya produces liquid caustic soda in Ergene and supplies chemical raw materials to industrial customers. Our facility brings production, storage and dispatch together.",
+            "capabilities": [
+                ["Production", "Liquid caustic soda, produced in-house"],
+                ["Supply", "Bulk and packaged chemical raw materials"],
+                ["International trade", "Import and export"]
+            ],
+            "operationsTitle": "How we work.",
+            "operations": [
+                {
+                    "title": "Production",
+                    "text": "We produce liquid caustic soda at our Ergene facility."
+                },
+                {
+                    "title": "Chemical supply",
+                    "text": "We supply bulk and packaged raw materials for water treatment, cleaning, textiles and chemical processing."
+                },
+                {
+                    "title": "International trade",
+                    "text": "We import and export industrial chemical raw materials."
+                }
+            ],
+            "qualityTitle": "Quality & documents",
+            "qualityIntro": "Find company certificates and product documentation, or reach out for the document you need.",
+            "certificatesEmpty": "Contact us for current company certificates.",
+            "productsEmpty": "Contact sales to discuss available raw materials.",
+            "documentRequest": "Request product documents",
+            "contactTitle": "Let’s discuss your requirements.",
+            "contactSales": "Contact sales",
+            "holdDocuments": "Ask sales about availability",
+            "navigation": "Main navigation"
+        },
+        "facility": {
+            "title": "Our Ergene facility",
+            "sub": "Explore the spaces where Duman Kimya produces, stores and dispatches industrial chemical raw materials in Tekirdağ, Türkiye.",
+            "tourTitle": "Inside our facility.",
+            "tourSub": "See the spaces where we produce, store and prepare materials for dispatch.",
+            "views": ["Production", "Storage", "Dispatch"],
+            "viewsLabel": "Facility views",
+            "groundsTitle": "Around the site"
+        },
         "products": {
             "title": "Products",
+            "pageNavigation": "On this product page",
+            "otherProducts": "Explore other products",
             "sub": "Industrial chemical raw materials, supplied in bulk and packaged form. Prices on request.",
             "industries": "Typical industries",
+            "applications": "Applications",
+            "customers": "Typical customers",
             "specs": "Specifications",
             "downloads": "Documents",
             "cas": "CAS number",
+            "ec": "EC number",
+            "molarMass": "Molar mass",
             "grade": "Grade / purity",
             "packaging": "Packaging options",
             "documents": "Available documents",
@@ -98,7 +150,7 @@
             "sub": "We supply, import and export industrial chemical raw materials.",
             "body": [
                 "Duman Kimya supplies industrial chemical raw materials to factories and manufacturers.",
-                "We focus on five core products: liquid and flake caustic soda, hydrogen peroxide, calcium chloride and aluminium sulfate. Our liquid caustic soda is our own production.",
+                "Our catalog includes liquid caustic soda, hydrogen peroxide and citric acid monohydrate. We produce liquid caustic soda at our Ergene facility.",
                 "Our customers are purchasing and technical teams who need consistent quality and a reliable supply."
             ],
             "factsTitle": "Company information",
@@ -186,11 +238,11 @@
         "meta": {
             "home": {
                 "title": "Duman Kimya — Industrial chemical raw materials",
-                "description": "Liquid and flake caustic soda, hydrogen peroxide, calcium chloride and aluminium sulfate. Supply, import and export. Request a quote."
+                "description": "Duman Kimya produces liquid caustic soda and supplies industrial chemicals including hydrogen peroxide and citric acid monohydrate."
             },
             "products": {
                 "title": "Products — Duman Kimya",
-                "description": "Liquid and flake caustic soda, hydrogen peroxide, calcium chloride and aluminium sulfate. Prices and stock on request."
+                "description": "Explore Duman Kimya’s products, including 50% liquid caustic soda, hydrogen peroxide and citric acid monohydrate. Request pricing and availability."
             },
             "industries": {
                 "title": "Industries we serve — Duman Kimya",
@@ -203,6 +255,10 @@
             "about": {
                 "title": "About — Duman Kimya",
                 "description": "Duman Kimya supplies, imports and exports industrial chemical raw materials."
+            },
+            "facility": {
+                "title": "Ergene facility — Duman Kimya",
+                "description": "Explore Duman Kimya’s production, storage and dispatch facility in Ergene, Tekirdağ, Türkiye."
             },
             "contact": {
                 "title": "Contact and quote request — Duman Kimya",
@@ -218,9 +274,10 @@
         "nav": {
             "home": "Ana Sayfa",
             "products": "Ürünler",
-            "industries": "Sektörler",
-            "certificates": "Sertifikalar",
-            "about": "Hakkımızda",
+            "industries": "Faaliyetler",
+            "certificates": "Kalite",
+            "about": "Şirket",
+            "facility": "Tesis",
             "contact": "İletişim",
             "privacy": "Gizlilik politikası"
         },
@@ -241,18 +298,18 @@
             "tagline": "Endüstriyel kimyasal hammadde tedariki, ithalatı ve ihracatı."
         },
         "home": {
-            "heroEyebrow": "Endüstriyel kimyasallar · Tedarik, ithalat, ihracat",
-            "heroTitle": "Güvenilir endüstriyel kimyasallar,",
-            "heroAccent": "taahhütle tedarik.",
+            "heroEyebrow": "Tekirdağ, Türkiye",
+            "heroTitle": "Endüstriyel kimya",
+            "heroAccent": "için kuruldu.",
             "heroStats": [
-                ["5", "temel hammadde"],
-                ["%48", "sıvı kostik, kendi üretimimiz"],
+                ["Dökme", "ve ambalajlı tedarik"],
+                ["Ergene", "sıvı kostik soda üretimi"],
                 ["10", "hizmet verilen sektör"]
             ],
             "heroScroll": "Kaydırın",
-            "heroSub": "Su arıtma, tekstil, kâğıt, deterjan, gıda ve daha birçok sektör için sıvı ve pul kostik soda, hidrojen peroksit, kalsiyum klorür ve alüminyum sülfat.",
+            "heroSub": "Duman Kimya, Tekirdağ’daki tesisinde endüstriyel kimyasal hammadde üretir ve sanayiye tedarik eder.",
             "productsTitle": "Ürünlerimiz",
-            "productsSub": "Beş temel hammadde. Fiyat ve stok bilgisi talep üzerine.",
+            "productsSub": "Fiyat ve stok bilgisi talep üzerine.",
             "certTitle": "Doğrulayabileceğiniz kalite.",
             "certLink": "Sertifikalarımızı görün.",
             "industriesTitle": "Hizmet verdiğimiz sektörler",
@@ -275,13 +332,64 @@
             "bandSub": "Ürünü, miktarı ve teslimat yerini yazın. Fiyat ve stok bilgisiyle size dönelim.",
             "heroImage": "Duman Kimya tesisinde IBC tanklarıyla depolama alanı"
         },
+        "corporate": {
+            "explore": "Duman Kimya’yı tanıyın",
+            "seeFacility": "Tesisi keşfedin",
+            "heroCaption": "Duman Kimya tesisi · Ergene",
+            "companyTitle": "Tekirdağ’da üretim. Sanayiye tedarik.",
+            "companyIntro": "Duman Kimya, Ergene’de sıvı kostik soda üretir ve sanayiye kimyasal hammadde tedarik eder. Tesisimiz üretim, depolama ve sevkiyat faaliyetlerimizi bir araya getirir.",
+            "capabilities": [
+                ["Üretim", "Kendi üretimimiz sıvı kostik soda"],
+                ["Tedarik", "Dökme ve ambalajlı kimyasal hammaddeler"],
+                ["Dış ticaret", "İthalat ve ihracat"]
+            ],
+            "operationsTitle": "Çalışma alanlarımız",
+            "operations": [
+                {
+                    "title": "Üretim",
+                    "text": "Ergene tesisimizde sıvı kostik soda üretiyoruz."
+                },
+                {
+                    "title": "Kimyasal tedarik",
+                    "text": "Su arıtma, temizlik, tekstil ve kimyasal prosesler için dökme ve ambalajlı hammadde tedarik ediyoruz."
+                },
+                {
+                    "title": "Dış ticaret",
+                    "text": "Endüstriyel kimyasal hammaddelerin ithalat ve ihracatını yapıyoruz."
+                }
+            ],
+            "qualityTitle": "Kalite ve belgeler",
+            "qualityIntro": "Şirket sertifikalarına ve ürün belgelerine ulaşın. İhtiyaç duyduğunuz diğer belgeler için bize yazın.",
+            "certificatesEmpty": "Güncel şirket sertifikaları için bizimle iletişime geçin.",
+            "productsEmpty": "Tedarik edilebilen hammaddeler için satış ekibimize ulaşın.",
+            "documentRequest": "Ürün belgesi isteyin",
+            "contactTitle": "İhtiyaçlarınızı konuşalım.",
+            "contactSales": "Satış ekibine ulaşın",
+            "holdDocuments": "Satış ekibinden bilgi alın",
+            "navigation": "Ana menü"
+        },
+        "facility": {
+            "title": "Ergene tesisimiz",
+            "sub": "Duman Kimya’nın Tekirdağ, Ergene’deki üretim, depolama ve sevkiyat alanlarını keşfedin.",
+            "tourTitle": "Tesisimizin içinden.",
+            "tourSub": "Üretim, depolama ve yükleme alanlarımızı keşfedin.",
+            "views": ["Üretim", "Depolama", "Sevkiyat"],
+            "viewsLabel": "Tesis alanları",
+            "groundsTitle": "Tesis sahası"
+        },
         "products": {
             "title": "Ürünler",
+            "pageNavigation": "Bu ürün sayfasında",
+            "otherProducts": "Diğer ürünleri inceleyin",
             "sub": "Dökme ve ambalajlı endüstriyel kimyasal hammaddeler. Fiyatlar talep üzerine.",
             "industries": "Kullanıldığı sektörler",
+            "applications": "Kullanım alanları",
+            "customers": "Başlıca müşteriler",
             "specs": "Teknik özellikler",
             "downloads": "Belgeler",
             "cas": "CAS numarası",
+            "ec": "EC numarası",
+            "molarMass": "Molar kütle",
             "grade": "Kalite / saflık",
             "packaging": "Ambalaj seçenekleri",
             "documents": "Mevcut belgeler",
@@ -313,7 +421,7 @@
             "sub": "Endüstriyel kimyasal hammadde tedariki, ithalatı ve ihracatı yapıyoruz.",
             "body": [
                 "Duman Kimya, fabrikalara ve üreticilere endüstriyel kimyasal hammadde tedarik eder.",
-                "Beş temel ürüne odaklanıyoruz: sıvı ve pul kostik soda, hidrojen peroksit, kalsiyum klorür ve alüminyum sülfat. Sıvı kostik sodamız kendi üretimimizdir.",
+                "Ürün kataloğumuzda sıvı kostik soda, hidrojen peroksit ve sitrik asit monohidrat yer alır. Sıvı kostik sodayı Ergene tesisimizde üretiyoruz.",
                 "Müşterilerimiz, istikrarlı kalite ve güvenilir tedarik arayan satın alma ve teknik ekiplerdir."
             ],
             "factsTitle": "Şirket bilgileri",
@@ -401,11 +509,11 @@
         "meta": {
             "home": {
                 "title": "Duman Kimya — Endüstriyel kimyasal hammaddeler",
-                "description": "Sıvı ve pul kostik soda, hidrojen peroksit, kalsiyum klorür ve alüminyum sülfat tedariki, ithalatı ve ihracatı. Teklif isteyin."
+                "description": "Duman Kimya sıvı kostik soda üretir, hidrojen peroksit ve sitrik asit monohidrat dâhil endüstriyel kimyasallar tedarik eder."
             },
             "products": {
                 "title": "Ürünler — Duman Kimya",
-                "description": "Sıvı ve pul kostik soda, hidrojen peroksit, kalsiyum klorür ve alüminyum sülfat. Fiyat ve stok bilgisi talep üzerine."
+                "description": "Duman Kimya’nın %50 sıvı kostik soda, hidrojen peroksit ve sitrik asit monohidrat dâhil ürünlerini inceleyin. Fiyat ve stok bilgisi isteyin."
             },
             "industries": {
                 "title": "Sektörler — Duman Kimya",
@@ -418,6 +526,10 @@
             "about": {
                 "title": "Hakkımızda — Duman Kimya",
                 "description": "Duman Kimya endüstriyel kimyasal hammadde tedariki, ithalatı ve ihracatı yapar."
+            },
+            "facility": {
+                "title": "Ergene tesisi — Duman Kimya",
+                "description": "Duman Kimya’nın Tekirdağ’daki üretim, depolama ve sevkiyat tesisini keşfedin."
             },
             "contact": {
                 "title": "İletişim ve teklif talebi — Duman Kimya",

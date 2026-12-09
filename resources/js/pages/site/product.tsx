@@ -1,4 +1,4 @@
-import { ProductPage } from '@/components/site/Pages';
+import { ProductPage } from '@/components/site/ProductPage';
 import { productFromEntry, productPath } from '@/data/products';
 import type { Lang } from '@/i18n/config';
 import { SiteHead } from '@/i18n/seo';

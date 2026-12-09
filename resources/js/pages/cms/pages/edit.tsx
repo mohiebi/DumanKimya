@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { AssetField } from '@/components/cms/asset-field';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { certificateEntries } from '@/data/certificates';
 import {
     industryEntries,
     publishedIndustries,
@@ -14,6 +13,7 @@ import { CONTACT, LANGS, type Lang, type PageKey } from '@/i18n/config';
 import { DICT } from '@/i18n/dict';
 import {
     readField,
+    resolvePageField,
     type LocalizedFields,
     type PageContent,
     type PageEntry,
@@ -22,7 +22,6 @@ import { preview, previewProduct, restore, store } from '@/routes/cms/pages';
 
 type Fields = Record<string, [string, ...string[]]>;
 const defaultEntries: Record<string, () => PageEntry[]> = {
-    certificates: certificateEntries,
     industries: industryEntries,
     products: productEntries,
 };
@@ -94,7 +93,12 @@ function EditorForm({
             fields.map(([field]) => [
                 field,
                 saved[lang] && Object.hasOwn(saved[lang], field)
-                    ? (saved[lang][field] ?? '')
+                    ? (resolvePageField(
+                          pageKey,
+                          lang,
+                          field,
+                          saved[lang][field],
+                      ) ?? '')
                     : defaultValue(pageKey, field, lang),
             ]),
         );

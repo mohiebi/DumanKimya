@@ -2,11 +2,12 @@ import {
     AboutPage,
     CertificatesPage,
     ContactPage,
+    FacilityPage,
     HomePage,
     IndustriesPage,
     PrivacyPage,
-    ProductsPage,
 } from '@/components/site/Pages';
+import { ProductsPage } from '@/components/site/ProductsPage';
 import type { Lang, PageKey } from '@/i18n/config';
 import { PATHS } from '@/i18n/config';
 import { organizationLd, SiteHead } from '@/i18n/seo';
@@ -16,6 +17,7 @@ const pages = {
     about: AboutPage,
     certificates: CertificatesPage,
     contact: ContactPage,
+    facility: FacilityPage,
     home: HomePage,
     industries: IndustriesPage,
     privacy: PrivacyPage,

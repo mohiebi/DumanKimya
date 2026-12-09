@@ -1,30 +1,32 @@
 import { NAV, PATHS } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { LocalLink } from './LocalLink';
 import { Logo } from './Logo';
-import { LanguageSwitcher } from './LanguageSwitcher';
 
 export function Footer() {
     const { lang, d, contact } = useLang();
+
     return (
-        <footer className="border-t bg-surface-alt">
-            <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
-                <div className="space-y-4">
-                    <Logo />
-                    <p className="max-w-xs text-sm text-muted-foreground">
+        <footer className="bg-brand-charcoal site-dark">
+            <div className="container-page grid gap-10 py-12 md:grid-cols-[1.25fr_1fr_1fr] md:py-16">
+                <div>
+                    <Logo onCharcoal />
+                    <p className="mt-4 max-w-64 text-sm leading-relaxed text-hero-muted">
                         {d.brand.tagline}
                     </p>
+                    <LanguageSwitcher onCharcoal className="mt-4 -ml-2" />
                 </div>
                 <div>
-                    <h2 className="mb-4 text-sm font-bold">{d.footer.pages}</h2>
-                    <ul className="space-y-2 text-sm">
-                        {[...NAV, 'privacy' as const].map((k) => (
-                            <li key={k}>
+                    <h2 className="mb-3 text-sm font-bold">{d.footer.pages}</h2>
+                    <ul className="grid gap-x-5 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
+                        {[...NAV, 'privacy' as const].map((key) => (
+                            <li key={key}>
                                 <LocalLink
-                                    to={PATHS[k][lang]}
-                                    className="hover:text-primary"
+                                    to={PATHS[key][lang]}
+                                    className="inline-flex min-h-10 items-center text-sm text-hero-muted hover:text-brand-amber"
                                 >
-                                    {d.nav[k]}
+                                    {d.nav[key]}
                                 </LocalLink>
                             </li>
                         ))}
@@ -34,32 +36,30 @@ export function Footer() {
                     <h2 className="mb-4 text-sm font-bold">
                         {d.footer.contact}
                     </h2>
-                    <address className="space-y-2 text-sm not-italic">
-                        <p className="font-bold">{contact.companyName}</p>
+                    <address className="flex flex-col items-start gap-3 text-sm leading-relaxed text-hero-muted not-italic">
+                        <p className="font-bold text-brand-white">
+                            {contact.companyName}
+                        </p>
                         <p>{contact.address}</p>
-                        <p>
-                            {d.contact.phone}: {contact.phone}
-                        </p>
-                        <p>
-                            {d.contact.email}:{' '}
+                        {contact.phone && (
                             <a
-                                className="hover:underline"
-                                href={contact.emailHref}
+                                className="hover:text-brand-amber"
+                                href={contact.phoneHref}
                             >
-                                {contact.email}
+                                {contact.phone}
                             </a>
-                        </p>
+                        )}
+                        <a
+                            className="break-all hover:text-brand-amber"
+                            href={contact.emailHref}
+                        >
+                            {contact.email}
+                        </a>
                     </address>
-                    <div className="mt-6">
-                        <h2 className="mb-2 text-sm font-bold">
-                            {d.footer.language}
-                        </h2>
-                        <LanguageSwitcher />
-                    </div>
                 </div>
             </div>
             <div className="border-t">
-                <p className="container-page py-5 text-xs text-muted-foreground">
+                <p className="container-page py-5 text-xs text-hero-muted">
                     © {new Date().getFullYear()} {d.brand.name}.{' '}
                     {d.footer.rights}
                 </p>

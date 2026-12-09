@@ -1,36 +1,35 @@
-import { Phone } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/site/ui/button';
 import { PATHS } from '@/i18n/config';
+import { DICT } from '@/i18n/dict';
 import { useLang } from '@/i18n/use-lang';
 import { LocalLink } from './LocalLink';
 
 export function QuoteBand() {
-    const { lang, d, contact } = useLang();
+    const { lang, d } = useLang();
+
     return (
-        <section className="bg-primary text-primary-foreground">
-            <div className="container-page flex flex-col gap-8 py-14 md:flex-row md:items-center md:justify-between md:py-16">
-                <div className="max-w-xl">
-                    <h2 className="text-2xl font-black text-primary-foreground md:text-3xl">
-                        {d.home.bandTitle}
+        <section className="bg-hero-bg site-dark">
+            <div className="container-page flex flex-col gap-7 py-14 md:flex-row md:items-end md:justify-between md:py-18">
+                <div>
+                    <p className="mb-4 site-kicker">{d.nav.contact}</p>
+                    <h2 className="max-w-3xl text-[clamp(2rem,4vw,4rem)] leading-tight font-black tracking-[-0.035em] text-balance">
+                        {d.home.bandTitle === DICT[lang].home.bandTitle
+                            ? d.corporate.contactTitle
+                            : d.home.bandTitle}
                     </h2>
-                    <p className="mt-3 text-primary-foreground/90">
-                        {d.home.bandSub}
-                    </p>
+                    {d.home.bandSub && (
+                        <p className="mt-3 max-w-xl text-hero-muted">
+                            {d.home.bandSub}
+                        </p>
+                    )}
                 </div>
-                <div className="flex flex-col gap-3 sm:flex-row">
-                    <Button asChild size="lg" variant="inverse">
-                        <LocalLink to={PATHS.contact[lang]}>
-                            {d.cta.quote}
-                        </LocalLink>
-                    </Button>
-                    <a
-                        href={contact.phoneHref}
-                        className="inline-flex h-12 items-center justify-center gap-2 rounded-md border border-primary-foreground/40 px-6 text-[0.9375rem] font-medium"
-                    >
-                        <Phone className="size-4" aria-hidden="true" />
-                        {contact.phone}
-                    </a>
-                </div>
+                <Button asChild size="lg" className="w-fit">
+                    <LocalLink to={PATHS.contact[lang]}>
+                        {d.cta.quote}
+                        <ArrowUpRight aria-hidden="true" />
+                    </LocalLink>
+                </Button>
             </div>
         </section>
     );

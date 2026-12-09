@@ -43,29 +43,34 @@ export function CookieBanner() {
     return (
         <div
             role="region"
-            aria-label="Cookies"
-            className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-lg border bg-background p-4 shadow-lg sm:inset-x-6 sm:pr-20"
+            aria-label={lang === 'tr' ? 'Çerezler' : 'Cookies'}
+            className="border-t bg-background px-5 py-3 md:sticky md:bottom-0 md:z-30 md:border"
         >
-            <p className="text-sm">
-                {d.cookie.text}{' '}
-                <LocalLink
-                    to={PATHS.privacy[lang]}
-                    className="text-primary underline underline-offset-2"
-                >
-                    {d.cookie.more}
-                </LocalLink>
-            </p>
-            <div className="mt-3 flex gap-2">
-                <Button size="sm" onClick={() => decide('accepted')}>
-                    {d.cookie.accept}
-                </Button>
-                <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => decide('declined')}
-                >
-                    {d.cookie.decline}
-                </Button>
+            <div className="container-page flex flex-wrap items-center justify-between gap-3 px-0 sm:px-2">
+                <p className="max-w-prose text-sm">
+                    {d.cookie.text}{' '}
+                    <LocalLink
+                        to={PATHS.privacy[lang]}
+                        className="text-primary underline underline-offset-2"
+                    >
+                        {d.cookie.more}
+                    </LocalLink>
+                </p>
+                <div className="flex gap-2">
+                    <Button
+                        className="min-h-11"
+                        onClick={() => decide('accepted')}
+                    >
+                        {d.cookie.accept}
+                    </Button>
+                    <Button
+                        className="min-h-11"
+                        variant="outline"
+                        onClick={() => decide('declined')}
+                    >
+                        {d.cookie.decline}
+                    </Button>
+                </div>
             </div>
         </div>
     );

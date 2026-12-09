@@ -14,6 +14,7 @@ Route::inertia('/', 'welcome')->name('home');
 $localizedSegments = [
     'en' => [
         'home' => '/',
+        'facility' => 'facility',
         'products' => 'products',
         'industries' => 'industries',
         'certificates' => 'certificates',
@@ -23,6 +24,7 @@ $localizedSegments = [
     ],
     'tr' => [
         'home' => '/',
+        'facility' => 'tesis',
         'products' => 'urunler',
         'industries' => 'sektorler',
         'certificates' => 'sertifikalar',

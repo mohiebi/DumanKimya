@@ -5,7 +5,6 @@ import { Header } from './Header';
 import { Footer } from './Footer';
 import { WhatsAppButton } from './WhatsAppButton';
 import { CookieBanner } from './CookieBanner';
-import { PageDive } from './PageDive';
 
 export function SiteLayout({ children }: { children: ReactNode }) {
     const { lang, pathname, preview } = useLang();
@@ -30,13 +29,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 </p>
             )}
             <Header key={pathname} />
-            <main id="main" className="flex-1">
+            <main id="main" tabIndex={-1} className="flex-1">
                 {children}
             </main>
+            <CookieBanner />
             <Footer />
             <WhatsAppButton />
-            <CookieBanner />
-            <PageDive />
         </div>
     );
 }
