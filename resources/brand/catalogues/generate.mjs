@@ -26,12 +26,15 @@ const company = JSON.parse(
     await read('../../js/data/company-details.json', 'utf8'),
 );
 const brand = await read('../../css/brand.css', 'utf8');
+const printStyles = await readFile(
+    new URL('./print.css', import.meta.url),
+    'utf8',
+);
 const colors = brand
     .match(/--brand-(?:orange|charcoal|white|rust|amber|yellow):[^;]+;/g)
     .join('');
-const [font, lightLogo, darkLogo] = await Promise.all([
+const [font, darkLogo] = await Promise.all([
     dataUrl('../InterVariable.woff2', 'font/woff2'),
-    dataUrl('../duman-lockup.svg', 'image/svg+xml'),
     dataUrl('../duman-lockup-on-charcoal.svg', 'image/svg+xml'),
 ]);
 const products = await Promise.all(
@@ -52,6 +55,11 @@ const copy = {
         introduction:
             'Duman Kimya produces liquid caustic soda in Ergene, Tekirdağ, and supplies chemical raw materials to industrial customers.',
         index: 'Inside this catalogue',
+        next: 'Next product',
+        contact: 'Contact',
+        online: 'View online catalogue',
+        onlinePath: '/en/catalogues/product-catalogue',
+        mass: 'Molar mass',
         formula: 'Chemical formula',
         grade: 'Grade / concentration',
         applications: 'Applications',
@@ -66,6 +74,11 @@ const copy = {
         introduction:
             'Duman Kimya, Tekirdağ Ergene’de sıvı kostik soda üretir ve sanayi müşterilerine kimyasal hammadde tedarik eder.',
         index: 'Katalog içeriği',
+        next: 'Sonraki ürün',
+        contact: 'İletişim',
+        online: 'Çevrimiçi kataloğu aç',
+        onlinePath: '/tr/kataloglar/urun-katalogu',
+        mass: 'Molar kütle',
         formula: 'Kimyasal formül',
         grade: 'Kalite sınıfı / derişim',
         applications: 'Kullanım alanları',
@@ -92,14 +105,16 @@ const email = escape(company.email);
 
 function cover(lang, labels) {
     return `
-        <section class="page cover">
+        <section class="page cover" id="cover">
+            <img class="page-image cover-image" src="${products[0].image}" alt="">
             <header class="cover-header">
                 <img class="logo" src="${darkLogo}" alt="Duman">
-                <h1>${labels.title}</h1>
-                <p class="subtitle">${labels.subtitle}</p>
-                <p class="introduction">${labels.introduction}</p>
             </header>
-            <div class="cover-images">${products.map(({ image }) => `<img src="${image}" alt="">`).join('')}</div>
+            <div class="cover-copy">
+                <p class="subtitle">${labels.subtitle}</p>
+                <h1>${labels.title}</h1>
+                <p class="introduction">${labels.introduction}</p>
+            </div>
             <div class="cover-index">
                 <h2>${labels.index}</h2>
                 <ol>${products
@@ -110,7 +125,10 @@ function cover(lang, labels) {
                     )
                     .join('')}</ol>
             </div>
-            <footer><span>${escape(company.address)}</span><a href="mailto:${email}">${email}</a></footer>
+            <footer>
+                <a href="https://dumankimya.com${labels.onlinePath}">${labels.online}</a>
+                <a href="mailto:${email}">${email}</a>
+            </footer>
         </section>`;
 }
 
@@ -122,21 +140,22 @@ function productPage(product, index, lang, labels) {
         [labels.grade, grade],
         ['CAS', cas],
         ['EC', ec],
-        ['M', molarMass],
+        [labels.mass, molarMass],
     ].filter(([, value]) => value);
 
     return `
-        <section class="page product" id="${product.id}">
-            <header class="product-header">
-                <img class="logo" src="${lightLogo}" alt="Duman">
-                <p>${labels.title}</p>
-            </header>
-            <div class="product-title">
-                <h1>${escape(name)}</h1>
-                <span>${escape(formula)}</span>
+        <section class="page product product-${index % 2 === 0 ? 'bleed' : 'split'}" id="${product.id}">
+            <div class="product-hero">
+                <img class="page-image product-image" src="${product.image}" alt="">
+                <header class="product-header">
+                    <img class="logo" src="${darkLogo}" alt="Duman">
+                </header>
+                <div class="product-title">
+                    <p class="formula">${escape(formula)}</p>
+                    <h1>${escape(name)}</h1>
+                    <p class="summary">${escape(summary)}</p>
+                </div>
             </div>
-            <p class="summary">${escape(summary)}</p>
-            <img class="product-image" src="${product.image}" alt="">
             <div class="product-body">
                 <div>
                     <h2>${labels.applications}</h2>
@@ -155,7 +174,26 @@ function productPage(product, index, lang, labels) {
                 <div><h2>${labels.enquiry}</h2><p>${labels.terms}</p></div>
                 <a href="mailto:${email}">${email}</a>
             </aside>
-            <footer><span>${labels.title}</span><b>${pageNumber(index)}</b></footer>
+            <footer>
+                <a href="#cover">← ${labels.index}</a>
+                <b>${pageNumber(index)}</b>
+                <a href="#${products[index + 1]?.id ?? 'contact'}">${products[index + 1] ? labels.next : labels.contact} →</a>
+            </footer>
+        </section>`;
+}
+
+function closing(labels) {
+    return `
+        <section class="page closing" id="contact">
+            <header class="cover-header"><img class="logo" src="${darkLogo}" alt="Duman"></header>
+            <div class="closing-art" aria-hidden="true"><img src="${products[2].image}" alt=""></div>
+            <div class="closing-contact">
+                <h2>${labels.enquiry}</h2>
+                <p>${labels.terms}</p>
+                <a href="mailto:${email}">${email}</a>
+                <p class="address">${escape(company.address)}</p>
+            </div>
+            <footer><a href="#cover">← ${labels.index}</a><b>${pageNumber(products.length)}</b></footer>
         </section>`;
 }
 
@@ -168,53 +206,11 @@ function brochure(lang, labels) {
       <style>
         @font-face { font-family: Inter; src: url(${font}) format("woff2"); font-weight: 100 900; }
         @page { size: A4; margin: 0; }
-        :root { ${colors} }
-        * { box-sizing: border-box; }
-        body { margin: 0; color: var(--brand-charcoal); background: var(--brand-white); font: 10pt/1.45 Inter, sans-serif; print-color-adjust: exact; }
-        h1, h2, p, ul, ol, dl, dd { margin: 0; }
-        a { color: inherit; }
-        .page { width: 210mm; height: 296.8mm; position: relative; break-after: page; }
-        .page:last-child { break-after: auto; }
-        .logo { display: block; width: 46mm; height: auto; }
-        .cover-header { height: 117mm; padding: 17mm 16mm 10mm; background: var(--brand-charcoal); color: var(--brand-white); border-bottom: 2mm solid var(--brand-orange); }
-        .cover h1 { margin-top: 21mm; font-size: 47pt; font-weight: 900; line-height: 1.03; letter-spacing: -.055em; }
-        .subtitle { margin-top: 3mm; color: var(--brand-amber); font-size: 16pt; font-weight: 700; }
-        .introduction { margin-top: 5mm; max-width: 133mm; font-size: 12pt; font-weight: 300; }
-        .cover-images { display: grid; grid-template-columns: repeat(4, 1fr); height: 92mm; overflow: hidden; background: var(--brand-charcoal); }
-        .cover-images img { width: 100%; height: 92mm; object-fit: cover; border-right: 1px solid var(--brand-white); }
-        .cover-images img:last-child { border: 0; }
-        .cover-index { padding: 10mm 16mm 0; }
-        h2 { font-size: 11pt; font-weight: 700; }
-        .cover-index h2 { margin-bottom: 4mm; font-size: 16pt; font-weight: 900; }
-        .cover-index ol { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 8mm; list-style: none; padding: 0; }
-        .cover-index a { display: flex; justify-content: space-between; gap: 3mm; align-items: baseline; padding: 3mm 0; border-top: 1px solid #d5d5d5; font-weight: 700; text-decoration: none; }
-        .cover-index b, .product-title span { color: var(--brand-rust); }
-        .product { padding: 13mm 16mm; }
-        .product-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 5mm; border-bottom: 1px solid #d5d5d5; font-weight: 700; }
-        .product-header .logo { width: 38mm; }
-        .product-title { display: flex; align-items: baseline; justify-content: space-between; gap: 4mm; margin-top: 7mm; }
-        .product-title h1 { font-size: 29pt; font-weight: 900; line-height: 1.12; letter-spacing: -.045em; }
-        .product-title span { flex: none; font-size: 17pt; font-weight: 700; }
-        .summary { margin: 3mm 0 5mm; max-width: 156mm; font-size: 11pt; }
-        .product-image { display: block; width: 100%; height: 67mm; object-fit: cover; border-bottom: 1.4mm solid var(--brand-orange); }
-        .product-body { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8mm; margin-top: 7mm; }
-        .product-body h2 { margin-bottom: 2mm; }
-        .product-body ul { padding-left: 4mm; }
-        .product-body li { padding-left: .5mm; margin-bottom: 1.5mm; }
-        .product-body li::marker { color: var(--brand-rust); }
-        .product-sidebar dl { margin-bottom: 4mm; padding: 1mm 4mm; background: #f3f3f3; font-size: 9pt; }
-        .product-sidebar dl div { display: grid; grid-template-columns: 1fr 1.05fr; gap: 2mm; align-items: baseline; padding: 2mm 0; border-bottom: 1px solid #d5d5d5; }
-        .product-sidebar dl div:last-child { border: 0; }
-        .product-sidebar dd { font-weight: 700; }
-        .product-sidebar p { font-size: 9.5pt; }
-        .product-enquiry { position: absolute; bottom: 23mm; left: 16mm; right: 16mm; display: flex; align-items: center; justify-content: space-between; gap: 5mm; padding: 4mm; border-left: 1mm solid var(--brand-orange); background: #f3f3f3; }
-        .product-enquiry p { margin-top: 1mm; font-size: 9pt; }
-        .product-enquiry a { flex: none; font-weight: 700; color: var(--brand-rust); }
-        footer { position: absolute; bottom: 10mm; left: 16mm; right: 16mm; display: flex; justify-content: space-between; gap: 4mm; border-top: 1px solid #d5d5d5; padding-top: 3mm; font-size: 8.5pt; }
-        footer a { font-weight: 700; }
+        :root { ${colors} --logo-mask: url(${darkLogo}); }
+        ${printStyles}
       </style>
     </head>
-    <body>${cover(lang, labels)}${products.map((product, index) => productPage(product, index, lang, labels)).join('')}</body>
+    <body>${cover(lang, labels)}${products.map((product, index) => productPage(product, index, lang, labels)).join('')}${closing(labels)}</body>
     </html>`;
 }
 

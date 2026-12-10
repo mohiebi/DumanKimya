@@ -15,6 +15,8 @@ class ResourceLibrary
 
     public const BUNDLED_ASSET_PATTERN = 'duman-(?:product-catalogue-en|urun-katalogu-tr)\.pdf';
 
+    public const PRODUCT_CATALOGUE_ID = 'product-catalogue';
+
     /** @return ResourcePage */
     public function published(string $section): array
     {

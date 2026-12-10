@@ -196,6 +196,7 @@ test('catalogue uploads are downloaded in the selected language only after publi
     ])->assertRedirect();
     $this->get(route('site.tr.catalogue-download', 'industrial-range'))->assertNotFound();
     $this->get(route('site.en.catalogue-download', 'product-catalogue'))->assertNotFound();
+    $this->get(route('site.en.catalogue-reader'))->assertNotFound();
 });
 
 test('the starter brochure is visible to visitors and editable by staff before any revisions exist', function () {
@@ -213,3 +214,17 @@ test('the starter brochure is visible to visitors and editable by staff before a
     $this->actingAs($editor)->get(route('cms.pages.edit', 'catalogues'))
         ->assertInertia(fn ($page) => $page->where('definition.defaultItems.0.id', 'product-catalogue'));
 });
+
+test('the interactive catalogue uses the published product range and the selected language', function (string $language, string $title) {
+    $this->withoutVite();
+
+    $this->get(route("site.{$language}.catalogue-reader"))->assertInertia(fn ($page) => $page
+        ->component('site/catalogue')
+        ->where('lang', $language)
+        ->where("catalogue.{$language}.title", $title)
+        ->has('cmsPages.products.items', 4)
+        ->where('cmsPages.products.items.0.id', 'liquid-caustic-soda'));
+})->with([
+    'English' => ['en', 'Duman Kimya Product Catalogue'],
+    'Turkish' => ['tr', 'Duman Kimya Ürün Kataloğu'],
+]);

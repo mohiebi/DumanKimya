@@ -190,7 +190,13 @@
         },
         "catalogues": {
             "title": "Product catalogues",
-            "sub": "Download Duman Kimya’s product range as a PDF."
+            "sub": "Explore Duman Kimya’s range online or download the PDF.",
+            "readOnline": "Open online catalogue",
+            "contents": "Catalogue contents",
+            "cover": "Cover",
+            "nextProduct": "Next product",
+            "previousProduct": "Previous product",
+            "backToCover": "Back to cover"
         },
         "resources": {
             "empty": "There are no published entries yet.",
@@ -486,7 +492,13 @@
         },
         "catalogues": {
             "title": "Ürün katalogları",
-            "sub": "Duman Kimya’nın ürün yelpazesini PDF olarak indirin."
+            "sub": "Duman Kimya’nın ürün yelpazesini çevrimiçi inceleyin veya PDF olarak indirin.",
+            "readOnline": "Çevrimiçi kataloğu aç",
+            "contents": "Katalog içeriği",
+            "cover": "Kapak",
+            "nextProduct": "Sonraki ürün",
+            "previousProduct": "Önceki ürün",
+            "backToCover": "Kapağa dön"
         },
         "resources": {
             "empty": "Henüz yayımlanmış içerik bulunmuyor.",

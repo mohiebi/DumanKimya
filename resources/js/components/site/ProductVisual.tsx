@@ -1,16 +1,6 @@
 import type { ReactNode } from 'react';
-import calciumChloride from '@/assets/products/calcium-chloride.webp';
-import citricAcid from '@/assets/products/citric-acid-monohydrate.webp';
-import peroxide from '@/assets/products/hydrogen-peroxide.webp';
-import causticSoda from '@/assets/products/liquid-caustic-soda.webp';
+import { productArtwork } from '@/data/product-artwork';
 import type { Product } from '@/data/products';
-
-const artwork: Record<string, string> = {
-    'liquid-caustic-soda': causticSoda,
-    'hydrogen-peroxide': peroxide,
-    'citric-acid-monohydrate': citricAcid,
-    'calcium-chloride': calciumChloride,
-};
 
 export function ProductVisual({
     products,
@@ -25,7 +15,7 @@ export function ProductVisual({
         <div className="product-visual site-dark">
             <div className="product-visual-media" aria-hidden="true">
                 {products.map((product) => {
-                    const source = artwork[product.id];
+                    const source = productArtwork[product.id];
 
                     return (
                         source && (

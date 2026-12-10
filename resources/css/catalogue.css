@@ -1,0 +1,337 @@
+.catalogue-reader {
+    --catalogue-fold: color-mix(in srgb, var(--brand-charcoal) 35%, black);
+}
+
+.catalogue-cover,
+.catalogue-product {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    min-height: min(58rem, calc(100svh - 3.25rem));
+    overflow: clip;
+}
+
+.catalogue-cover::after,
+.catalogue-product::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+        linear-gradient(0deg, #151515f5, #15151562 62%, #15151524),
+        linear-gradient(90deg, #151515f0, #151515a8 50%, #15151505 78%);
+    content: '';
+}
+
+.catalogue-cover-image,
+.catalogue-product-image {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.catalogue-cover-content {
+    display: flex;
+    align-items: flex-end;
+    padding-block: clamp(5rem, 14vh, 12rem) clamp(3.5rem, 10vh, 7rem);
+}
+
+.catalogue-cover-copy {
+    max-width: 59rem;
+}
+
+.catalogue-display,
+.catalogue-product-title {
+    margin: 0;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.catalogue-display {
+    max-width: 13ch;
+    font-size: clamp(3.75rem, 9.2vw, 9.25rem);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+}
+
+.catalogue-primary,
+.catalogue-text-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-underline-offset: 0.25em;
+}
+
+.catalogue-primary {
+    padding-inline: 1rem;
+    background: var(--brand-amber);
+    color: var(--brand-charcoal);
+}
+
+.catalogue-primary:hover {
+    background: var(--brand-yellow);
+}
+
+.catalogue-text-link {
+    color: var(--brand-white);
+}
+
+.catalogue-text-link:hover {
+    color: var(--brand-amber);
+    text-decoration: underline;
+}
+
+.catalogue-chapters {
+    position: sticky;
+    z-index: 3;
+    top: 0;
+    border-block: 1px solid #ffffff24;
+    background: var(--brand-charcoal);
+}
+
+.catalogue-chapters ul {
+    scrollbar-width: none;
+}
+
+.catalogue-chapters ul::-webkit-scrollbar {
+    display: none;
+}
+
+.catalogue-chapters a {
+    display: flex;
+    min-height: 3.125rem;
+    align-items: center;
+    border-bottom: 2px solid transparent;
+    color: var(--hero-muted);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.catalogue-chapters a:focus-visible {
+    outline-offset: -3px;
+}
+
+.catalogue-chapters a:hover,
+.catalogue-chapters a[aria-current='location'] {
+    border-bottom-color: var(--brand-amber);
+    color: var(--brand-white);
+}
+
+.catalogue-product {
+    scroll-margin-top: 3.25rem;
+}
+
+.catalogue-product-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    align-items: end;
+}
+
+.catalogue-product-copy {
+    width: min(100%, 41rem);
+    padding-block: clamp(5rem, 13vh, 9rem) 2rem;
+}
+
+.catalogue-product-title {
+    max-width: 15ch;
+    margin-top: 0.65rem;
+    font-size: clamp(2.8rem, 6vw, 6.1rem);
+    line-height: 0.98;
+    letter-spacing: -0.042em;
+    text-wrap: balance;
+}
+
+.catalogue-turn-links {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    border-top: 1px solid #ffffff47;
+    padding-block: 0.4rem 1rem;
+}
+
+.catalogue-interlude {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    min-height: clamp(16rem, 62svh, 42rem);
+    overflow: clip;
+    place-items: center;
+    padding: 2rem;
+    background: var(--catalogue-fold);
+}
+
+.catalogue-interlude > img {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 63%;
+    opacity: 0.58;
+}
+
+.catalogue-interlude-mark {
+    position: relative;
+    width: min(100%, 58rem);
+    padding: clamp(1.25rem, 5vw, 4rem);
+    background: var(--brand-charcoal);
+}
+
+.catalogue-lockup {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.catalogue-mask {
+    display: none;
+}
+
+@media (min-width: 48rem) {
+    .catalogue-reader > div:nth-of-type(even) .catalogue-product-copy {
+        justify-self: end;
+    }
+
+    .catalogue-reader > div:nth-of-type(even) .catalogue-product::after {
+        background:
+            linear-gradient(0deg, #151515f5, #15151562 62%, #15151524),
+            linear-gradient(270deg, #151515f0, #151515a8 50%, #15151505 78%);
+    }
+}
+
+@media (max-width: 47.999rem) {
+    .catalogue-cover::after,
+    .catalogue-product::after {
+        background: linear-gradient(
+            0deg,
+            #151515 0%,
+            #151515e8 43%,
+            #15151546 88%
+        );
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.catalogue-reader) {
+        scroll-behavior: smooth;
+    }
+
+    @supports (animation-timeline: view()) {
+        .catalogue-page-turn {
+            position: absolute;
+            z-index: 2;
+            inset: 0;
+            transform-origin: right center;
+            pointer-events: none;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--catalogue-fold) 56%,
+                var(--brand-charcoal)
+            );
+            animation: catalogue-turn linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 72%;
+        }
+
+        .catalogue-product-image {
+            animation: catalogue-focus linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 75%;
+        }
+
+        .catalogue-interlude-mark {
+            animation: catalogue-uncover linear both;
+            animation-timeline: view();
+            animation-range: entry 18% cover 55%;
+        }
+
+        .catalogue-lockup {
+            position: relative;
+            animation: catalogue-lockup linear both;
+            animation-timeline: view();
+            animation-range: entry 42% cover 62%;
+        }
+
+        .catalogue-mask {
+            position: absolute;
+            inset: clamp(1.25rem, 5vw, 4rem);
+            display: block;
+            mask: url('../brand/duman-lockup-on-charcoal.svg') center / contain
+                no-repeat;
+            animation: catalogue-mask linear both;
+            animation-timeline: view();
+            animation-range: entry 42% cover 62%;
+        }
+
+        .catalogue-mask img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 76% 74%;
+            filter: brightness(1.5);
+        }
+    }
+}
+
+@keyframes catalogue-turn {
+    from {
+        opacity: 0.65;
+        transform: perspective(90rem) rotateY(-12deg);
+    }
+    to {
+        opacity: 0;
+        transform: perspective(90rem) rotateY(-88deg);
+    }
+}
+
+@keyframes catalogue-focus {
+    from {
+        transform: scale(1.1);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes catalogue-uncover {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@keyframes catalogue-lockup {
+    0%,
+    42% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes catalogue-mask {
+    0%,
+    42% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}

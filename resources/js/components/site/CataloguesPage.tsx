@@ -1,9 +1,12 @@
-import { Download, FileText } from 'lucide-react';
+import { ArrowUpRight, Download, FileText } from 'lucide-react';
+import galleryCover from '@/assets/products/citric-acid-monohydrate.webp';
 import { PATHS } from '@/i18n/config';
+import { catalogueReaderPath } from '@/i18n/paths';
 import { useLang } from '@/i18n/use-lang';
 import { preview as previewMedia } from '@/routes/cms/pages/media';
 import { catalogueDownload as downloadEn } from '@/routes/site/en';
 import { catalogueDownload as downloadTr } from '@/routes/site/tr';
+import { LocalLink } from './LocalLink';
 import { PageHeader } from './PageHeader';
 
 export function CataloguesPage() {
@@ -30,6 +33,70 @@ export function CataloguesPage() {
                     <ul className="grid gap-5 md:grid-cols-2">
                         {entries.map((entry) => {
                             const { title, summary, pdf } = entry[lang];
+
+                            if (entry.id === 'product-catalogue' && !preview) {
+                                return (
+                                    <li
+                                        key={entry.id}
+                                        className="relative isolate overflow-hidden bg-brand-charcoal site-dark md:col-span-2"
+                                    >
+                                        <img
+                                            src={galleryCover}
+                                            alt=""
+                                            className="absolute inset-0 -z-20 size-full object-cover object-[center_66%]"
+                                        />
+                                        <div
+                                            aria-hidden="true"
+                                            className="absolute inset-0 -z-10 bg-linear-to-r from-hero-bg via-hero-bg/90 via-58% to-hero-bg/35 max-sm:bg-hero-bg/80"
+                                        />
+                                        <div className="flex min-h-[22rem] max-w-3xl flex-col items-start justify-center p-7 sm:p-12 lg:px-16">
+                                            <span
+                                                aria-hidden="true"
+                                                className="mb-5 block h-1 w-12 bg-brand-orange"
+                                            />
+                                            <h2 className="site-heading">
+                                                {title}
+                                            </h2>
+                                            {summary && (
+                                                <p className="mt-4 max-w-md leading-relaxed text-hero-muted">
+                                                    {summary}
+                                                </p>
+                                            )}
+                                            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+                                                <LocalLink
+                                                    to={
+                                                        catalogueReaderPath[
+                                                            lang
+                                                        ]
+                                                    }
+                                                    className="catalogue-primary"
+                                                >
+                                                    {d.catalogues.readOnline}
+                                                    <ArrowUpRight
+                                                        className="size-4"
+                                                        aria-hidden="true"
+                                                    />
+                                                </LocalLink>
+                                                {pdf && (
+                                                    <a
+                                                        href={download.url(
+                                                            entry.id,
+                                                        )}
+                                                        download
+                                                        className="catalogue-text-link"
+                                                    >
+                                                        <Download
+                                                            className="size-4"
+                                                            aria-hidden="true"
+                                                        />
+                                                        {d.resources.download}
+                                                    </a>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </li>
+                                );
+                            }
 
                             return (
                                 <li

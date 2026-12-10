@@ -56,6 +56,9 @@ foreach ($localizedSegments as $lang => $segments) {
 
             if ($section === 'catalogues') {
                 $downloadSegment = $lang === 'tr' ? 'indir' : 'download';
+                $readerSegment = $lang === 'tr' ? 'urun-katalogu' : 'product-catalogue';
+                Route::get("{$segment}/{$readerSegment}", [SiteResourceController::class, 'productCatalogue'])
+                    ->defaults('lang', $lang)->name('catalogue-reader');
                 Route::get("{$segment}/{id}/{$downloadSegment}", [PageMediaController::class, 'downloadCatalogue'])
                     ->where('id', '[A-Za-z0-9_-]+')->defaults('lang', $lang)->name('catalogue-download');
             } else {

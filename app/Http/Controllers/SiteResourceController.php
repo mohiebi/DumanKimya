@@ -10,6 +10,15 @@ use Inertia\Response;
 
 class SiteResourceController extends Controller
 {
+    public function productCatalogue(ResourceLibrary $resources, string $lang): Response
+    {
+        $catalogue = collect($resources->published('catalogues')['items'] ?? [])
+            ->firstWhere('id', ResourceLibrary::PRODUCT_CATALOGUE_ID);
+        abort_if(! $catalogue, 404);
+
+        return Inertia::render('site/catalogue', ['lang' => $lang, 'catalogue' => $catalogue]);
+    }
+
     public function index(ResourceLibrary $resources, string $lang, string $section): Response
     {
         $content = $resources->published($section);

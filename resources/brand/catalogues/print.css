@@ -1,0 +1,397 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--brand-white);
+    color: var(--brand-charcoal);
+    font:
+        10pt/1.45 Inter,
+        sans-serif;
+    print-color-adjust: exact;
+}
+
+h1,
+h2,
+p,
+ul,
+ol,
+dl,
+dd {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+}
+
+.page {
+    --inset: 15mm;
+    --paper: color-mix(in srgb, var(--brand-orange) 5%, var(--brand-white));
+    position: relative;
+    isolation: isolate;
+    width: 210mm;
+    height: 296.8mm;
+    overflow: hidden;
+    break-after: page;
+}
+
+.page:last-child {
+    break-after: auto;
+}
+
+.page-image {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cover,
+.closing {
+    background: var(--brand-charcoal);
+    color: var(--brand-white);
+}
+
+.cover::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+        linear-gradient(0deg, #171717 5%, #171717e8 26%, #17171716 66%),
+        linear-gradient(90deg, #171717e8, #17171725 78%);
+    content: '';
+}
+
+.cover-image {
+    object-position: 62% center;
+}
+
+.cover-header,
+.product-header {
+    position: absolute;
+    top: 12mm;
+    left: var(--inset);
+    display: flex;
+    width: max-content;
+    padding: 3mm 4mm;
+    background: var(--brand-charcoal);
+}
+
+.logo {
+    display: block;
+    width: 43mm;
+    height: auto;
+}
+
+.cover-copy {
+    position: absolute;
+    top: 76mm;
+    left: var(--inset);
+    max-width: 171mm;
+    border-left: 1.2mm solid var(--brand-orange);
+    padding-left: 7mm;
+}
+
+.cover-copy h1 {
+    max-width: 151mm;
+    margin-top: 4mm;
+    font-size: 58pt;
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+}
+
+.subtitle {
+    color: var(--brand-amber);
+    font-size: 12pt;
+    font-weight: 700;
+}
+
+.introduction {
+    max-width: 122mm;
+    margin-top: 7mm;
+    font-size: 12pt;
+    font-weight: 300;
+}
+
+.cover-index {
+    position: absolute;
+    top: 205mm;
+    right: var(--inset);
+    left: var(--inset);
+}
+
+.cover-index h2 {
+    margin-bottom: 5mm;
+    font-size: 16pt;
+    font-weight: 900;
+}
+
+.cover-index ol {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 9mm;
+    list-style: none;
+    padding: 0;
+}
+
+.cover-index a {
+    display: flex;
+    min-height: 12mm;
+    justify-content: space-between;
+    gap: 3mm;
+    align-items: baseline;
+    border-top: 1px solid #ffffff65;
+    padding: 3mm 0;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cover-index b,
+.formula {
+    color: var(--brand-amber);
+}
+
+.product {
+    background: var(--paper);
+}
+
+.product-hero {
+    position: absolute;
+    z-index: 0;
+    inset: 0 0 auto;
+    height: 145mm;
+    isolation: isolate;
+    color: var(--brand-white);
+}
+
+.product-hero::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+        linear-gradient(90deg, #151515ec, #15151580 57%, #15151507 92%),
+        linear-gradient(0deg, #151515b9, transparent 62%);
+    content: '';
+}
+
+.product-bleed {
+    background: var(--brand-charcoal);
+    color: var(--brand-white);
+}
+
+.product-bleed .product-hero {
+    bottom: 0;
+    height: auto;
+}
+
+.product-bleed .product-hero::after {
+    background:
+        linear-gradient(0deg, #151515fd, #151515f2 39%, #15151513 66%),
+        linear-gradient(90deg, #151515f4, #15151571 63%, #15151527);
+}
+
+.product-split .product-hero {
+    border-bottom: 1.4mm solid var(--brand-orange);
+}
+
+.product-title {
+    position: absolute;
+    top: 49mm;
+    right: var(--inset);
+    left: var(--inset);
+}
+
+.product-title h1 {
+    max-width: 144mm;
+    margin: 2mm 0 4mm;
+    font-size: 40pt;
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.042em;
+    text-wrap: balance;
+}
+
+.formula {
+    font-size: 18pt;
+    font-weight: 700;
+}
+
+.summary {
+    max-width: 105mm;
+    font-size: 11pt;
+}
+
+.product-body {
+    position: absolute;
+    top: 154mm;
+    right: var(--inset);
+    left: var(--inset);
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 8mm;
+}
+
+.product-body h2,
+.product-enquiry h2 {
+    margin-bottom: 2mm;
+    font-size: 11pt;
+    font-weight: 700;
+}
+
+.product-body ul {
+    padding-left: 4mm;
+}
+
+.product-body li {
+    margin-bottom: 1.2mm;
+    padding-left: 0.4mm;
+}
+
+.product-body li::marker {
+    color: var(--brand-rust);
+}
+
+.product-bleed .product-body li::marker {
+    color: var(--brand-amber);
+}
+
+.product-sidebar dl {
+    margin-bottom: 5mm;
+    padding: 0 4mm;
+    background: #42424212;
+    font-size: 9pt;
+}
+
+.product-bleed .product-sidebar dl {
+    background: #ffffff19;
+}
+
+.product-sidebar dl div {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 2mm;
+    border-bottom: 1px solid #80808075;
+    padding: 2mm 0;
+}
+
+.product-sidebar dl div:last-child {
+    border: 0;
+}
+
+.product-sidebar dd {
+    font-weight: 700;
+}
+
+.product-sidebar p,
+.product-enquiry p {
+    font-size: 9.5pt;
+}
+
+.product-enquiry {
+    position: absolute;
+    right: var(--inset);
+    bottom: 23mm;
+    left: var(--inset);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5mm;
+    border-left: 1mm solid var(--brand-orange);
+    padding: 3mm 4mm;
+    background: #42424212;
+}
+
+.product-bleed .product-enquiry {
+    background: #ffffff19;
+}
+
+.product-enquiry h2 {
+    margin-bottom: 1mm;
+}
+
+.product-enquiry a {
+    flex: none;
+    color: var(--brand-rust);
+    font-weight: 700;
+}
+
+.product-bleed .product-enquiry a {
+    color: var(--brand-amber);
+}
+
+.closing-art {
+    position: absolute;
+    top: 101mm;
+    right: var(--inset);
+    left: var(--inset);
+    aspect-ratio: 1190 / 264;
+    mask: var(--logo-mask) center / contain no-repeat;
+}
+
+.closing-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 70%;
+}
+
+.closing-art::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #dd530e70, transparent 40%);
+    content: '';
+}
+
+.closing-contact {
+    position: absolute;
+    top: 187mm;
+    right: var(--inset);
+    left: var(--inset);
+    border-top: 1mm solid var(--brand-orange);
+    padding-top: 6mm;
+}
+
+.closing-contact h2 {
+    font-size: 24pt;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+}
+
+.closing-contact p {
+    max-width: 115mm;
+    margin: 3mm 0 5mm;
+    font-size: 11pt;
+}
+
+.closing-contact a {
+    color: var(--brand-amber);
+    font-size: 13pt;
+    font-weight: 700;
+}
+
+.closing-contact .address {
+    font-size: 9pt;
+}
+
+footer {
+    position: absolute;
+    right: var(--inset);
+    bottom: 10mm;
+    left: var(--inset);
+    display: flex;
+    justify-content: space-between;
+    gap: 4mm;
+    border-top: 1px solid #80808080;
+    padding-top: 3mm;
+    font-size: 8.5pt;
+}
+
+footer a {
+    font-weight: 700;
+}
