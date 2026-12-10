@@ -9,6 +9,7 @@
     display: grid;
     min-height: min(58rem, calc(100svh - 3.25rem));
     overflow: clip;
+    scroll-margin-top: 3.25rem;
 }
 
 .catalogue-cover::after,
@@ -125,10 +126,6 @@
     color: var(--brand-white);
 }
 
-.catalogue-product {
-    scroll-margin-top: 3.25rem;
-}
-
 .catalogue-product-content {
     position: relative;
     z-index: 1;
@@ -180,14 +177,12 @@
     height: 100%;
     object-fit: cover;
     object-position: center 63%;
-    opacity: 0.58;
+    opacity: 0.32;
 }
 
 .catalogue-interlude-mark {
     position: relative;
-    width: min(100%, 58rem);
-    padding: clamp(1.25rem, 5vw, 4rem);
-    background: var(--brand-charcoal);
+    width: min(100%, 50rem);
 }
 
 .catalogue-lockup {
@@ -268,7 +263,7 @@
 
         .catalogue-mask {
             position: absolute;
-            inset: clamp(1.25rem, 5vw, 4rem);
+            inset: 0;
             display: block;
             mask: url('../brand/duman-lockup-on-charcoal.svg') center / contain
                 no-repeat;

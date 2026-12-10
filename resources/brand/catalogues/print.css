@@ -78,7 +78,6 @@ a {
     display: flex;
     width: max-content;
     padding: 3mm 4mm;
-    background: var(--brand-charcoal);
 }
 
 .logo {

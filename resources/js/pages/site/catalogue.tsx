@@ -66,6 +66,41 @@ export default function Catalogue({ catalogue }: { catalogue: PageEntry }) {
                 description={summary ?? d.catalogues.sub}
             />
             <div ref={reader} className="catalogue-reader bg-hero-bg site-dark">
+                {first && (
+                    <nav
+                        className="catalogue-chapters"
+                        aria-label={d.catalogues.contents}
+                    >
+                        <ul className="container-page flex items-center justify-start gap-x-6 overflow-x-auto sm:gap-x-8 lg:justify-center">
+                            <li>
+                                <a
+                                    href={`#${coverId}`}
+                                    aria-current={
+                                        active === coverId
+                                            ? 'location'
+                                            : undefined
+                                    }
+                                >
+                                    {d.catalogues.cover}
+                                </a>
+                            </li>
+                            {catalog.map((product) => (
+                                <li key={product.id}>
+                                    <a
+                                        href={`#${chapterId(product.id)}`}
+                                        aria-current={
+                                            active === chapterId(product.id)
+                                                ? 'location'
+                                                : undefined
+                                        }
+                                    >
+                                        {product.name[lang]}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                )}
                 <section
                     id={coverId}
                     data-catalogue-chapter
@@ -121,41 +156,6 @@ export default function Catalogue({ catalogue }: { catalogue: PageEntry }) {
                         </div>
                     </div>
                 </section>
-                {first && (
-                    <nav
-                        className="catalogue-chapters"
-                        aria-label={d.catalogues.contents}
-                    >
-                        <ul className="container-page flex items-center justify-start gap-x-6 overflow-x-auto sm:gap-x-8 lg:justify-center">
-                            <li>
-                                <a
-                                    href={`#${coverId}`}
-                                    aria-current={
-                                        active === coverId
-                                            ? 'location'
-                                            : undefined
-                                    }
-                                >
-                                    {d.catalogues.cover}
-                                </a>
-                            </li>
-                            {catalog.map((product) => (
-                                <li key={product.id}>
-                                    <a
-                                        href={`#${chapterId(product.id)}`}
-                                        aria-current={
-                                            active === chapterId(product.id)
-                                                ? 'location'
-                                                : undefined
-                                        }
-                                    >
-                                        {product.name[lang]}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
-                )}
                 {catalog.map((product, index) => (
                     <div key={product.id}>
                         {index === 2 && (
