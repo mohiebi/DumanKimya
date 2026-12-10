@@ -7,6 +7,7 @@ use App\Http\Controllers\Cms\QuoteInboxController;
 use App\Http\Controllers\Cms\StaffController;
 use App\Http\Controllers\QuoteRequestController;
 use App\Http\Controllers\SiteProductController;
+use App\Http\Controllers\SiteResourceController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
@@ -34,14 +35,34 @@ $localizedSegments = [
     ],
 ];
 
+$resourceSegments = [
+    'en' => ['news' => 'news', 'articles' => 'articles', 'catalogues' => 'catalogues'],
+    'tr' => ['news' => 'haberler', 'articles' => 'makaleler', 'catalogues' => 'kataloglar'],
+];
+
 foreach ($localizedSegments as $lang => $segments) {
-    Route::prefix($lang)->name("site.{$lang}.")->group(function () use ($lang, $segments): void {
+    Route::prefix($lang)->name("site.{$lang}.")->group(function () use ($lang, $segments, $resourceSegments): void {
         foreach ($segments as $page => $segment) {
             Route::inertia($segment, 'site/index', ['lang' => $lang, 'page' => $page])->name($page);
         }
 
         Route::get($segments['products'].'/{slug}', SiteProductController::class)
             ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->defaults('lang', $lang)->name('product');
+
+        foreach ($resourceSegments[$lang] as $section => $segment) {
+            Route::get($segment, [SiteResourceController::class, 'index'])
+                ->defaults('lang', $lang)->defaults('section', $section)->name($section);
+
+            if ($section === 'catalogues') {
+                $downloadSegment = $lang === 'tr' ? 'indir' : 'download';
+                Route::get("{$segment}/{id}/{$downloadSegment}", [PageMediaController::class, 'downloadCatalogue'])
+                    ->where('id', '[A-Za-z0-9_-]+')->defaults('lang', $lang)->name('catalogue-download');
+            } else {
+                Route::get($segment.'/{slug}', [SiteResourceController::class, 'show'])
+                    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
+                    ->defaults('lang', $lang)->defaults('section', $section)->name($section.'-entry');
+            }
+        }
     });
 }
 

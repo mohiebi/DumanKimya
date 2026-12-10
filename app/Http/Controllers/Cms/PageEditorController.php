@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Cms;
 
 use App\Actions\Cms\ProductCatalog;
+use App\Actions\Cms\ResourceLibrary;
 use App\Http\Controllers\Controller;
 use Closure;
 use Illuminate\Contracts\Cache\LockTimeoutException;
@@ -81,6 +82,9 @@ class PageEditorController extends Controller
                 $options = array_slice($field, 1);
                 $rules[$path] = $this->fieldRules($page, $options, false);
                 $publishRules[$path] = $this->fieldRules($page, $options, true);
+                if (in_array('unique-slug', $options, true)) {
+                    $publishRules[$path][] = 'distinct';
+                }
                 $attributes[$path] = $field[0];
             }
         }
@@ -108,7 +112,7 @@ class PageEditorController extends Controller
 
     public function preview(Request $request, string $page, string $lang): SymfonyResponse
     {
-        $this->definition($page);
+        $definition = $this->definition($page);
         $revision = $this->revisions($page)->latest('id')->first();
 
         return $this->previewResponse($request, 'site/index', [
@@ -116,7 +120,9 @@ class PageEditorController extends Controller
             'lang' => $lang,
             'cmsPreview' => [
                 'page' => $page,
-                'content' => $revision ? json_decode($revision->content, true, flags: JSON_THROW_ON_ERROR) : [],
+                'content' => $revision
+                    ? json_decode($revision->content, true, flags: JSON_THROW_ON_ERROR)
+                    : (isset($definition['defaultItems']) ? ['items' => $definition['defaultItems']] : []),
             ],
         ]);
     }
@@ -161,7 +167,7 @@ class PageEditorController extends Controller
         return to_route('cms.pages.edit', $page);
     }
 
-    /** @return array{title: string, fields: array<string, non-empty-list<string>>, sharedFields?: array<string, non-empty-list<string>>, entries?: array{label: string, fields: array<string, non-empty-list<string>>, sharedFields?: array<string, non-empty-list<string>>}} */
+    /** @return array{title: string, fields: array<string, non-empty-list<string>>, sharedFields?: array<string, non-empty-list<string>>, entries?: array{label: string, fields: array<string, non-empty-list<string>>, sharedFields?: array<string, non-empty-list<string>>}, defaultItems?: list<array<string, mixed>>} */
     private function definition(string $page): array
     {
         $definition = config('cms.pages')[$page] ?? null;
@@ -210,7 +216,7 @@ class PageEditorController extends Controller
                     if (! is_string($value)
                         || ! preg_match('/^'.PageMediaController::ASSET_PATTERN.'$/D', $value)
                         || (str_ends_with($value, '.pdf') !== ($option === 'pdf'))
-                        || ! Storage::disk('local')->exists("cms/{$page}/{$value}")) {
+                        || (ResourceLibrary::bundledAsset($page, $value) === null && ! Storage::disk('local')->exists("cms/{$page}/{$value}"))) {
                         $fail('Choose an uploaded file for this field.');
                     }
                 },

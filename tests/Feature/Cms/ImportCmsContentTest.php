@@ -17,7 +17,7 @@ test('import populates the original site once and preserves existing staff revis
     ])->assertRedirect();
 
     $this->artisan('cms:import')->expectsOutput('Skipped Home page')->assertSuccessful();
-    $this->assertDatabaseCount('cms_page_revisions', 8);
+    $this->assertDatabaseCount('cms_page_revisions', 11);
     $this->get(route('site.tr.products'))->assertInertia(fn ($page) => $page
         ->where('cmsPages.products.tr.title', 'Ürünler')
         ->has('cmsPages.products.items', 4)
@@ -34,7 +34,7 @@ test('import populates the original site once and preserves existing staff revis
     $this->get(route('site.media.show', ['about', $photo]))->assertOk();
 
     $this->artisan('cms:import')->expectsOutput('Skipped About page')->assertSuccessful();
-    $this->assertDatabaseCount('cms_page_revisions', 8);
+    $this->assertDatabaseCount('cms_page_revisions', 11);
     expect(DB::table('cms_page_revisions')->where('page', 'home')->value('content'))
         ->toContain('Staff draft');
 });

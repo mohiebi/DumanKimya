@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Actions\Cms\ProductCatalog;
+use App\Actions\Cms\ResourceLibrary;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -61,7 +62,7 @@ class HandleInertiaRequests extends Middleware
     private function publishedPages(ProductCatalog $catalog): array
     {
         $pages = Schema::hasTable('cms_page_revisions')
-            ? DB::table('cms_page_revisions')->where('published', true)->orderBy('id')->pluck('content', 'page')
+            ? DB::table('cms_page_revisions')->where('published', true)->whereNotIn('page', ResourceLibrary::SECTIONS)->orderBy('id')->pluck('content', 'page')
                 ->map(fn (string $content) => json_decode($content, true, flags: JSON_THROW_ON_ERROR))->all()
             : [];
 

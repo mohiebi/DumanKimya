@@ -1,6 +1,6 @@
 import { usePage } from '@inertiajs/react';
-import { LANGS, LANG_STORAGE_KEY } from '@/i18n/config';
-import { alternatePath } from '@/i18n/paths';
+import { LANGS, LANG_STORAGE_KEY, type EditorialSection } from '@/i18n/config';
+import { alternatePath, resourceEntryPath } from '@/i18n/paths';
 import { useLang, type PageEntry } from '@/i18n/use-lang';
 import { preview as previewPage, previewProduct } from '@/routes/cms/pages';
 import { LocalLink } from './LocalLink';
@@ -14,7 +14,11 @@ export function LanguageSwitcher({
     onCharcoal?: boolean;
 }) {
     const { lang, pathname, catalog, preview } = useLang();
-    const { productEntry } = usePage<{ productEntry?: PageEntry }>().props;
+    const { productEntry, entry, section } = usePage<{
+        productEntry?: PageEntry;
+        entry?: PageEntry;
+        section?: EditorialSection;
+    }>().props;
     return (
         <div
             className={cn('flex items-center text-sm font-bold', className)}
@@ -31,7 +35,9 @@ export function LanguageSwitcher({
                               ? productEntry
                                   ? previewProduct.url([productEntry.id, l])
                                   : previewPage.url([preview, l])
-                              : alternatePath(pathname, l, catalog)
+                              : entry && section
+                                ? resourceEntryPath(l, section, entry)
+                                : alternatePath(pathname, l, catalog)
                     }
                     hrefLang={l}
                     lang={l}

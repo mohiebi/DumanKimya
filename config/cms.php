@@ -1,5 +1,17 @@
 <?php
 
+$editorialEntries = [
+    'fields' => [
+        'title' => ['Title', 'required'],
+        'slug' => ['URL slug', 'required', 'slug', 'unique-slug'],
+        'summary' => ['Summary', 'required', 'long'],
+        'body' => ['Body', 'required', 'long', 'paragraphs'],
+    ],
+    'sharedFields' => [
+        'image' => ['Cover image', 'image'],
+    ],
+];
+
 return [
     'public_product_ids' => ['liquid-caustic-soda', 'hydrogen-peroxide', 'citric-acid-monohydrate', 'calcium-chloride'],
 
@@ -143,6 +155,86 @@ return [
                 'sub' => ['Introduction', 'required', 'long'],
                 'tourTitle' => ['Photo tour heading'],
                 'tourSub' => ['Photo tour introduction', 'long'],
+            ],
+        ],
+        'news' => [
+            'title' => 'News',
+            'fields' => [
+                'title' => ['Heading', 'required'],
+                'sub' => ['Introduction', 'required', 'long'],
+            ],
+            'entries' => ['label' => 'News item'] + $editorialEntries,
+            'defaultItems' => [
+                [
+                    'id' => 'product-catalogue-announcement',
+                    'en' => [
+                        'title' => 'Product catalogue available in English and Turkish',
+                        'slug' => 'product-catalogue-in-english-and-turkish',
+                        'summary' => 'The downloadable brochure brings together Duman Kimya’s four featured products.',
+                        'body' => "The Duman Kimya product catalogue is available in English and Turkish. It covers 50% liquid caustic soda, 50% hydrogen peroxide, citric acid monohydrate, and calcium chloride.\n\nEach product has a dedicated page with typical applications and available product details. Visit Catalogues to download your preferred edition.",
+                    ],
+                    'tr' => [
+                        'title' => 'Ürün kataloğu Türkçe ve İngilizce olarak yayımlandı',
+                        'slug' => 'urun-katalogu-turkce-ve-ingilizce',
+                        'summary' => 'İndirilebilir broşür, Duman Kimya’nın öne çıkan dört ürününü bir araya getiriyor.',
+                        'body' => "Duman Kimya ürün kataloğuna Türkçe ve İngilizce olarak ulaşabilirsiniz. Katalogda %50 sıvı kostik soda, %50 hidrojen peroksit, sitrik asit monohidrat ve kalsiyum klorür yer alıyor.\n\nHer ürüne ayrılan sayfada başlıca kullanım alanları ve mevcut ürün bilgileri bulunuyor. Tercih ettiğiniz dildeki PDF’yi Kataloglar sayfasından indirebilirsiniz.",
+                    ],
+                ],
+            ],
+        ],
+        'articles' => [
+            'title' => 'Articles',
+            'fields' => [
+                'title' => ['Heading', 'required'],
+                'sub' => ['Introduction', 'required', 'long'],
+            ],
+            'entries' => ['label' => 'Article'] + $editorialEntries,
+            'defaultItems' => [
+                [
+                    'id' => 'prepare-a-quote-request',
+                    'en' => [
+                        'title' => 'What to include in a chemical supply quote request',
+                        'slug' => 'what-to-include-in-a-quote-request',
+                        'summary' => 'Tell us which product you need, the quantity, and where it should be delivered.',
+                        'body' => "Start by selecting the product and entering the quantity and unit. If you have a required grade, concentration, or packaging format, add it to your message.\n\nInclude the delivery destination and any timing requirements. Mention which documents you need, such as a technical data sheet, safety data sheet, or certificate of analysis.\n\nSend the request through the contact form so the Duman Kimya team can reply with pricing and availability.",
+                    ],
+                    'tr' => [
+                        'title' => 'Kimyasal tedarik teklif talebinde hangi bilgiler yer almalı?',
+                        'slug' => 'teklif-talebinde-hangi-bilgiler-yer-almali',
+                        'summary' => 'İhtiyacınız olan ürünü, miktarı ve teslimat yerini belirtin.',
+                        'body' => "Önce ürünü seçip miktarı ve ölçü birimini girin. Belirli bir kalite sınıfı, derişim veya ambalaj biçimi gerekiyorsa bunu mesajınıza ekleyin.\n\nTeslimat yerini ve varsa teslimat tarihiyle ilgili gereksinimlerinizi belirtin. Teknik veri formu, güvenlik bilgi formu veya analiz sertifikası gibi ihtiyaç duyduğunuz belgeleri yazın.\n\nTalebinizi iletişim formundan gönderin. Duman Kimya ekibi fiyat ve stok bilgisiyle size dönüş yapacaktır.",
+                    ],
+                ],
+            ],
+        ],
+        'catalogues' => [
+            'title' => 'Catalogues',
+            'fields' => [
+                'title' => ['Heading', 'required'],
+                'sub' => ['Introduction', 'required', 'long'],
+            ],
+            'entries' => [
+                'label' => 'Catalogue',
+                'fields' => [
+                    'title' => ['Title', 'required'],
+                    'summary' => ['Description', 'required', 'long'],
+                    'pdf' => ['Catalogue PDF', 'required', 'pdf'],
+                ],
+            ],
+            'defaultItems' => [
+                [
+                    'id' => 'product-catalogue',
+                    'en' => [
+                        'title' => 'Duman Kimya Product Catalogue',
+                        'summary' => 'Product profiles for liquid caustic soda, hydrogen peroxide, citric acid monohydrate, and calcium chloride.',
+                        'pdf' => 'duman-product-catalogue-en.pdf',
+                    ],
+                    'tr' => [
+                        'title' => 'Duman Kimya Ürün Kataloğu',
+                        'summary' => 'Sıvı kostik soda, hidrojen peroksit, sitrik asit monohidrat ve kalsiyum klorür hakkında ürün bilgileri.',
+                        'pdf' => 'duman-urun-katalogu-tr.pdf',
+                    ],
+                ],
             ],
         ],
         'products' => [

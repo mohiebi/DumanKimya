@@ -180,20 +180,23 @@ export function useLang() {
         lang?: Lang;
         cmsPages?: PublishedPages;
         cmsPreview?: { page: string; content: PageContent };
+        resourcePage?: { key: string; content: PageContent };
     }>();
     const pathname =
         new URL(url, 'https://dumankimya.com').pathname.replace(/\/$/, '') ||
         '/';
     const lang = props.lang ?? langFromPath(pathname);
     const pages = useMemo(
-        () =>
-            props.cmsPreview
-                ? {
-                      ...props.cmsPages,
-                      [props.cmsPreview.page]: props.cmsPreview.content,
-                  }
-                : (props.cmsPages ?? {}),
-        [props.cmsPages, props.cmsPreview],
+        () => ({
+            ...props.cmsPages,
+            ...(props.resourcePage && {
+                [props.resourcePage.key]: props.resourcePage.content,
+            }),
+            ...(props.cmsPreview && {
+                [props.cmsPreview.page]: props.cmsPreview.content,
+            }),
+        }),
+        [props.cmsPages, props.cmsPreview, props.resourcePage],
     );
     const d = useMemo(() => applyCopy(lang, pages), [lang, pages]);
     const catalog = useMemo(

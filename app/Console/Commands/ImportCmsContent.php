@@ -29,6 +29,9 @@ class ImportCmsContent extends Command
 
                 $fields = array_values(array_filter(array_keys($definition['fields']), is_string(...)));
                 $content = $this->localizedCopy($copy, $page, $fields);
+                if (isset($definition['defaultItems'])) {
+                    $content['items'] = $definition['defaultItems'];
+                }
                 if ($page === 'products') {
                     $content['items'] = $catalog->defaults();
                 }

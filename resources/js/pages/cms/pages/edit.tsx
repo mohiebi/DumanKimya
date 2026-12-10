@@ -33,6 +33,7 @@ type Props = {
         fields: Fields;
         sharedFields?: Fields;
         entries?: { label: string; fields: Fields; sharedFields?: Fields };
+        defaultItems?: PageEntry[];
     };
     revision: { id: number; content: string; published: boolean } | null;
     industryContent: PageContent | null;
@@ -77,7 +78,11 @@ function EditorForm({
     const saved: PageContent = revision ? JSON.parse(revision.content) : {};
     const fields = Object.entries(definition.fields);
     const [activeUploads, setActiveUploads] = useState(0);
-    const savedItems = saved.items ?? defaultEntries[pageKey]?.() ?? [];
+    const savedItems =
+        saved.items ??
+        definition.defaultItems ??
+        defaultEntries[pageKey]?.() ??
+        [];
     const industries = publishedIndustries(industryContent ?? undefined);
     const sharedDefaults: LocalizedFields =
         pageKey === 'contact'

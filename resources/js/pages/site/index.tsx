@@ -8,6 +8,7 @@ import {
     PrivacyPage,
 } from '@/components/site/Pages';
 import { ProductsPage } from '@/components/site/ProductsPage';
+import { ResourcesPage } from '@/components/site/ResourcesPage';
 import type { Lang, PageKey } from '@/i18n/config';
 import { PATHS } from '@/i18n/config';
 import { organizationLd, SiteHead } from '@/i18n/seo';
@@ -22,6 +23,9 @@ const pages = {
     industries: IndustriesPage,
     privacy: PrivacyPage,
     products: ProductsPage,
+    news: () => <ResourcesPage section="news" />,
+    articles: () => <ResourcesPage section="articles" />,
+    catalogues: () => <ResourcesPage section="catalogues" />,
 };
 
 export default function SitePage({

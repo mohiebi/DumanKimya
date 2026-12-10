@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import { useState } from 'react';
 import { productPath, type Product } from '@/data/products';
 import { PATHS, type Lang } from '@/i18n/config';
@@ -33,6 +33,13 @@ export function ProductsPage({ lang }: { lang: Lang }) {
                         <p className="mt-4 max-w-sm text-base leading-relaxed text-muted-foreground md:text-lg">
                             {d.products.sub}
                         </p>
+                        <LocalLink
+                            to={PATHS.catalogues[lang]}
+                            className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary underline-offset-4 hover:underline"
+                        >
+                            <Download className="size-4" aria-hidden="true" />
+                            {d.catalogues.title}
+                        </LocalLink>
                     </div>
                     {selected ? (
                         <>

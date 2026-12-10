@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Cms;
 
+use App\Actions\Cms\ResourceLibrary;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -9,16 +10,28 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\File;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PageMediaController extends Controller
 {
-    public const ASSET_PATTERN = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(?:jpg|jpeg|png|webp|pdf)';
+    public const ASSET_PATTERN = '(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(?:jpg|jpeg|png|webp|pdf)|'.ResourceLibrary::BUNDLED_ASSET_PATTERN.')';
+
+    private const MEDIA_HEADERS = [
+        'Cache-Control' => 'private, no-store',
+        'X-Content-Type-Options' => 'nosniff',
+        'Cross-Origin-Resource-Policy' => 'same-origin',
+    ];
 
     public function upload(Request $request, string $page, string $kind): JsonResponse
     {
         $definition = config('cms.pages')[$page] ?? [];
-        $fields = array_merge($definition['sharedFields'] ?? [], $definition['entries']['sharedFields'] ?? []);
+        $fields = [
+            ...array_values($definition['fields'] ?? []),
+            ...array_values($definition['sharedFields'] ?? []),
+            ...array_values($definition['entries']['fields'] ?? []),
+            ...array_values($definition['entries']['sharedFields'] ?? []),
+        ];
         abort_unless(collect($fields)->contains(fn (array $field): bool => in_array($kind, $field, true)), 404);
 
         $uploaded = $request->validate([
@@ -57,9 +70,32 @@ class PageMediaController extends Controller
         abort(404);
     }
 
-    public function preview(string $page, string $asset): StreamedResponse
+    /** @param 'en'|'tr' $lang */
+    public function downloadCatalogue(ResourceLibrary $resources, string $id, string $lang): StreamedResponse|BinaryFileResponse
+    {
+        $entry = collect($resources->published('catalogues')['items'] ?? [])->firstWhere('id', $id);
+        $asset = $entry[$lang]['pdf'] ?? null;
+        abort_unless(is_string($asset) && preg_match('/^'.self::ASSET_PATTERN.'$/D', $asset) === 1 && str_ends_with($asset, '.pdf'), 404);
+        $filename = (Str::slug($entry[$lang]['title'] ?? '') ?: 'duman-catalogue')."-{$lang}.pdf";
+        $headers = ['Content-Type' => 'application/pdf', ...self::MEDIA_HEADERS];
+
+        if ($path = ResourceLibrary::bundledAsset('catalogues', $asset)) {
+            return response()->download($path, $filename, $headers)->setPrivate();
+        }
+
+        $disk = Storage::disk('local');
+        $path = "cms/catalogues/{$asset}";
+        abort_unless($disk->exists($path), 404);
+
+        return $disk->download($path, $filename, $headers);
+    }
+
+    public function preview(string $page, string $asset): StreamedResponse|BinaryFileResponse
     {
         abort_unless(isset(config('cms.pages')[$page]), 404);
+        if ($path = ResourceLibrary::bundledAsset($page, $asset)) {
+            return response()->file($path, ['Content-Type' => 'application/pdf', ...self::MEDIA_HEADERS])->setPrivate();
+        }
 
         return $this->file($page, $asset);
     }
@@ -70,10 +106,6 @@ class PageMediaController extends Controller
         $disk = Storage::disk('local');
         abort_unless($disk->exists($path), 404);
 
-        return $disk->response($path, null, [
-            'Cache-Control' => 'private, no-store',
-            'X-Content-Type-Options' => 'nosniff',
-            'Cross-Origin-Resource-Policy' => 'same-origin',
-        ], str_ends_with($asset, '.pdf') ? 'attachment' : 'inline');
+        return $disk->response($path, null, self::MEDIA_HEADERS, str_ends_with($asset, '.pdf') ? 'attachment' : 'inline');
     }
 }
