@@ -6,11 +6,12 @@ use App\Http\Controllers\Cms\PageMediaController;
 use App\Http\Controllers\Cms\QuoteInboxController;
 use App\Http\Controllers\Cms\StaffController;
 use App\Http\Controllers\QuoteRequestController;
+use App\Http\Controllers\SiteHomeController;
 use App\Http\Controllers\SiteProductController;
 use App\Http\Controllers\SiteResourceController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'welcome')->name('home');
+Route::get('/', SiteHomeController::class)->name('home');
 
 $localizedSegments = [
     'en' => [

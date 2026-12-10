@@ -2,14 +2,42 @@
 
 use Inertia\Testing\AssertableInertia as Assert;
 
-test('returns a successful response', function () {
-    $response = $this->get(route('home'));
+test('redirects the bare homepage to the language for the visitor IP', function (string $ip, string $locale) {
+    $this->withServerVariables(['REMOTE_ADDR' => $ip])
+        ->withHeader('Accept-Language', $locale === 'tr' ? 'en-US' : 'tr-TR')
+        ->get(route('home', ['utm_source' => 'example']))
+        ->assertRedirectToRoute("site.{$locale}.home", ['utm_source' => 'example'])
+        ->assertHeader('Cache-Control', 'no-store, private');
+})->with([
+    'Türkiye IPv4 first address' => ['185.95.0.0', 'tr'],
+    'Türkiye IPv4 last address' => ['185.95.3.255', 'tr'],
+    'outside the Türkiye IPv4 range' => ['185.95.4.0', 'en'],
+    'Türkiye IPv6' => ['2001:678:1a4::1', 'tr'],
+    'outside the Türkiye IPv6 ranges' => ['2606:4700:4700::1111', 'en'],
+    'IPv4-mapped IPv6' => ['::ffff:185.95.0.1', 'tr'],
+    'unknown country' => ['192.0.2.1', 'en'],
+]);
 
-    $response->assertOk()->assertInertia(fn (Assert $page) => $page->component('welcome'));
+test('uses the forwarded visitor IP from a configured proxy', function () {
+    config(['trustedproxy.proxies' => '10.0.0.10']);
+
+    $this->withServerVariables(['REMOTE_ADDR' => '10.0.0.10'])
+        ->withHeader('X-Forwarded-For', '185.95.0.1')
+        ->get(route('home'))
+        ->assertRedirectToRoute('site.tr.home');
+});
+
+test('uses the connection IP when the sender is not a trusted proxy', function () {
+    config(['trustedproxy.proxies' => '10.0.0.10']);
+
+    $this->withServerVariables(['REMOTE_ADDR' => '192.0.2.1'])
+        ->withHeader('X-Forwarded-For', '185.95.0.1')
+        ->get(route('home'))
+        ->assertRedirectToRoute('site.en.home');
 });
 
 test('renders the localized site page for a direct visit', function (string $url, string $language, string $name) {
-    $response = $this->get($url);
+    $response = $this->withServerVariables(['REMOTE_ADDR' => $language === 'tr' ? '192.0.2.1' : '185.95.0.1'])->get($url);
 
     $response->assertOk()->assertInertia(fn (Assert $page) => $page
         ->component('site/index')

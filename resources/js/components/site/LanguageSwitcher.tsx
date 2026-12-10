@@ -1,5 +1,5 @@
 import { usePage } from '@inertiajs/react';
-import { LANGS, LANG_STORAGE_KEY, type EditorialSection } from '@/i18n/config';
+import { LANGS, type EditorialSection } from '@/i18n/config';
 import { alternatePath, resourceEntryPath } from '@/i18n/paths';
 import { useLang, type PageEntry } from '@/i18n/use-lang';
 import { preview as previewPage, previewProduct } from '@/routes/cms/pages';
@@ -43,13 +43,6 @@ export function LanguageSwitcher({
                     lang={l}
                     aria-label={l === 'en' ? 'English' : 'Türkçe'}
                     aria-current={l === lang ? 'true' : undefined}
-                    onClick={() => {
-                        try {
-                            localStorage.setItem(LANG_STORAGE_KEY, l);
-                        } catch {
-                            /* ignore */
-                        }
-                    }}
                     className={cn(
                         'inline-flex min-h-11 min-w-10 items-center justify-center rounded-sm text-xs',
                         onCharcoal

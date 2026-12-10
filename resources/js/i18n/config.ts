@@ -44,6 +44,4 @@ export const NAV: PageKey[] = [
     'contact',
 ];
 
-export const LANG_STORAGE_KEY = 'dk-lang';
-
 export const CONTACT = companyDetails;
