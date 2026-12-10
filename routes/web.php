@@ -37,8 +37,8 @@ $localizedSegments = [
 ];
 
 $resourceSegments = [
-    'en' => ['news' => 'news', 'articles' => 'articles', 'catalogues' => 'catalogues'],
-    'tr' => ['news' => 'haberler', 'articles' => 'makaleler', 'catalogues' => 'kataloglar'],
+    'en' => ['articles' => 'articles', 'catalogues' => 'catalogues'],
+    'tr' => ['articles' => 'makaleler', 'catalogues' => 'kataloglar'],
 ];
 
 foreach ($localizedSegments as $lang => $segments) {
@@ -61,9 +61,15 @@ foreach ($localizedSegments as $lang => $segments) {
             } else {
                 Route::get($segment.'/{slug}', [SiteResourceController::class, 'show'])
                     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
-                    ->defaults('lang', $lang)->defaults('section', $section)->name($section.'-entry');
+                    ->defaults('lang', $lang)->name('articles-entry');
             }
         }
+
+        $legacyNews = $lang === 'tr' ? 'haberler' : 'news';
+        Route::get($legacyNews, [SiteResourceController::class, 'redirectNews'])
+            ->defaults('lang', $lang)->name('news-legacy');
+        Route::get($legacyNews.'/{slug}', [SiteResourceController::class, 'redirectNews'])
+            ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->defaults('lang', $lang)->name('news-entry-legacy');
     });
 }
 

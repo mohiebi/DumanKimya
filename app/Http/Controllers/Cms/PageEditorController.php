@@ -12,7 +12,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
@@ -21,12 +20,25 @@ use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 class PageEditorController extends Controller
 {
-    public function __construct(private ProductCatalog $catalog) {}
+    public function __construct(private ProductCatalog $catalog, private ResourceLibrary $resources) {}
 
-    public function edit(string $page): Response
+    public function edit(string $page): Response|RedirectResponse
     {
+        if ($page === 'news') {
+            return to_route('cms.pages.edit', 'articles');
+        }
+
         $definition = $this->definition($page);
-        $revisions = $this->revisions($page);
+        $revision = $this->revisions($page)->latest('id')->first();
+        if ($page === 'articles') {
+            $content = $revision ? json_decode($revision->content, true, flags: JSON_THROW_ON_ERROR) : [];
+            $merged = $this->resources->mergeNews($content, false);
+            if ($revision) {
+                $revision->content = json_encode($merged, JSON_THROW_ON_ERROR);
+            } else {
+                $definition['defaultItems'] = $merged['items'] ?? [];
+            }
+        }
 
         return Inertia::render('cms/pages/edit', [
             'pageKey' => $page,
@@ -34,7 +46,7 @@ class PageEditorController extends Controller
             'industryContent' => $page === 'products'
                 ? json_decode($this->revisions('industries')->where('published', true)->latest('id')->value('content') ?? '{}', true, flags: JSON_THROW_ON_ERROR)
                 : null,
-            'revision' => $revisions->latest('id')->first(),
+            'revision' => $revision,
             'history' => $this->revisions($page)
                 ->leftJoin('users', 'users.id', '=', 'cms_page_revisions.author_id')
                 ->latest('cms_page_revisions.id')
@@ -64,7 +76,7 @@ class PageEditorController extends Controller
         $publishRules = [];
 
         if ($entries) {
-            $rules['content.items'] = ['sometimes', 'array', 'list', 'max:50'];
+            $rules['content.items'] = ['sometimes', 'array', 'list', $page === 'articles' ? 'max:100' : 'max:50'];
             $rules['content.items.*'] = ['required', 'array:id,en,tr,shared'];
             $rules['content.items.*.id'] = ['required', 'string', 'alpha_dash:ascii', 'max:64', 'distinct'];
             if ($page === 'products') {
@@ -96,6 +108,12 @@ class PageEditorController extends Controller
             if (array_key_exists('items', $validated['content'])) {
                 $content['items'] = $validated['content']['items'];
             }
+            if ($page === 'articles') {
+                if (! array_key_exists('items', $validated['content'])) {
+                    $content = $this->resources->mergeNews($content, (bool) $validated['publish']);
+                }
+                $content['newsMerged'] = true;
+            }
 
             if ($validated['publish']) {
                 Validator::make(['content' => $content], $publishRules, [], $attributes)->validate();
@@ -114,15 +132,16 @@ class PageEditorController extends Controller
     {
         $definition = $this->definition($page);
         $revision = $this->revisions($page)->latest('id')->first();
+        $content = $revision
+            ? json_decode($revision->content, true, flags: JSON_THROW_ON_ERROR)
+            : (isset($definition['defaultItems']) ? ['items' => $definition['defaultItems']] : []);
 
         return $this->previewResponse($request, 'site/index', [
             'page' => $page,
             'lang' => $lang,
             'cmsPreview' => [
                 'page' => $page,
-                'content' => $revision
-                    ? json_decode($revision->content, true, flags: JSON_THROW_ON_ERROR)
-                    : (isset($definition['defaultItems']) ? ['items' => $definition['defaultItems']] : []),
+                'content' => $page === 'articles' ? $this->resources->mergeNews($content, false) : $content,
             ],
         ]);
     }
@@ -216,7 +235,7 @@ class PageEditorController extends Controller
                     if (! is_string($value)
                         || ! preg_match('/^'.PageMediaController::ASSET_PATTERN.'$/D', $value)
                         || (str_ends_with($value, '.pdf') !== ($option === 'pdf'))
-                        || (ResourceLibrary::bundledAsset($page, $value) === null && ! Storage::disk('local')->exists("cms/{$page}/{$value}"))) {
+                        || (ResourceLibrary::bundledAsset($page, $value) === null && PageMediaController::storedPath($page, $value) === null)) {
                         $fail('Choose an uploaded file for this field.');
                     }
                 },

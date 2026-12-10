@@ -46,14 +46,19 @@ class PageMediaController extends Controller
         return response()->json(['asset' => $name], 201);
     }
 
-    public function show(string $page, string $asset): StreamedResponse
+    public function show(ResourceLibrary $resources, string $page, string $asset): StreamedResponse
     {
+        $page = $page === 'news' ? 'articles' : $page;
         $definition = config('cms.pages')[$page] ?? null;
         abort_unless($definition, 404);
-        $content = DB::table('cms_page_revisions')->where('page', $page)->where('published', true)->latest('id')->value('content');
-        abort_if(! $content, 404);
 
-        $published = json_decode($content, true, flags: JSON_THROW_ON_ERROR);
+        if ($page === 'articles') {
+            $published = $resources->published($page);
+        } else {
+            $content = DB::table('cms_page_revisions')->where('page', $page)->where('published', true)->latest('id')->value('content');
+            abort_if(! $content, 404);
+            $published = json_decode($content, true, flags: JSON_THROW_ON_ERROR);
+        }
         $sections = [[$definition['sharedFields'] ?? [], $published['shared'] ?? []]];
         foreach ($published['items'] ?? [] as $item) {
             $sections[] = [$definition['entries']['sharedFields'] ?? [], $item['shared'] ?? []];
@@ -100,12 +105,24 @@ class PageMediaController extends Controller
         return $this->file($page, $asset);
     }
 
-    private function file(string $page, string $asset): StreamedResponse
+    public static function storedPath(string $page, string $asset): ?string
     {
         $path = "cms/{$page}/{$asset}";
         $disk = Storage::disk('local');
-        abort_unless($disk->exists($path), 404);
+        if ($disk->exists($path)) {
+            return $path;
+        }
 
-        return $disk->response($path, null, self::MEDIA_HEADERS, str_ends_with($asset, '.pdf') ? 'attachment' : 'inline');
+        $legacy = "cms/news/{$asset}";
+
+        return $page === 'articles' && $disk->exists($legacy) ? $legacy : null;
+    }
+
+    private function file(string $page, string $asset): StreamedResponse
+    {
+        $path = self::storedPath($page, $asset);
+        abort_if($path === null, 404);
+
+        return Storage::disk('local')->response($path, null, self::MEDIA_HEADERS, str_ends_with($asset, '.pdf') ? 'attachment' : 'inline');
     }
 }

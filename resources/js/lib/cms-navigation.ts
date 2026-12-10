@@ -8,12 +8,11 @@ import {
     Home,
     Mail,
     MessagesSquare,
-    Newspaper,
     ShieldCheck,
     Users,
     type LucideIcon,
 } from 'lucide-react';
-import { NAV, RESOURCE_SECTIONS, type PageKey } from '@/i18n/config';
+import { NAV, type PageKey } from '@/i18n/config';
 import { edit } from '@/routes/cms/pages';
 import { index as quotesIndex } from '@/routes/cms/quotes';
 import { index as staffIndex } from '@/routes/cms/staff';
@@ -43,13 +42,9 @@ const pageDetails: Record<PageKey, { icon: LucideIcon; description: string }> =
             icon: FileBadge,
             description: 'Certificate listings, images, and PDFs.',
         },
-        news: {
-            icon: Newspaper,
-            description: 'Company announcements in English and Turkish.',
-        },
         articles: {
             icon: FileText,
-            description: 'Bilingual articles, summaries, and cover images.',
+            description: 'Bilingual articles and company announcements.',
         },
         catalogues: {
             icon: BookOpen,
@@ -73,12 +68,7 @@ const pageDetails: Record<PageKey, { icon: LucideIcon; description: string }> =
         },
     };
 
-const pageOrder: readonly string[] = [
-    'home',
-    ...NAV,
-    ...RESOURCE_SECTIONS,
-    'privacy',
-];
+const pageOrder: readonly string[] = ['home', ...NAV, 'privacy'];
 
 export function cmsPages(navigation: CmsPageLink[]): CmsDestination[] {
     const listedPages = new Map(navigation.map((page) => [page.key, page]));

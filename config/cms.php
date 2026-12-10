@@ -6,6 +6,7 @@ $editorialEntries = [
         'slug' => ['URL slug', 'required', 'slug', 'unique-slug'],
         'summary' => ['Summary', 'required', 'long'],
         'body' => ['Body', 'required', 'long', 'paragraphs'],
+        'imageAlt' => ['Cover image description'],
     ],
     'sharedFields' => [
         'image' => ['Cover image', 'image'],
@@ -14,6 +15,24 @@ $editorialEntries = [
 
 return [
     'public_product_ids' => ['liquid-caustic-soda', 'hydrogen-peroxide', 'citric-acid-monohydrate', 'calcium-chloride'],
+
+    'legacy_news_items' => [
+        [
+            'id' => 'product-catalogue-announcement',
+            'en' => [
+                'title' => 'Product catalogue available in English and Turkish',
+                'slug' => 'product-catalogue-in-english-and-turkish',
+                'summary' => 'The downloadable brochure brings together Duman Kimya’s four featured products.',
+                'body' => "The Duman Kimya product catalogue is available in English and Turkish. It covers 50% liquid caustic soda, 50% hydrogen peroxide, citric acid monohydrate, and calcium chloride.\n\nEach product has a dedicated page with typical applications and available product details. Visit Catalogues to download your preferred edition.",
+            ],
+            'tr' => [
+                'title' => 'Ürün kataloğu Türkçe ve İngilizce olarak yayımlandı',
+                'slug' => 'urun-katalogu-turkce-ve-ingilizce',
+                'summary' => 'İndirilebilir broşür, Duman Kimya’nın öne çıkan dört ürününü bir araya getiriyor.',
+                'body' => "Duman Kimya ürün kataloğuna Türkçe ve İngilizce olarak ulaşabilirsiniz. Katalogda %50 sıvı kostik soda, %50 hidrojen peroksit, sitrik asit monohidrat ve kalsiyum klorür yer alıyor.\n\nHer ürüne ayrılan sayfada başlıca kullanım alanları ve mevcut ürün bilgileri bulunuyor. Tercih ettiğiniz dildeki PDF’yi Kataloglar sayfasından indirebilirsiniz.",
+            ],
+        ],
+    ],
 
     'pages' => [
         'home' => [
@@ -155,31 +174,6 @@ return [
                 'sub' => ['Introduction', 'required', 'long'],
                 'tourTitle' => ['Photo tour heading'],
                 'tourSub' => ['Photo tour introduction', 'long'],
-            ],
-        ],
-        'news' => [
-            'title' => 'News',
-            'fields' => [
-                'title' => ['Heading', 'required'],
-                'sub' => ['Introduction', 'required', 'long'],
-            ],
-            'entries' => ['label' => 'News item'] + $editorialEntries,
-            'defaultItems' => [
-                [
-                    'id' => 'product-catalogue-announcement',
-                    'en' => [
-                        'title' => 'Product catalogue available in English and Turkish',
-                        'slug' => 'product-catalogue-in-english-and-turkish',
-                        'summary' => 'The downloadable brochure brings together Duman Kimya’s four featured products.',
-                        'body' => "The Duman Kimya product catalogue is available in English and Turkish. It covers 50% liquid caustic soda, 50% hydrogen peroxide, citric acid monohydrate, and calcium chloride.\n\nEach product has a dedicated page with typical applications and available product details. Visit Catalogues to download your preferred edition.",
-                    ],
-                    'tr' => [
-                        'title' => 'Ürün kataloğu Türkçe ve İngilizce olarak yayımlandı',
-                        'slug' => 'urun-katalogu-turkce-ve-ingilizce',
-                        'summary' => 'İndirilebilir broşür, Duman Kimya’nın öne çıkan dört ürününü bir araya getiriyor.',
-                        'body' => "Duman Kimya ürün kataloğuna Türkçe ve İngilizce olarak ulaşabilirsiniz. Katalogda %50 sıvı kostik soda, %50 hidrojen peroksit, sitrik asit monohidrat ve kalsiyum klorür yer alıyor.\n\nHer ürüne ayrılan sayfada başlıca kullanım alanları ve mevcut ürün bilgileri bulunuyor. Tercih ettiğiniz dildeki PDF’yi Kataloglar sayfasından indirebilirsiniz.",
-                    ],
-                ],
             ],
         ],
         'articles' => [

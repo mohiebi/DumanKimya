@@ -276,6 +276,11 @@ function EditorForm({
                         <h2 className="text-lg font-bold">
                             {definition.entries.label} entries
                         </h2>
+                        {pageKey === 'articles' && (
+                            <p className="text-sm text-muted-foreground">
+                                The first article is featured on the website.
+                            </p>
+                        )}
                         {form.errors['content.items'] && (
                             <p
                                 role="alert"
@@ -413,7 +418,10 @@ function EditorForm({
                         <Button
                             type="button"
                             variant="outline"
-                            disabled={form.data.content.items.length >= 50}
+                            disabled={
+                                form.data.content.items.length >=
+                                (pageKey === 'articles' ? 100 : 50)
+                            }
                             onClick={() => {
                                 const id = Array.from(
                                     crypto.getRandomValues(new Uint8Array(16)),

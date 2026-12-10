@@ -20,18 +20,16 @@ export function Footer() {
                 <div>
                     <h2 className="mb-3 text-sm font-bold">{d.footer.pages}</h2>
                     <ul className="grid gap-x-5 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
-                        {([...NAV, 'news', 'articles', 'privacy'] as const).map(
-                            (key) => (
-                                <li key={key}>
-                                    <LocalLink
-                                        to={PATHS[key][lang]}
-                                        className="inline-flex min-h-10 items-center text-sm text-hero-muted hover:text-brand-amber"
-                                    >
-                                        {d.nav[key]}
-                                    </LocalLink>
-                                </li>
-                            ),
-                        )}
+                        {([...NAV, 'privacy'] as const).map((key) => (
+                            <li key={key}>
+                                <LocalLink
+                                    to={PATHS[key][lang]}
+                                    className="inline-flex min-h-10 items-center text-sm text-hero-muted hover:text-brand-amber"
+                                >
+                                    {d.nav[key]}
+                                </LocalLink>
+                            </li>
+                        ))}
                     </ul>
                 </div>
                 <div>

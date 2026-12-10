@@ -9,7 +9,6 @@
             "facility": "Facility",
             "contact": "Contact",
             "privacy": "Privacy policy",
-            "news": "News",
             "articles": "Articles",
             "catalogues": "Catalogues"
         },
@@ -185,22 +184,19 @@
             "map": "[map placeholder]",
             "formTitle": "Request a quote"
         },
-        "news": {
-            "title": "News",
-            "sub": "Company announcements and updates from Duman Kimya."
-        },
         "articles": {
             "title": "Articles",
-            "sub": "Insights on industrial raw materials, applications, and supply."
+            "sub": "Company updates and practical guidance on sourcing industrial chemicals."
         },
         "catalogues": {
             "title": "Product catalogues",
             "sub": "Download Duman Kimya’s product range as a PDF."
         },
         "resources": {
-            "navLabel": "News, articles, and catalogues",
             "empty": "There are no published entries yet.",
-            "read": "Read more",
+            "read": "Read article",
+            "moreArticles": "More articles",
+            "backToArticles": "Back to articles",
             "preview": "Read draft",
             "download": "Download PDF"
         },
@@ -285,13 +281,9 @@
                 "title": "Contact and quote request — Duman Kimya",
                 "description": "Request a price and stock check for industrial chemicals. Phone, WhatsApp and email."
             },
-            "news": {
-                "title": "News — Duman Kimya",
-                "description": "Company announcements and updates from Duman Kimya."
-            },
             "articles": {
                 "title": "Articles — Duman Kimya",
-                "description": "Read about industrial raw materials, applications, and supply."
+                "description": "Company announcements and practical articles on industrial raw materials, applications, and supply."
             },
             "catalogues": {
                 "title": "Product catalogues — Duman Kimya",
@@ -313,7 +305,6 @@
             "facility": "Tesis",
             "contact": "İletişim",
             "privacy": "Gizlilik politikası",
-            "news": "Haberler",
             "articles": "Makaleler",
             "catalogues": "Kataloglar"
         },
@@ -489,22 +480,19 @@
             "map": "[harita alanı]",
             "formTitle": "Teklif isteyin"
         },
-        "news": {
-            "title": "Haberler",
-            "sub": "Duman Kimya’dan duyurular ve güncel gelişmeler."
-        },
         "articles": {
             "title": "Makaleler",
-            "sub": "Endüstriyel hammaddeler, kullanım alanları ve tedarik üzerine yazılar."
+            "sub": "Duman Kimya’dan duyurular ve endüstriyel kimyasal tedariki hakkında pratik bilgiler."
         },
         "catalogues": {
             "title": "Ürün katalogları",
             "sub": "Duman Kimya’nın ürün yelpazesini PDF olarak indirin."
         },
         "resources": {
-            "navLabel": "Haberler, makaleler ve kataloglar",
             "empty": "Henüz yayımlanmış içerik bulunmuyor.",
-            "read": "Devamını oku",
+            "read": "Makaleyi oku",
+            "moreArticles": "Diğer makaleler",
+            "backToArticles": "Makalelere dön",
             "preview": "Taslağı oku",
             "download": "PDF’yi indir"
         },
@@ -589,13 +577,9 @@
                 "title": "İletişim ve teklif talebi — Duman Kimya",
                 "description": "Endüstriyel kimyasallar için fiyat ve stok bilgisi isteyin. Telefon, WhatsApp ve e-posta."
             },
-            "news": {
-                "title": "Haberler — Duman Kimya",
-                "description": "Duman Kimya’dan duyurular ve güncel gelişmeler."
-            },
             "articles": {
                 "title": "Makaleler — Duman Kimya",
-                "description": "Endüstriyel hammaddeler, kullanım alanları ve tedarik üzerine yazıları okuyun."
+                "description": "Duman Kimya’dan duyurular, endüstriyel hammaddeler, kullanım alanları ve tedarik üzerine pratik bilgiler."
             },
             "catalogues": {
                 "title": "Ürün katalogları — Duman Kimya",

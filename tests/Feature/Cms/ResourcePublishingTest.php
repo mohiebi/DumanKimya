@@ -8,8 +8,9 @@ use Illuminate\Support\Facades\Storage;
 
 uses(LazilyRefreshDatabase::class);
 
-test('bilingual editorial drafts stay private until both versions are published', function (string $section) {
+test('bilingual editorial drafts stay private until both versions are published', function () {
     $this->withoutVite();
+    $section = 'articles';
     $editor = User::factory()->create(['cms_role' => 'editor']);
     $content = [
         'en' => ['title' => 'Updates', 'sub' => 'From Duman Kimya'],
@@ -29,8 +30,8 @@ test('bilingual editorial drafts stay private until both versions are published'
         ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
         ->assertInertia(fn ($page) => $page->where('cmsPreview.content.items.0.tr.title', 'Bahar güncellemesi'));
     $this->get(route("site.en.{$section}"))
-        ->assertInertia(fn ($page) => $page->has('resourcePage.content.items', 1)
-            ->where('resourcePage.content.items.0.id', fn (string $id) => $id !== 'spring-update'));
+        ->assertInertia(fn ($page) => $page->has('resourcePage.content.items', 2)
+            ->where('resourcePage.content.items.0.id', 'prepare-a-quote-request'));
     $this->get(route("site.en.{$section}-entry", 'spring-update'))->assertNotFound();
 
     $this->post(route('cms.pages.store', $section), [
@@ -38,13 +39,15 @@ test('bilingual editorial drafts stay private until both versions are published'
     ])->assertRedirect(route('cms.pages.edit', $section));
 
     $this->get(route("site.en.{$section}"))
-        ->assertInertia(fn ($page) => $page->where('resourcePage.content.items.0.en.title', 'Spring update'));
+        ->assertInertia(fn ($page) => $page
+            ->where('resourcePage.content.items.0.en.title', 'Spring update')
+            ->missing('resourcePage.content.items.0.en.body'));
     $this->get(route("site.en.{$section}-entry", 'spring-update'))
         ->assertInertia(fn ($page) => $page->component('site/resource')->where('entry.en.body', 'English body.'));
     $this->get(route("site.tr.{$section}-entry", 'bahar-guncellemesi'))
         ->assertInertia(fn ($page) => $page->component('site/resource')->where('entry.tr.body', 'Türkçe içerik.'));
     $this->get(route('site.en.home'))->assertInertia(fn ($page) => $page->missing("cmsPages.{$section}"));
-})->with(['news', 'articles']);
+});
 
 test('publishing rejects missing translations and duplicate slugs within a section', function () {
     $editor = User::factory()->create(['cms_role' => 'editor']);
@@ -65,11 +68,87 @@ test('publishing rejects missing translations and duplicate slugs within a secti
         ],
     ];
 
-    $this->actingAs($editor)->post(route('cms.pages.store', 'news'), [
+    $this->actingAs($editor)->post(route('cms.pages.store', 'articles'), [
         'content' => $content, 'publish' => true,
     ])->assertSessionHasErrors(['content.items.0.tr.body', 'content.items.1.en.slug']);
 
     $this->assertDatabaseCount('cms_page_revisions', 0);
+});
+
+test('published news moves into Articles while its old links and cover still work', function () {
+    $this->withoutVite();
+    Storage::fake('local');
+    $editor = User::factory()->create(['cms_role' => 'editor']);
+    $cover = 'b9e90fd6-f9ff-4c75-b2ac-e3bc291579ca.jpg';
+    Storage::disk('local')->put("cms/news/{$cover}", 'Old news cover');
+    $news = [
+        'id' => 'shared-id',
+        'en' => ['title' => 'Company announcement', 'slug' => 'company-update', 'summary' => 'A company update.', 'body' => 'The original update.'],
+        'tr' => ['title' => 'Şirket duyurusu', 'slug' => 'sirket-duyurusu', 'summary' => 'Şirketten bir duyuru.', 'body' => 'Duyuru içeriği.'],
+        'shared' => ['image' => $cover],
+    ];
+    $article = [
+        'id' => 'shared-id',
+        'en' => ['title' => 'An existing article', 'slug' => 'company-update', 'summary' => 'An article.', 'body' => 'Article body.'],
+        'tr' => ['title' => 'Mevcut makale', 'slug' => 'mevcut-makale', 'summary' => 'Bir makale.', 'body' => 'Makale içeriği.'],
+    ];
+    $pageCopy = ['en' => ['title' => 'Articles', 'sub' => 'Updates'], 'tr' => ['title' => 'Makaleler', 'sub' => 'Gelişmeler']];
+    DB::table('cms_page_revisions')->insert([
+        ['page' => 'news', 'published' => true, 'content' => json_encode(['items' => [$news]], JSON_THROW_ON_ERROR)],
+        ['page' => 'articles', 'published' => true, 'content' => json_encode([...$pageCopy, 'items' => [$article]], JSON_THROW_ON_ERROR)],
+    ]);
+
+    $this->get('/en/news')->assertStatus(301)->assertRedirectToRoute('site.en.articles');
+    $this->get('/tr/haberler/sirket-duyurusu')->assertStatus(301)
+        ->assertRedirectToRoute('site.tr.articles-entry', 'sirket-duyurusu');
+    $this->get('/en/news/company-update')->assertStatus(301)
+        ->assertRedirectToRoute('site.en.articles-entry', 'company-update-news');
+    $this->get('/en/articles/company-update')->assertInertia(fn ($page) => $page
+        ->where('entry.en.title', 'An existing article'));
+    $this->get('/en/articles/company-update-news')->assertInertia(fn ($page) => $page
+        ->where('entry.en.title', 'Company announcement'));
+    $this->get(route('site.media.show', ['articles', $cover]))->assertOk()->assertStreamedContent('Old news cover');
+    $this->get(route('site.media.show', ['news', $cover]))->assertOk();
+
+    $response = $this->actingAs($editor)->get(route('cms.pages.edit', 'articles'));
+    $response->assertOk()->assertInertia(fn ($page) => $page->where('cmsNavigation', fn ($links) => $links->contains('key', 'articles') && ! $links->contains('key', 'news')));
+    $editorPage = $response->viewData('page')['props']['revision'];
+    $merged = json_decode($editorPage->content, true, flags: JSON_THROW_ON_ERROR);
+    expect($merged['items'])->toHaveCount(2);
+    $this->get(route('cms.pages.edit', 'news'))->assertRedirectToRoute('cms.pages.edit', 'articles');
+
+    $this->post(route('cms.pages.store', 'articles'), [
+        'content' => $merged, 'publish' => true, 'base_revision' => $editorPage->id,
+    ])->assertRedirectToRoute('cms.pages.edit', 'articles');
+    $this->get('/en/news/company-update')->assertRedirectToRoute('site.en.articles-entry', 'company-update-news');
+
+    $this->post(route('cms.pages.store', 'articles'), [
+        'content' => [...$pageCopy, 'items' => [$article]],
+        'publish' => true,
+        'base_revision' => DB::table('cms_page_revisions')->where('page', 'articles')->max('id'),
+    ])->assertRedirectToRoute('cms.pages.edit', 'articles');
+    $this->get('/en/news/company-update')->assertNotFound();
+    $this->get(route('site.media.show', ['news', $cover]))->assertNotFound();
+});
+
+test('an unpublished legacy news draft is available in the article preview only', function () {
+    $this->withoutVite();
+    $editor = User::factory()->create(['cms_role' => 'editor']);
+    DB::table('cms_page_revisions')->insert([
+        'page' => 'news',
+        'published' => false,
+        'content' => json_encode(['items' => [[
+            'id' => 'internal-update',
+            'en' => ['slug' => 'internal-update', 'title' => 'Internal update'],
+            'tr' => ['slug' => 'dahili-duyuru', 'title' => 'Dahili duyuru'],
+        ]]], JSON_THROW_ON_ERROR),
+    ]);
+
+    $this->get('/en/news/internal-update')->assertNotFound();
+    $this->get('/en/articles/internal-update')->assertNotFound();
+    $this->actingAs($editor)->get(route('cms.pages.preview', ['articles', 'tr']))
+        ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+        ->assertInertia(fn ($page) => $page->where('cmsPreview.content.items.1.tr.title', 'Dahili duyuru'));
 });
 
 test('catalogue uploads are downloaded in the selected language only after publication', function () {
