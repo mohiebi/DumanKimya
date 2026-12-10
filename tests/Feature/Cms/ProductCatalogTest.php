@@ -120,3 +120,38 @@ test('catalog update publishes the supplied products and preserves CMS customisa
         ->where('productEntry.tr.name', 'Sitrik asit monohidrat')
         ->where('productEntry.shared.cas', '5949-29-1'));
 });
+
+test('four-product sync updates existing revisions without losing calcium chloride documents or a pending draft', function () {
+    $calciumChloride = [
+        'id' => 'calcium-chloride',
+        'en' => ['slug' => 'custom-calcium-chloride', 'name' => 'Calcium chloride', 'summary' => 'Old summary', 'grade' => 'Industrial grade'],
+        'tr' => ['slug' => 'kalsiyum-klorur', 'name' => 'Kalsiyum klorür', 'summary' => 'Eski açıklama'],
+        'shared' => ['formula' => 'CaCl₂', 'sds' => 'e6d3cdc7-ddba-4ac7-a303-bd65592a8ae7.pdf'],
+    ];
+    $published = ['en' => ['title' => 'Published catalog'], 'items' => [$calciumChloride]];
+    $draft = array_replace($published, ['en' => ['title' => 'Pending catalog copy']]);
+    $oldRevision = DB::table('cms_page_revisions')->insertGetId([
+        'page' => 'products', 'published' => true, 'content' => json_encode($published, JSON_THROW_ON_ERROR),
+    ]);
+    DB::table('cms_page_revisions')->insert([
+        'page' => 'products', 'published' => false, 'content' => json_encode($draft, JSON_THROW_ON_ERROR),
+    ]);
+
+    $migration = require database_path('migrations/2026_12_10_101820_sync_four_product_catalog.php');
+    $migration->up();
+    $migration->up();
+
+    $this->assertDatabaseCount('cms_page_revisions', 4);
+    $this->assertDatabaseHas('cms_page_revisions', ['id' => $oldRevision, 'published' => false]);
+    expect(app(ProductCatalog::class)->content(false))->toHaveKey('en.title', 'Pending catalog copy');
+    $this->get(route('site.en.products'))->assertInertia(fn ($page) => $page
+        ->where('cmsPages.products.en.title', 'Published catalog')
+        ->has('cmsPages.products.items', 4)
+        ->where('cmsPages.products.items.3.id', 'calcium-chloride'));
+    $this->get(route('site.en.product', 'custom-calcium-chloride'))->assertInertia(fn ($page) => $page
+        ->where('productEntry.en.applications', fn (string $applications): bool => str_contains($applications, 'Refrigeration brines'))
+        ->where('productEntry.en.grade', 'Industrial grade')
+        ->where('productEntry.shared.sds', 'e6d3cdc7-ddba-4ac7-a303-bd65592a8ae7.pdf'));
+    $this->get(route('site.tr.product', 'sitrik-asit-monohidrat'))->assertInertia(fn ($page) => $page
+        ->where('productEntry.tr.grade', 'Miktar tayini %99,5–100,5 · E330 / BP / USP / FCC'));
+});

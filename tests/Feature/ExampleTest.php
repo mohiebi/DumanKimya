@@ -48,6 +48,8 @@ test('renders the localized product details for a direct visit', function (strin
     ['/tr/urunler/hidrojen-peroksit', 'tr', 'hidrojen-peroksit'],
     ['/en/products/citric-acid-monohydrate', 'en', 'citric-acid-monohydrate'],
     ['/tr/urunler/sitrik-asit-monohidrat', 'tr', 'sitrik-asit-monohidrat'],
+    ['/en/products/calcium-chloride', 'en', 'calcium-chloride'],
+    ['/tr/urunler/kalsiyum-klorur', 'tr', 'kalsiyum-klorur'],
 ]);
 
 test('returns 404 for a slug outside the localized catalog', function (string $path) {
@@ -56,6 +58,5 @@ test('returns 404 for a slug outside the localized catalog', function (string $p
     '/en/products/unknown',
     '/tr/urunler/liquid-caustic-soda',
     '/en/products/flake-caustic-soda',
-    '/en/products/calcium-chloride',
     '/tr/urunler/aluminyum-sulfat',
 ]);

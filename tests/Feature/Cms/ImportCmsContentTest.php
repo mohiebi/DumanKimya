@@ -20,10 +20,11 @@ test('import populates the original site once and preserves existing staff revis
     $this->assertDatabaseCount('cms_page_revisions', 8);
     $this->get(route('site.tr.products'))->assertInertia(fn ($page) => $page
         ->where('cmsPages.products.tr.title', 'Ürünler')
-        ->has('cmsPages.products.items', 3)
+        ->has('cmsPages.products.items', 4)
         ->where('cmsPages.products.items.0.id', 'liquid-caustic-soda')
         ->where('cmsPages.products.items.1.id', 'hydrogen-peroxide')
         ->where('cmsPages.products.items.2.id', 'citric-acid-monohydrate')
+        ->where('cmsPages.products.items.3.id', 'calcium-chloride')
         ->has('cmsPages.industries.items', 10)
         ->where('cmsPages.facility.tr.title', 'Ergene tesisimiz')
         ->missing('cmsPages.home'));

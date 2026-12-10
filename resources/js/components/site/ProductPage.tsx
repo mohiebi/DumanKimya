@@ -26,6 +26,7 @@ export function ProductPage({
     );
     const related = catalog.filter(({ id }) => id !== product.id);
     const specs = [
+        [labels.formula, product.formula],
         [labels.grade, product.specs.grade[lang]],
         [labels.cas, product.specs.cas],
         [labels.ec, product.specs.ec],

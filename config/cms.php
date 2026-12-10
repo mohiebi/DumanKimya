@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'public_product_ids' => ['liquid-caustic-soda', 'hydrogen-peroxide', 'citric-acid-monohydrate'],
+    'public_product_ids' => ['liquid-caustic-soda', 'hydrogen-peroxide', 'citric-acid-monohydrate', 'calcium-chloride'],
 
     'pages' => [
         'home' => [

@@ -580,6 +580,20 @@
     }
 }
 
+@media (min-width: 900px) and (max-height: 720px) {
+    .catalog-layout {
+        margin-top: clamp(1.75rem, 4vh, 2.4rem);
+    }
+
+    .catalog-title {
+        font-size: clamp(3.75rem, min(8.25vw, 13.5vh), 7.75rem);
+    }
+
+    .catalog-selector button {
+        padding-block: 0.85rem;
+    }
+}
+
 @keyframes product-rise {
     from {
         opacity: 0;

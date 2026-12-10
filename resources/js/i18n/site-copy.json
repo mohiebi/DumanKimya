@@ -114,6 +114,7 @@
             "customers": "Typical customers",
             "specs": "Specifications",
             "downloads": "Documents",
+            "formula": "Chemical formula",
             "cas": "CAS number",
             "ec": "EC number",
             "molarMass": "Molar mass",
@@ -148,7 +149,7 @@
             "sub": "We supply, import and export industrial chemical raw materials.",
             "body": [
                 "Duman Kimya supplies industrial chemical raw materials to factories and manufacturers.",
-                "Our catalog includes liquid caustic soda, hydrogen peroxide and citric acid monohydrate. We produce liquid caustic soda at our Ergene facility.",
+                "Our catalog includes liquid caustic soda, hydrogen peroxide, citric acid monohydrate and calcium chloride. We produce liquid caustic soda at our Ergene facility.",
                 "Our customers are purchasing and technical teams who need consistent quality and a reliable supply."
             ],
             "factsTitle": "Company information",
@@ -236,11 +237,11 @@
         "meta": {
             "home": {
                 "title": "Duman Kimya — Industrial chemical raw materials",
-                "description": "Duman Kimya produces liquid caustic soda and supplies industrial chemicals including hydrogen peroxide and citric acid monohydrate."
+                "description": "Duman Kimya produces liquid caustic soda and supplies hydrogen peroxide, citric acid monohydrate and calcium chloride."
             },
             "products": {
                 "title": "Products — Duman Kimya",
-                "description": "Explore Duman Kimya’s products, including 50% liquid caustic soda, hydrogen peroxide and citric acid monohydrate. Request pricing and availability."
+                "description": "Explore 50% liquid caustic soda, 50% hydrogen peroxide, citric acid monohydrate and calcium chloride. Request pricing and availability."
             },
             "industries": {
                 "title": "Industries we serve — Duman Kimya",
@@ -383,6 +384,7 @@
             "customers": "Başlıca müşteriler",
             "specs": "Teknik özellikler",
             "downloads": "Belgeler",
+            "formula": "Kimyasal formül",
             "cas": "CAS numarası",
             "ec": "EC numarası",
             "molarMass": "Molar kütle",
@@ -417,7 +419,7 @@
             "sub": "Endüstriyel kimyasal hammadde tedariki, ithalatı ve ihracatı yapıyoruz.",
             "body": [
                 "Duman Kimya, fabrikalara ve üreticilere endüstriyel kimyasal hammadde tedarik eder.",
-                "Ürün kataloğumuzda sıvı kostik soda, hidrojen peroksit ve sitrik asit monohidrat yer alır. Sıvı kostik sodayı Ergene tesisimizde üretiyoruz.",
+                "Ürün kataloğumuzda sıvı kostik soda, hidrojen peroksit, sitrik asit monohidrat ve kalsiyum klorür yer alır. Sıvı kostik sodayı Ergene tesisimizde üretiyoruz.",
                 "Müşterilerimiz, istikrarlı kalite ve güvenilir tedarik arayan satın alma ve teknik ekiplerdir."
             ],
             "factsTitle": "Şirket bilgileri",
@@ -505,11 +507,11 @@
         "meta": {
             "home": {
                 "title": "Duman Kimya — Endüstriyel kimyasal hammaddeler",
-                "description": "Duman Kimya sıvı kostik soda üretir, hidrojen peroksit ve sitrik asit monohidrat dâhil endüstriyel kimyasallar tedarik eder."
+                "description": "Duman Kimya sıvı kostik soda üretir ve hidrojen peroksit, sitrik asit monohidrat ve kalsiyum klorür tedarik eder."
             },
             "products": {
                 "title": "Ürünler — Duman Kimya",
-                "description": "Duman Kimya’nın %50 sıvı kostik soda, hidrojen peroksit ve sitrik asit monohidrat dâhil ürünlerini inceleyin. Fiyat ve stok bilgisi isteyin."
+                "description": "%50 sıvı kostik soda, %50 hidrojen peroksit, sitrik asit monohidrat ve kalsiyum klorürü inceleyin. Fiyat ve stok bilgisi isteyin."
             },
             "industries": {
                 "title": "Sektörler — Duman Kimya",

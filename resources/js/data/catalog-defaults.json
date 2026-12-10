@@ -5,8 +5,8 @@
             "slug": "liquid-caustic-soda",
             "name": "Liquid caustic soda 50%",
             "summary": "A 50% aqueous sodium hydroxide solution for industrial processing, cleaning and neutralisation.",
-            "applications": "Chemical manufacturing\nPulp and paper processing\nTextile processing\nSoap and detergent manufacturing\nAlumina and aluminium production\nOil processing and refining\nWastewater and gas treatment\nRenewable fuel production, including biodiesel",
-            "customers": "Chemical manufacturers, pulp and paper mills, textile plants, wastewater treatment facilities, soap and detergent manufacturers, alumina and aluminium producers, refineries and biodiesel producers.",
+            "applications": "Chemical processing for solvents, plastics, synthetic fibres, paints, adhesives and pharmaceuticals\nDelignification, bleaching and deinking in pulp and paper\nTextile scouring, bleaching, desizing and mercerisation\nSaponification of fats for soaps and detergents\nBauxite digestion and surface treatment in alumina and aluminium production\nRemoval of carbon dioxide and sulphur compounds in oil and gas processing\nNeutralisation of acidic streams and pH control in water and wastewater treatment\npH adjustment and sodium methoxide formation in biodiesel and bioethanol processing",
+            "customers": "Chemical manufacturers, pulp and paper mills, textile plants, soap and detergent manufacturers, alumina and aluminium producers, oil and gas processors, refineries, water and wastewater treatment plants and renewable fuel producers.",
             "grade": "50% solution",
             "packaging": null
         },
@@ -14,8 +14,8 @@
             "slug": "sivi-kostik-soda",
             "name": "Sıvı kostik soda %50",
             "summary": "Endüstriyel prosesler, temizlik ve nötralizasyon için %50’lik sulu sodyum hidroksit çözeltisi.",
-            "applications": "Kimyasal üretimi\nKâğıt ve kâğıt hamuru üretimi\nTekstil işlemleri\nSabun ve deterjan üretimi\nAlümina ve alüminyum üretimi\nPetrol işleme ve rafinasyon\nAtık su ve gaz arıtımı\nBiyodizel dâhil yenilenebilir yakıt üretimi",
-            "customers": "Kimyasal üreticileri, kâğıt ve kâğıt hamuru fabrikaları, tekstil tesisleri, atık su arıtma tesisleri, sabun ve deterjan üreticileri, alümina ve alüminyum üreticileri, rafineriler ve biyodizel üreticileri.",
+            "applications": "Solvent, plastik, sentetik elyaf, boya, yapıştırıcı ve ilaç üretiminde kimyasal işlemler\nKâğıt ve kâğıt hamuru üretiminde lignin giderme, ağartma ve mürekkep giderme\nTekstilde ön yıkama, ağartma, haşıl sökme ve merserizasyon\nSabun ve deterjan üretiminde yağların sabunlaştırılması\nAlümina ve alüminyum üretiminde boksit çözündürme ve yüzey işlemleri\nPetrol ve gaz işlemlerinde karbondioksit ve kükürt bileşiklerinin giderilmesi\nSu ve atık su arıtımında asidik akımların nötralizasyonu ve pH kontrolü\nBiyodizel ve biyoetanol proseslerinde pH ayarı ve sodyum metoksit oluşumu",
+            "customers": "Kimyasal üreticileri, kâğıt ve kâğıt hamuru fabrikaları, tekstil tesisleri, sabun ve deterjan üreticileri, alümina ve alüminyum üreticileri, petrol ve gaz işleme tesisleri, rafineriler, su ve atık su arıtma tesisleri ve yenilenebilir yakıt üreticileri.",
             "grade": "%50 çözelti",
             "packaging": null
         },
@@ -58,8 +58,8 @@
         "en": {
             "slug": "hydrogen-peroxide",
             "name": "Hydrogen peroxide 50%",
-            "summary": "A clear, colourless aqueous solution of approximately 50% hydrogen peroxide by weight. It is a strong oxidiser and decomposes into water and oxygen.",
-            "applications": "Pulp, paper and textile bleaching\nProduction of percarbonates, perborates, peracetic acid, organic peroxides and propylene oxide\nMetal pickling and surface treatment\nWastewater treatment and environmental remediation\nControl of nitrogen and sulphur oxides (NOₓ and SOₓ) in flue gas\nDisinfection with authorised biocidal products for the approved use",
+            "summary": "Industrial-grade hydrogen peroxide, supplied as a clear, colourless aqueous solution at approximately 50% by weight.",
+            "applications": "Pulp and textile bleaching\nProduction of percarbonates, peracetic acid, organic peroxides and propylene oxide\nMetal pickling and surface treatment\nWastewater treatment and environmental remediation\nControl of nitrogen and sulphur oxides (NOₓ and SOₓ) in flue gas",
             "customers": "Pulp and paper mills, textile and dyeing plants, chemical manufacturers, metal processors, water and wastewater treatment operators and environmental contractors.",
             "grade": "Approximately 50% by weight",
             "packaging": null
@@ -67,8 +67,8 @@
         "tr": {
             "slug": "hidrojen-peroksit",
             "name": "Hidrojen peroksit %50",
-            "summary": "Ağırlıkça yaklaşık %50 hidrojen peroksit içeren berrak ve renksiz sulu çözelti. Güçlü bir oksitleyicidir ve su ile oksijene ayrışır.",
-            "applications": "Kâğıt hamuru, kâğıt ve tekstil ağartma\nPerkarbonat, perborat, perasetik asit, organik peroksit ve propilen oksit üretimi\nAsitle metal temizleme ve yüzey işlemleri\nAtık su arıtımı ve çevresel iyileştirme\nBaca gazında azot ve kükürt oksitlerinin (NOₓ ve SOₓ) kontrolü\nRuhsatlı biyosidal ürünlerle izin verilen kullanımlarda dezenfeksiyon",
+            "summary": "Berrak ve renksiz sulu çözelti olarak tedarik edilen, ağırlıkça yaklaşık %50 derişimde endüstriyel hidrojen peroksit.",
+            "applications": "Kâğıt hamuru ve tekstil ağartma\nPerkarbonat, perasetik asit, organik peroksit ve propilen oksit üretimi\nAsitle metal temizleme ve yüzey işlemleri\nAtık su arıtımı ve çevresel iyileştirme\nBaca gazında azot ve kükürt oksitlerinin (NOₓ ve SOₓ) kontrolü",
             "customers": "Kâğıt ve kâğıt hamuru fabrikaları, tekstil ve boyahane tesisleri, kimyasal üreticileri, metal işleme tesisleri, su ve atık su arıtma işletmeleri ve çevre hizmeti yüklenicileri.",
             "grade": "Ağırlıkça yaklaşık %50",
             "packaging": null
@@ -90,16 +90,20 @@
             "slug": "citric-acid-monohydrate",
             "name": "Citric acid monohydrate",
             "summary": "A crystalline organic acid used for acidity control, descaling and industrial formulation.",
-            "applications": "Food and beverage production using the appropriate grade\nPharmaceutical formulations using the appropriate grade\nBoiler and evaporator descaling and water softening\nDetergents, cleaners, cosmetics and personal care products\nChemical manufacturing",
+            "applications": "Acidification and pH control in food and beverages\nSyrups, powders and effervescent pharmaceutical formulations, subject to grade and applicable requirements\nDetergents and descaling products\nWater softening and scale control\nCosmetics, personal care and chemical formulations",
             "customers": "Food and beverage manufacturers, pharmaceutical and supplement manufacturers, detergent and cleaning product manufacturers, water treatment operators, cosmetics and personal care manufacturers and chemical producers.",
+            "grade": "99.5–100.5% assay · E330 / BP / USP / FCC",
+            "seoDescription": "Citric acid monohydrate with a 99.5–100.5% assay for food, beverages, pharmaceuticals, cleaning and industry. Request pricing and a certificate of analysis.",
             "packaging": null
         },
         "tr": {
             "slug": "sitrik-asit-monohidrat",
             "name": "Sitrik asit monohidrat",
             "summary": "Asitlik düzenleme, kireç giderme ve endüstriyel formülasyonlarda kullanılan kristal yapıda bir organik asit.",
-            "applications": "Uygun kalite sınıfıyla gıda ve içecek üretimi\nUygun kalite sınıfıyla ilaç formülasyonları\nKazan ve evaporatörlerde kireç giderme ve su yumuşatma\nDeterjan, temizlik, kozmetik ve kişisel bakım ürünleri\nKimyasal üretimi",
+            "applications": "Gıda ve içeceklerde asitlik ve pH düzenleme\nKalite sınıfına ve ilgili gerekliliklere bağlı olarak şurup, toz ve efervesan ilaç formülasyonları\nDeterjan ve kireç giderici ürünler\nSu yumuşatma ve kireç oluşumunu kontrol etme\nKozmetik, kişisel bakım ve kimyasal formülasyonlar",
             "customers": "Gıda ve içecek üreticileri, ilaç ve takviye edici gıda üreticileri, deterjan ve temizlik ürünü üreticileri, su arıtma işletmeleri, kozmetik ve kişisel bakım ürünü üreticileri ve kimyasal üreticileri.",
+            "grade": "Miktar tayini %99,5–100,5 · E330 / BP / USP / FCC",
+            "seoDescription": "Gıda, içecek, ilaç, temizlik ve sanayi için %99,5–100,5 miktar tayini aralığında sitrik asit monohidrat. Fiyat ve analiz sertifikası isteyin.",
             "packaging": null
         },
         "shared": {
@@ -116,21 +120,25 @@
         "en": {
             "slug": "calcium-chloride",
             "name": "Calcium chloride",
-            "summary": "A salt for drying, de-icing, construction and oil and gas.",
+            "summary": "An industrial salt for de-icing, dust control and applications including concrete, brines and drying.",
+            "applications": "Road de-icing and winter maintenance\nDust control on unpaved roads and sports surfaces\nDrilling fluids and hydrocarbon dehydration in oil and gas processing\nAccelerating concrete setting and hardening in cold weather\nRefrigeration brines\nWastewater treatment and pH adjustment\nFood processing brines using food-grade calcium chloride only\nDrying gases and liquids",
+            "customers": "Road maintenance and winter service operators, construction companies, oil and gas processors, food processors, water treatment operators, pulp and board producers, refrigeration operators and agricultural businesses.",
             "grade": null,
             "packaging": null
         },
         "tr": {
             "slug": "kalsiyum-klorur",
             "name": "Kalsiyum klorür",
-            "summary": "Nem alma, buz çözme, inşaat ve petrol-gaz için tuz.",
+            "summary": "Buz çözme ve toz kontrolünün yanı sıra beton, tuzlu su çözeltileri ve kurutma işlemlerinde kullanılan endüstriyel tuz.",
+            "applications": "Yollarda buz çözme ve kış bakımı\nToprak yollarda ve spor alanlarında toz kontrolü\nPetrol ve gaz sektöründe sondaj sıvıları ve hidrokarbonların susuzlaştırılması\nSoğuk havada betonun priz alma ve sertleşme sürecini hızlandırma\nSoğutma sistemlerinde tuzlu su çözeltileri\nAtık su arıtımı ve pH ayarı\nGıda işlemede yalnızca gıda sınıfı kalsiyum klorürle hazırlanan salamuralar\nGaz ve sıvıların kurutulması",
+            "customers": "Yol bakım ve kış hizmetleri işletmeleri, inşaat firmaları, petrol ve gaz işleme tesisleri, gıda üreticileri, su arıtma işletmeleri, kâğıt ve karton üreticileri, soğutma işletmeleri ve tarım işletmeleri.",
             "grade": null,
             "packaging": null
         },
         "shared": {
             "formula": "CaCl₂",
             "cas": null,
-            "industries": "construction,oilgas,food,water",
+            "industries": "construction,oilgas,food,water,paper",
             "tds": null,
             "sds": null,
             "coa": null

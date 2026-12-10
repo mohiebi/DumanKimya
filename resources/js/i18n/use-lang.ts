@@ -46,16 +46,32 @@ const previousHomeDefaults = {
 
 const previousCatalogCopy = {
     en: {
-        about: 'We focus on five core products: liquid and flake caustic soda, hydrogen peroxide, calcium chloride and aluminium sulfate. Our liquid caustic soda is our own production.',
-        home: 'Liquid and flake caustic soda, hydrogen peroxide, calcium chloride and aluminium sulfate. Supply, import and export. Request a quote.',
-        products:
+        about: [
+            'We focus on five core products: liquid and flake caustic soda, hydrogen peroxide, calcium chloride and aluminium sulfate. Our liquid caustic soda is our own production.',
+            'Our catalog includes liquid caustic soda, hydrogen peroxide and citric acid monohydrate. We produce liquid caustic soda at our Ergene facility.',
+        ],
+        home: [
+            'Liquid and flake caustic soda, hydrogen peroxide, calcium chloride and aluminium sulfate. Supply, import and export. Request a quote.',
+            'Duman Kimya produces liquid caustic soda and supplies industrial chemicals including hydrogen peroxide and citric acid monohydrate.',
+        ],
+        products: [
             'Liquid and flake caustic soda, hydrogen peroxide, calcium chloride and aluminium sulfate. Prices and stock on request.',
+            'Explore Duman Kimya’s products, including 50% liquid caustic soda, hydrogen peroxide and citric acid monohydrate. Request pricing and availability.',
+        ],
     },
     tr: {
-        about: 'Beş temel ürüne odaklanıyoruz: sıvı ve pul kostik soda, hidrojen peroksit, kalsiyum klorür ve alüminyum sülfat. Sıvı kostik sodamız kendi üretimimizdir.',
-        home: 'Sıvı ve pul kostik soda, hidrojen peroksit, kalsiyum klorür ve alüminyum sülfat tedariki, ithalatı ve ihracatı. Teklif isteyin.',
-        products:
+        about: [
+            'Beş temel ürüne odaklanıyoruz: sıvı ve pul kostik soda, hidrojen peroksit, kalsiyum klorür ve alüminyum sülfat. Sıvı kostik sodamız kendi üretimimizdir.',
+            'Ürün kataloğumuzda sıvı kostik soda, hidrojen peroksit ve sitrik asit monohidrat yer alır. Sıvı kostik sodayı Ergene tesisimizde üretiyoruz.',
+        ],
+        home: [
+            'Sıvı ve pul kostik soda, hidrojen peroksit, kalsiyum klorür ve alüminyum sülfat tedariki, ithalatı ve ihracatı. Teklif isteyin.',
+            'Duman Kimya sıvı kostik soda üretir, hidrojen peroksit ve sitrik asit monohidrat dâhil endüstriyel kimyasallar tedarik eder.',
+        ],
+        products: [
             'Sıvı ve pul kostik soda, hidrojen peroksit, kalsiyum klorür ve alüminyum sülfat. Fiyat ve stok bilgisi talep üzerine.',
+            'Duman Kimya’nın %50 sıvı kostik soda, hidrojen peroksit ve sitrik asit monohidrat dâhil ürünlerini inceleyin. Fiyat ve stok bilgisi isteyin.',
+        ],
     },
 };
 
@@ -72,16 +88,18 @@ export function resolvePageField(
     }
 
     if (page === 'about' && key === 'body' && value) {
-        return value.replace(
-            previousCatalogCopy[lang].about,
-            DICT[lang].about.body[1],
+        return previousCatalogCopy[lang].about.reduce(
+            (body, previous) =>
+                body.replace(previous, DICT[lang].about.body[1]),
+            value,
         );
     }
 
     if (
         key === 'seoDescription' &&
         (page === 'home' || page === 'products') &&
-        value === previousCatalogCopy[lang][page]
+        typeof value === 'string' &&
+        previousCatalogCopy[lang][page].includes(value)
     ) {
         return DICT[lang].meta[page].description;
     }
