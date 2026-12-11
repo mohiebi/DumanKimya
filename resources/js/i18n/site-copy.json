@@ -140,6 +140,7 @@
         "certificates": {
             "title": "Certificates",
             "sub": "Browse Duman Kimya’s published certificates and supporting documents.",
+            "documents": "Company documents",
             "issuer": "Issuer",
             "validity": "Valid until",
             "placeholder": "[certificate image]",
@@ -443,6 +444,7 @@
         "certificates": {
             "title": "Sertifikalar",
             "sub": "Duman Kimya’nın yayımlanan sertifikalarını ve destekleyici belgelerini inceleyin.",
+            "documents": "Şirket belgeleri",
             "issuer": "Veren kuruluş",
             "validity": "Geçerlilik",
             "placeholder": "[sertifika görseli]",

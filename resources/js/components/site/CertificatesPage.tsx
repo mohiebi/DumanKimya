@@ -1,9 +1,11 @@
 import {
+    ArrowDown,
     ArrowDownToLine,
     ArrowUpRight,
     FileBadge,
     Maximize2,
 } from 'lucide-react';
+import storageHall from '@/assets/facility/storage-hall.jpg';
 import { Button } from '@/components/site/ui/button';
 import {
     Dialog,
@@ -14,7 +16,7 @@ import {
 import { publishedCertificates, type Certificate } from '@/data/certificates';
 import { PATHS, type Lang } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
-import { Breadcrumbs } from './Breadcrumbs';
+import { EditorialHero } from './EditorialHero';
 import { LocalLink } from './LocalLink';
 
 export function CertificatesPage({ lang }: { lang: Lang }) {
@@ -27,26 +29,33 @@ export function CertificatesPage({ lang }: { lang: Lang }) {
 
     return (
         <>
-            <section className="certificates-header bg-hero-bg site-dark">
-                <div className="container-page">
-                    <Breadcrumbs
-                        items={[
-                            { label: d.nav.home, to: PATHS.home[lang] },
-                            { label: d.nav.certificates },
-                        ]}
-                    />
-                    <div className="certificates-heading">
-                        <h1>{labels.title}</h1>
-                        <p>{labels.sub}</p>
-                    </div>
-                </div>
-            </section>
-            <section
-                aria-label={labels.title}
-                className="certificate-collection container-page"
+            <EditorialHero
+                image={storageHall}
+                title={labels.title}
+                summary={labels.sub}
+                breadcrumbs={[
+                    { label: d.nav.home, to: PATHS.home[lang] },
+                    { label: d.nav.certificates },
+                ]}
             >
+                <a className="catalogue-primary" href="#certificate-documents">
+                    {labels.documents}
+                    <ArrowDown className="size-4" aria-hidden="true" />
+                </a>
+            </EditorialHero>
+            <section
+                id="certificate-documents"
+                aria-labelledby="certificate-documents-title"
+                className="container-page site-section"
+            >
+                <h2
+                    id="certificate-documents-title"
+                    className="mb-8 site-heading"
+                >
+                    {labels.documents}
+                </h2>
                 {certificates.length > 0 ? (
-                    <ul className="certificate-grid">
+                    <ul className="divide-y border-y">
                         {certificates.map((certificate) => (
                             <CertificateCard
                                 key={certificate.id}
@@ -60,7 +69,7 @@ export function CertificatesPage({ lang }: { lang: Lang }) {
                         ))}
                     </ul>
                 ) : (
-                    <div className="flex flex-wrap items-center justify-between gap-5 border-y py-6">
+                    <div className="flex min-h-44 flex-wrap items-center justify-between gap-5 border-y bg-surface-alt px-6 py-8 md:px-10">
                         <p className="text-muted-foreground">
                             {d.corporate.certificatesEmpty}
                         </p>
@@ -171,17 +180,17 @@ function CertificateCard({
                 </div>
             )}
             <div className="certificate-caption">
-                <h2>{title}</h2>
+                <h3>{title}</h3>
                 {(issuer || validUntil) && (
                     <dl className="certificate-metadata">
                         {issuer && (
                             <div>
-                                <dt className="sr-only">{labels.issuer}</dt>
+                                <dt>{labels.issuer}</dt>
                                 <dd>{issuer}</dd>
                             </div>
                         )}
                         {validUntil && (
-                            <div className="flex flex-wrap gap-x-1.5">
+                            <div>
                                 <dt>{labels.validity}</dt>
                                 <dd>
                                     <CertificateDate
