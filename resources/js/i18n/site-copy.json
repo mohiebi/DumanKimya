@@ -191,7 +191,7 @@
         "catalogues": {
             "title": "Product catalogues",
             "sub": "Explore Duman Kimya’s range online or download the PDF.",
-            "readOnline": "Open online catalogue",
+            "moreDownloads": "More catalogue downloads",
             "contents": "Catalogue contents",
             "cover": "Cover",
             "nextProduct": "Next product",
@@ -493,7 +493,7 @@
         "catalogues": {
             "title": "Ürün katalogları",
             "sub": "Duman Kimya’nın ürün yelpazesini çevrimiçi inceleyin veya PDF olarak indirin.",
-            "readOnline": "Çevrimiçi kataloğu aç",
+            "moreDownloads": "Diğer kataloglar",
             "contents": "Katalog içeriği",
             "cover": "Kapak",
             "nextProduct": "Sonraki ürün",

@@ -28,7 +28,7 @@ export const PATHS: Record<PageKey, Localized> = {
     contact: { en: en.contact.url(), tr: tr.contact.url() },
     privacy: { en: en.privacy.url(), tr: tr.privacy.url() },
     articles: { en: en.articles.url(), tr: tr.articles.url() },
-    catalogues: { en: en.catalogues.url(), tr: tr.catalogues.url() },
+    catalogues: { en: en.catalogueReader.url(), tr: tr.catalogueReader.url() },
 };
 
 export const NAV: PageKey[] = [

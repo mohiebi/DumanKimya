@@ -152,6 +152,7 @@ test('an unpublished legacy news draft is available in the article preview only'
 });
 
 test('catalogue uploads are downloaded in the selected language only after publication', function () {
+    $this->withoutVite();
     Storage::fake('local');
     $editor = User::factory()->create(['cms_role' => 'editor']);
     $englishPdf = "%PDF-1.4\nEnglish brochure";
@@ -188,6 +189,10 @@ test('catalogue uploads are downloaded in the selected language only after publi
         ->assertDownload('industrial-range-en.pdf')->assertStreamedContent($englishPdf);
     $this->get(route('site.tr.catalogue-download', 'industrial-range'))
         ->assertDownload('endustriyel-urunler-tr.pdf')->assertStreamedContent($turkishPdf);
+    $this->get(route('site.tr.catalogue-reader'))->assertInertia(fn ($page) => $page
+        ->component('site/catalogue')
+        ->where('catalogue', null)
+        ->where('downloads.0.tr.title', 'Endüstriyel Ürünler'));
 
     $this->actingAs($editor)->post(route('cms.pages.store', 'catalogues'), [
         'content' => [...$content, 'items' => []],
@@ -203,8 +208,6 @@ test('the starter brochure is visible to visitors and editable by staff before a
     $this->withoutVite();
     $editor = User::factory()->create(['cms_role' => 'editor']);
 
-    $this->get(route('site.tr.catalogues'))->assertInertia(fn ($page) => $page
-        ->where('resourcePage.content.items.0.tr.title', 'Duman Kimya Ürün Kataloğu'));
     $this->get(route('site.en.catalogue-download', 'product-catalogue'))
         ->assertDownload('duman-kimya-product-catalogue-en.pdf')
         ->assertHeader('Cache-Control', 'no-store, private');
@@ -213,7 +216,19 @@ test('the starter brochure is visible to visitors and editable by staff before a
     $this->get(route('cms.pages.edit', 'catalogues'))->assertRedirect(route('login'));
     $this->actingAs($editor)->get(route('cms.pages.edit', 'catalogues'))
         ->assertInertia(fn ($page) => $page->where('definition.defaultItems.0.id', 'product-catalogue'));
+    $this->get(route('cms.pages.preview', ['catalogues', 'tr']))
+        ->assertInertia(fn ($page) => $page
+            ->where('cmsPreview.content.items.0.tr.title', 'Duman Kimya Ürün Kataloğu'));
 });
+
+test('old catalogue links permanently redirect to the reader in the same language', function (string $oldPath, string $readerPath) {
+    $this->get($oldPath.'?utm_source=brochure')
+        ->assertMovedPermanently()
+        ->assertRedirect($readerPath.'?utm_source=brochure');
+})->with([
+    'English' => ['/en/catalogues', '/en/catalogues/product-catalogue'],
+    'Turkish' => ['/tr/kataloglar', '/tr/kataloglar/urun-katalogu'],
+]);
 
 test('the interactive catalogue uses the published product range and the selected language', function (string $language, string $title) {
     $this->withoutVite();

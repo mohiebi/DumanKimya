@@ -105,7 +105,7 @@
     display: none;
 }
 
-.catalogue-chapters a {
+.catalogue-chapters li > a {
     display: flex;
     min-height: 3.125rem;
     align-items: center;
@@ -120,8 +120,8 @@
     outline-offset: -3px;
 }
 
-.catalogue-chapters a:hover,
-.catalogue-chapters a[aria-current='location'] {
+.catalogue-chapters li > a:hover,
+.catalogue-chapters li > a[aria-current='location'] {
     border-bottom-color: var(--brand-amber);
     color: var(--brand-white);
 }

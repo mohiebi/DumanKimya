@@ -1,3 +1,4 @@
+import { usePage } from '@inertiajs/react';
 import { useEffect, type ReactNode } from 'react';
 import { useLang } from '@/i18n/use-lang';
 import { edit } from '@/routes/cms/pages';
@@ -7,7 +8,8 @@ import { WhatsAppButton } from './WhatsAppButton';
 import { CookieBanner } from './CookieBanner';
 
 export function SiteLayout({ children }: { children: ReactNode }) {
-    const { lang, pathname, preview } = useLang();
+    const { component } = usePage();
+    const { d, lang, pathname, preview } = useLang();
 
     useEffect(() => {
         const root = document.documentElement;
@@ -20,6 +22,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
     return (
         <div className="public-site flex min-h-screen flex-col">
+            <a
+                href="#main"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:bg-brand-white focus:px-3 focus:py-2 focus:text-brand-charcoal"
+            >
+                {d.cta.skip}
+            </a>
             {preview && (
                 <p className="bg-hero-bg px-4 py-2 text-center text-sm font-bold text-hero-foreground">
                     Private preview ·{' '}
@@ -28,7 +36,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                     </a>
                 </p>
             )}
-            <Header key={pathname} />
+            {component !== 'site/catalogue' && <Header key={pathname} />}
             <main id="main" tabIndex={-1} className="flex-1">
                 {children}
             </main>

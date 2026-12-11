@@ -23,12 +23,6 @@ export function Header() {
                 }
             }}
         >
-            <a
-                href="#main"
-                className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-10 focus:bg-brand-white focus:px-3 focus:py-2 focus:text-brand-charcoal"
-            >
-                {d.cta.skip}
-            </a>
             <div className="container-page grid min-h-[65px] grid-cols-[1fr_auto] items-center gap-x-3 lg:min-h-[77px] lg:grid-cols-[1fr_auto_1fr] lg:gap-x-5">
                 <Logo onCharcoal />
                 <nav

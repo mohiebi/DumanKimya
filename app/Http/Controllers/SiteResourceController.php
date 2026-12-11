@@ -10,30 +10,38 @@ use Inertia\Response;
 
 class SiteResourceController extends Controller
 {
-    public function productCatalogue(ResourceLibrary $resources, string $lang): Response
+    public function redirectCatalogue(Request $request, string $lang): RedirectResponse
     {
-        $catalogue = collect($resources->published('catalogues')['items'] ?? [])
-            ->firstWhere('id', ResourceLibrary::PRODUCT_CATALOGUE_ID);
-        abort_if(! $catalogue, 404);
-
-        return Inertia::render('site/catalogue', ['lang' => $lang, 'catalogue' => $catalogue]);
+        return redirect()->route("site.{$lang}.catalogue-reader", $request->query(), 301);
     }
 
-    public function index(ResourceLibrary $resources, string $lang, string $section): Response
+    public function productCatalogue(ResourceLibrary $resources, string $lang): Response
     {
-        $content = $resources->published($section);
-        if ($section === 'articles') {
-            $content['items'] = array_map(function (array $article): array {
-                unset($article['en']['body'], $article['tr']['body']);
+        $entries = collect($resources->published('catalogues')['items'] ?? []);
+        abort_if($entries->isEmpty(), 404);
 
-                return $article;
-            }, $content['items'] ?? []);
-        }
+        [$catalogues, $otherCatalogues] = $entries->partition('id', ResourceLibrary::PRODUCT_CATALOGUE_ID);
+
+        return Inertia::render('site/catalogue', [
+            'lang' => $lang,
+            'catalogue' => $catalogues->first(),
+            'downloads' => $otherCatalogues->values()->all(),
+        ]);
+    }
+
+    public function index(ResourceLibrary $resources, string $lang): Response
+    {
+        $content = $resources->published('articles');
+        $content['items'] = array_map(function (array $article): array {
+            unset($article['en']['body'], $article['tr']['body']);
+
+            return $article;
+        }, $content['items'] ?? []);
 
         return Inertia::render('site/index', [
             'lang' => $lang,
-            'page' => $section,
-            'resourcePage' => ['key' => $section, 'content' => $content],
+            'page' => 'articles',
+            'resourcePage' => ['key' => 'articles', 'content' => $content],
         ]);
     }
 

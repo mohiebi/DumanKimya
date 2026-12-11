@@ -1,5 +1,5 @@
 import { ArticlesPage } from '@/components/site/ArticlesPage';
-import { CataloguesPage } from '@/components/site/CataloguesPage';
+import { CataloguesPreview } from '@/components/site/CataloguesPage';
 import { CertificatesPage } from '@/components/site/CertificatesPage';
 import {
     AboutPage,
@@ -25,7 +25,7 @@ const pages = {
     privacy: PrivacyPage,
     products: ProductsPage,
     articles: ArticlesPage,
-    catalogues: CataloguesPage,
+    catalogues: CataloguesPreview,
 };
 
 export default function SitePage({

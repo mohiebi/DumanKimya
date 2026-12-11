@@ -51,17 +51,18 @@ foreach ($localizedSegments as $lang => $segments) {
             ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->defaults('lang', $lang)->name('product');
 
         foreach ($resourceSegments[$lang] as $section => $segment) {
-            Route::get($segment, [SiteResourceController::class, 'index'])
-                ->defaults('lang', $lang)->defaults('section', $section)->name($section);
-
             if ($section === 'catalogues') {
                 $downloadSegment = $lang === 'tr' ? 'indir' : 'download';
                 $readerSegment = $lang === 'tr' ? 'urun-katalogu' : 'product-catalogue';
+                Route::get($segment, [SiteResourceController::class, 'redirectCatalogue'])
+                    ->defaults('lang', $lang)->name($section);
                 Route::get("{$segment}/{$readerSegment}", [SiteResourceController::class, 'productCatalogue'])
                     ->defaults('lang', $lang)->name('catalogue-reader');
                 Route::get("{$segment}/{id}/{$downloadSegment}", [PageMediaController::class, 'downloadCatalogue'])
                     ->where('id', '[A-Za-z0-9_-]+')->defaults('lang', $lang)->name('catalogue-download');
             } else {
+                Route::get($segment, [SiteResourceController::class, 'index'])
+                    ->defaults('lang', $lang)->name($section);
                 Route::get($segment.'/{slug}', [SiteResourceController::class, 'show'])
                     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
                     ->defaults('lang', $lang)->name('articles-entry');

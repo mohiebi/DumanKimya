@@ -1,9 +1,12 @@
 import { ArrowDown, ArrowLeft, ArrowRight, Download } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { CatalogueDownloads } from '@/components/site/CataloguesPage';
+import { LanguageSwitcher } from '@/components/site/LanguageSwitcher';
 import { LocalLink } from '@/components/site/LocalLink';
+import { Logo } from '@/components/site/Logo';
 import { productArtwork } from '@/data/product-artwork';
 import { productPath, type Product } from '@/data/products';
-import { catalogueReaderPath } from '@/i18n/paths';
+import { PATHS } from '@/i18n/config';
 import { SiteHead } from '@/i18n/seo';
 import { useLang, type PageEntry } from '@/i18n/use-lang';
 import { catalogueDownload as downloadEn } from '@/routes/site/en';
@@ -13,7 +16,41 @@ import approvedLockup from '../../../brand/duman-lockup-on-charcoal.svg';
 const coverId = 'catalogue-cover';
 const chapterId = (id: string) => `catalogue-${id}`;
 
-export default function Catalogue({ catalogue }: { catalogue: PageEntry }) {
+export default function Catalogue({
+    catalogue,
+    downloads,
+}: {
+    catalogue: PageEntry | null;
+    downloads: PageEntry[];
+}) {
+    const { d, lang } = useLang();
+    const DownloadsHeading = catalogue ? 'h2' : 'h1';
+
+    return (
+        <>
+            <SiteHead
+                lang={lang}
+                path={PATHS.catalogues[lang]}
+                alternates={PATHS.catalogues}
+                title={catalogue?.[lang].title ?? d.catalogues.title}
+                description={catalogue?.[lang].summary ?? d.catalogues.sub}
+            />
+            {catalogue && <CatalogueReader catalogue={catalogue} />}
+            {downloads.length > 0 && (
+                <section className="container-page site-section">
+                    <DownloadsHeading className="mb-8 site-heading">
+                        {catalogue
+                            ? d.catalogues.moreDownloads
+                            : d.catalogues.title}
+                    </DownloadsHeading>
+                    <CatalogueDownloads entries={downloads} />
+                </section>
+            )}
+        </>
+    );
+}
+
+function CatalogueReader({ catalogue }: { catalogue: PageEntry }) {
     const { d, lang, catalog } = useLang();
     const reader = useRef<HTMLDivElement>(null);
     const [active, setActive] = useState(coverId);
@@ -57,121 +94,120 @@ export default function Catalogue({ catalogue }: { catalogue: PageEntry }) {
     }, [active]);
 
     return (
-        <>
-            <SiteHead
-                lang={lang}
-                path={catalogueReaderPath[lang]}
-                alternates={catalogueReaderPath}
-                title={title ?? d.catalogues.title}
-                description={summary ?? d.catalogues.sub}
-            />
-            <div ref={reader} className="catalogue-reader bg-hero-bg site-dark">
-                {first && (
-                    <nav
-                        className="catalogue-chapters"
-                        aria-label={d.catalogues.contents}
-                    >
-                        <ul className="container-page flex items-center justify-start gap-x-6 overflow-x-auto sm:gap-x-8 lg:justify-center">
-                            <li>
-                                <a
-                                    href={`#${coverId}`}
-                                    aria-current={
-                                        active === coverId
-                                            ? 'location'
-                                            : undefined
-                                    }
-                                >
-                                    {d.catalogues.cover}
-                                </a>
-                            </li>
-                            {catalog.map((product) => (
-                                <li key={product.id}>
+        <div ref={reader} className="catalogue-reader bg-hero-bg site-dark">
+            <div className="catalogue-chapters">
+                <div className="container-page grid min-h-[3.125rem] grid-cols-[auto_minmax(0,1fr)] items-center justify-items-start gap-x-4 sm:gap-x-8 xl:grid-cols-[10rem_minmax(0,1fr)_10rem]">
+                    <Logo onCharcoal />
+                    {first && (
+                        <nav
+                            className="w-full min-w-0"
+                            aria-label={d.catalogues.contents}
+                        >
+                            <ul className="flex items-center gap-x-6 overflow-x-auto sm:gap-x-8 lg:justify-center-safe">
+                                <li>
                                     <a
-                                        href={`#${chapterId(product.id)}`}
+                                        href={`#${coverId}`}
                                         aria-current={
-                                            active === chapterId(product.id)
+                                            active === coverId
                                                 ? 'location'
                                                 : undefined
                                         }
                                     >
-                                        {product.name[lang]}
+                                        {d.catalogues.cover}
                                     </a>
                                 </li>
-                            ))}
-                        </ul>
-                    </nav>
-                )}
-                <section
-                    id={coverId}
-                    data-catalogue-chapter
-                    className="catalogue-cover"
-                >
-                    {artwork && (
-                        <img
-                            className="catalogue-cover-image"
-                            src={artwork}
-                            alt=""
-                            fetchPriority="high"
-                        />
+                                {catalog.map((product) => (
+                                    <li key={product.id}>
+                                        <a
+                                            href={`#${chapterId(product.id)}`}
+                                            aria-current={
+                                                active === chapterId(product.id)
+                                                    ? 'location'
+                                                    : undefined
+                                            }
+                                        >
+                                            {product.name[lang]}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
                     )}
-                    <div className="catalogue-cover-content container-page">
-                        <div className="catalogue-cover-copy">
-                            <span
-                                className="mb-5 block h-1 w-12 bg-brand-orange"
-                                aria-hidden="true"
-                            />
-                            <h1 className="catalogue-display">{title}</h1>
-                            {summary && (
-                                <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-hero-muted sm:text-lg">
-                                    {summary}
-                                </p>
+                </div>
+            </div>
+            <section
+                id={coverId}
+                data-catalogue-chapter
+                className="catalogue-cover"
+            >
+                {artwork && (
+                    <img
+                        className="catalogue-cover-image"
+                        src={artwork}
+                        alt=""
+                        fetchPriority="high"
+                    />
+                )}
+                <div className="catalogue-cover-content container-page">
+                    <div className="catalogue-cover-copy">
+                        <span
+                            className="mb-5 block h-1 w-12 bg-brand-orange"
+                            aria-hidden="true"
+                        />
+                        <h1 className="catalogue-display">
+                            {title ?? d.catalogues.title}
+                        </h1>
+                        {summary && (
+                            <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-hero-muted sm:text-lg">
+                                {summary}
+                            </p>
+                        )}
+                        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+                            {first && (
+                                <a
+                                    className="catalogue-primary"
+                                    href={`#${chapterId(first.id)}`}
+                                >
+                                    {d.catalogues.contents}
+                                    <ArrowDown
+                                        className="size-4"
+                                        aria-hidden="true"
+                                    />
+                                </a>
                             )}
-                            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
-                                {first && (
-                                    <a
-                                        className="catalogue-primary"
-                                        href={`#${chapterId(first.id)}`}
-                                    >
-                                        {d.catalogues.contents}
-                                        <ArrowDown
-                                            className="size-4"
-                                            aria-hidden="true"
-                                        />
-                                    </a>
-                                )}
-                                {pdf && (
-                                    <a
-                                        className="catalogue-text-link"
-                                        href={download}
-                                        download
-                                    >
-                                        <Download
-                                            className="size-4"
-                                            aria-hidden="true"
-                                        />
-                                        {d.resources.download}
-                                    </a>
-                                )}
-                            </div>
+                            {pdf && (
+                                <a
+                                    className="catalogue-text-link"
+                                    href={download}
+                                    download
+                                >
+                                    <Download
+                                        className="size-4"
+                                        aria-hidden="true"
+                                    />
+                                    {d.resources.download}
+                                </a>
+                            )}
+                            <LanguageSwitcher onCharcoal />
                         </div>
                     </div>
-                </section>
-                {catalog.map((product, index) => (
-                    <div key={product.id}>
-                        {index === 2 && (
-                            <CatalogueInterlude
-                                image={productArtwork[product.id]}
-                            />
-                        )}
-                        <CatalogueProduct
-                            product={product}
-                            previous={catalog[index - 1]}
-                            next={catalog[index + 1]}
+                </div>
+            </section>
+            {catalog.map((product, index) => (
+                <div key={product.id}>
+                    {index === 2 && (
+                        <CatalogueInterlude
+                            image={productArtwork[product.id]}
                         />
-                    </div>
-                ))}
-            </div>
-        </>
+                    )}
+                    <CatalogueProduct
+                        product={product}
+                        previous={catalog[index - 1]}
+                        next={catalog[index + 1]}
+                    />
+                </div>
+            ))}
+        </div>
     );
 }
 
