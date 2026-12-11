@@ -137,7 +137,7 @@ class PageEditorController extends Controller
             : (isset($definition['defaultItems']) ? ['items' => $definition['defaultItems']] : []);
 
         return $this->previewResponse($request, 'site/index', [
-            'page' => $page,
+            'page' => $page === 'navigation' ? 'home' : $page,
             'lang' => $lang,
             'cmsPreview' => [
                 'page' => $page,
@@ -192,10 +192,12 @@ class PageEditorController extends Controller
         $definition = config('cms.pages')[$page] ?? null;
         abort_if(! $definition, 404);
 
-        $definition['fields'] += [
-            'seoTitle' => ['SEO title'],
-            'seoDescription' => ['SEO description', 'long'],
-        ];
+        if ($page !== 'navigation') {
+            $definition['fields'] += [
+                'seoTitle' => ['SEO title'],
+                'seoDescription' => ['SEO description', 'long'],
+            ];
+        }
 
         return $definition;
     }
@@ -212,13 +214,14 @@ class PageEditorController extends Controller
     private function fieldRules(string $page, array $options, bool $publish): array
     {
         $rules = [
+            ...(in_array('menu-url', $options, true) ? ['exclude_unless:content.items.*.shared.destination,custom'] : []),
             $publish && in_array('required', $options, true) ? 'required' : 'nullable',
             'string',
             match (true) {
                 in_array('long', $options, true) => 'max:20000',
                 in_array('industries', $options, true) => 'max:3299',
                 in_array('slug', $options, true) => 'max:100',
-                in_array('url', $options, true) => 'max:2048',
+                in_array('url', $options, true), in_array('menu-url', $options, true) => 'max:2048',
                 default => 'max:200',
             },
         ];
@@ -229,6 +232,17 @@ class PageEditorController extends Controller
                 'phone' => 'regex:/^\+?[0-9][0-9 ()-]{5,29}$/D',
                 'digits' => 'regex:/^[1-9][0-9]{6,14}$/D',
                 'url' => 'url:https',
+                'menu-destination' => 'in:'.implode(',', config()->array('cms.navigation_destinations')),
+                'menu-custom' => $publish ? 'required_if:content.items.*.shared.destination,custom' : null,
+                'menu-url' => static function (string $attribute, mixed $value, Closure $fail): void {
+                    if (! is_string($value)
+                        || str_contains($value, '\\')
+                        || preg_match('/[\x00-\x20\x7f]/', $value)
+                        || (! preg_match('~^/(?!/)~', $value)
+                            && ! (str_starts_with($value, 'https://') && filter_var($value, FILTER_VALIDATE_URL)))) {
+                        $fail('Enter a site path beginning with / or an https:// URL.');
+                    }
+                },
                 'slug' => 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',
                 'industries' => 'regex:/^[a-zA-Z0-9_-]{1,64}(?:,[a-zA-Z0-9_-]{1,64}){0,49}$/D',
                 'image', 'pdf' => function (string $attribute, mixed $value, Closure $fail) use ($page, $option): void {

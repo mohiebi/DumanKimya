@@ -9,7 +9,7 @@ import {
     type Industry,
 } from '@/data/industries';
 import { productEntries } from '@/data/products';
-import { CONTACT, LANGS, type Lang, type PageKey } from '@/i18n/config';
+import { CONTACT, LANGS, PATHS, type Lang, type PageKey } from '@/i18n/config';
 import { DICT } from '@/i18n/dict';
 import {
     readField,
@@ -76,6 +76,7 @@ function EditorForm({
     industryContent,
 }: Props) {
     const saved: PageContent = revision ? JSON.parse(revision.content) : {};
+    const editingMenu = pageKey === 'navigation';
     const fields = Object.entries(definition.fields);
     const [activeUploads, setActiveUploads] = useState(0);
     const savedItems =
@@ -213,7 +214,9 @@ function EditorForm({
                             ? 'Published'
                             : revision
                               ? 'Draft'
-                              : 'Editing existing website copy'}
+                              : editingMenu
+                                ? 'Default menu'
+                                : 'Editing existing website copy'}
                     </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -249,20 +252,22 @@ function EditorForm({
                     save(false);
                 }}
             >
-                <div className="grid gap-4 md:grid-cols-2">
-                    {LANGS.map((lang) => (
-                        <fieldset
-                            key={lang}
-                            lang={lang}
-                            className="min-w-0 space-y-4 rounded-lg border p-4 sm:p-5"
-                        >
-                            <legend className="px-2 font-bold">
-                                {lang === 'en' ? 'English' : 'Türkçe'}
-                            </legend>
-                            {renderSection(lang, definition.fields)}
-                        </fieldset>
-                    ))}
-                </div>
+                {fields.length > 0 && (
+                    <div className="grid gap-4 md:grid-cols-2">
+                        {LANGS.map((lang) => (
+                            <fieldset
+                                key={lang}
+                                lang={lang}
+                                className="min-w-0 space-y-4 rounded-lg border p-4 sm:p-5"
+                            >
+                                <legend className="px-2 font-bold">
+                                    {lang === 'en' ? 'English' : 'Türkçe'}
+                                </legend>
+                                {renderSection(lang, definition.fields)}
+                            </fieldset>
+                        ))}
+                    </div>
+                )}
                 {definition.sharedFields && (
                     <fieldset className="grid gap-4 rounded-lg border p-4 sm:p-5 md:grid-cols-2">
                         <legend className="px-2 font-bold">
@@ -274,8 +279,18 @@ function EditorForm({
                 {definition.entries && form.data.content.items && (
                     <section className="space-y-4">
                         <h2 className="text-lg font-bold">
-                            {definition.entries.label} entries
+                            {editingMenu
+                                ? 'Menu links'
+                                : `${definition.entries.label} entries`}
                         </h2>
+                        {editingMenu && (
+                            <p className="text-sm text-muted-foreground">
+                                Links appear in this order in the public header.
+                                Choose a site page or enter a custom link for
+                                each language. Leave a site page’s label blank
+                                to use its usual name.
+                            </p>
+                        )}
                         {pageKey === 'articles' && (
                             <p className="text-sm text-muted-foreground">
                                 The first article is featured on the website.
@@ -292,6 +307,11 @@ function EditorForm({
                         {form.data.content.items.map((item, index, items) => {
                             const { label, fields, sharedFields } =
                                 definition.entries!;
+                            const localizedFields =
+                                editingMenu &&
+                                item.shared?.destination !== 'custom'
+                                    ? { label: fields.label }
+                                    : fields;
                             function entryFields(
                                 section: Lang | 'shared',
                                 fields: Fields,
@@ -317,6 +337,11 @@ function EditorForm({
                                     },
                                 );
                             }
+                            const shared = sharedFields && (
+                                <div className="grid gap-4 md:grid-cols-2">
+                                    {entryFields('shared', sharedFields)}
+                                </div>
+                            );
                             return (
                                 <fieldset
                                     key={item.id}
@@ -388,6 +413,7 @@ function EditorForm({
                                                 </Button>
                                             ))}
                                     </div>
+                                    {editingMenu && shared}
                                     <div className="grid gap-4 md:grid-cols-2">
                                         {LANGS.map((lang) => (
                                             <fieldset
@@ -400,18 +426,14 @@ function EditorForm({
                                                         ? 'English'
                                                         : 'Türkçe'}
                                                 </legend>
-                                                {entryFields(lang, fields)}
+                                                {entryFields(
+                                                    lang,
+                                                    localizedFields,
+                                                )}
                                             </fieldset>
                                         ))}
                                     </div>
-                                    {sharedFields && (
-                                        <div className="grid gap-4 md:grid-cols-2">
-                                            {entryFields(
-                                                'shared',
-                                                sharedFields,
-                                            )}
-                                        </div>
-                                    )}
+                                    {!editingMenu && shared}
                                 </fieldset>
                             );
                         })}
@@ -592,7 +614,22 @@ function EditorField({
             <span className="font-bold" lang="en">
                 {label}
             </span>
-            {options.includes('long') ? (
+            {options.includes('menu-destination') ? (
+                <select
+                    value={value}
+                    aria-invalid={Boolean(error)}
+                    onChange={(event) => onChange(event.target.value)}
+                    className="block min-h-9 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-ring"
+                >
+                    <option value="">Choose a destination</option>
+                    {(Object.keys(PATHS) as PageKey[]).map((page) => (
+                        <option key={page} value={page}>
+                            {DICT.en.nav[page]}
+                        </option>
+                    ))}
+                    <option value="custom">Custom link</option>
+                </select>
+            ) : options.includes('long') ? (
                 <textarea
                     {...attributes}
                     rows={options.includes('paragraphs') ? 8 : 3}

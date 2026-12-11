@@ -67,6 +67,7 @@ class HandleInertiaRequests extends Middleware
             : [];
 
         $pages['products']['items'] = $catalog->visible($pages['products']['items'] ?? $catalog->defaults());
+        $pages['navigation']['items'] ??= config()->array('cms.pages.navigation.defaultItems');
 
         return $pages;
     }

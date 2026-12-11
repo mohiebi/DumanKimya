@@ -13,8 +13,11 @@ $editorialEntries = [
     ],
 ];
 
+$defaultMenu = ['about', 'facility', 'industries', 'products', 'certificates', 'catalogues', 'articles', 'contact'];
+
 return [
     'public_product_ids' => ['liquid-caustic-soda', 'hydrogen-peroxide', 'citric-acid-monohydrate', 'calcium-chloride'],
+    'navigation_destinations' => ['home', ...$defaultMenu, 'privacy', 'custom'],
 
     'legacy_news_items' => [
         [
@@ -35,6 +38,26 @@ return [
     ],
 
     'pages' => [
+        'navigation' => [
+            'title' => 'Main menu',
+            'fields' => [],
+            'entries' => [
+                'label' => 'Menu link',
+                'fields' => [
+                    'label' => ['Menu label', 'menu-custom'],
+                    'url' => ['Custom link', 'menu-custom', 'menu-url'],
+                ],
+                'sharedFields' => [
+                    'destination' => ['Destination', 'menu-destination', 'required'],
+                ],
+            ],
+            'defaultItems' => array_map(static fn (string $page): array => [
+                'id' => $page,
+                'en' => ['label' => null],
+                'tr' => ['label' => null],
+                'shared' => ['destination' => $page],
+            ], $defaultMenu),
+        ],
         'home' => [
             'title' => 'Home page',
             'fields' => [

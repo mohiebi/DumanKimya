@@ -6,6 +6,7 @@ import {
     FileText,
     FlaskConical,
     Home,
+    ListTree,
     Mail,
     MessagesSquare,
     ShieldCheck,
@@ -24,51 +25,59 @@ export type CmsDestination = NavItem & {
 };
 type CmsPageLink = { key: string; title: string };
 
-const pageDetails: Record<PageKey, { icon: LucideIcon; description: string }> =
-    {
-        home: {
-            icon: Home,
-            description: 'Headline, hero photo, and homepage sections.',
-        },
-        products: {
-            icon: FlaskConical,
-            description: 'Catalog, specifications, and product documents.',
-        },
-        industries: {
-            icon: Factory,
-            description: 'Industry profiles and related products.',
-        },
-        certificates: {
-            icon: FileBadge,
-            description: 'Certificate listings, images, and PDFs.',
-        },
-        articles: {
-            icon: FileText,
-            description: 'Bilingual articles and company announcements.',
-        },
-        catalogues: {
-            icon: BookOpen,
-            description: 'Manage separate English and Turkish PDF downloads.',
-        },
-        about: {
-            icon: Building2,
-            description: 'Company information and facility photography.',
-        },
-        facility: {
-            icon: Factory,
-            description: 'Facility overview and photo tour copy.',
-        },
-        contact: {
-            icon: MessagesSquare,
-            description: 'Contact details and the quote form introduction.',
-        },
-        privacy: {
-            icon: ShieldCheck,
-            description: 'Privacy policy in English and Turkish.',
-        },
-    };
+type CmsPageKey = PageKey | 'navigation';
 
-const pageOrder: readonly string[] = ['home', ...NAV, 'privacy'];
+const pageDetails: Record<
+    CmsPageKey,
+    { icon: LucideIcon; description: string }
+> = {
+    navigation: {
+        icon: ListTree,
+        description: 'Add, remove, and reorder links in the public header.',
+    },
+    home: {
+        icon: Home,
+        description: 'Headline, hero photo, and homepage sections.',
+    },
+    products: {
+        icon: FlaskConical,
+        description: 'Catalog, specifications, and product documents.',
+    },
+    industries: {
+        icon: Factory,
+        description: 'Industry profiles and related products.',
+    },
+    certificates: {
+        icon: FileBadge,
+        description: 'Certificate listings, images, and PDFs.',
+    },
+    articles: {
+        icon: FileText,
+        description: 'Bilingual articles and company announcements.',
+    },
+    catalogues: {
+        icon: BookOpen,
+        description: 'Manage separate English and Turkish PDF downloads.',
+    },
+    about: {
+        icon: Building2,
+        description: 'Company information and facility photography.',
+    },
+    facility: {
+        icon: Factory,
+        description: 'Facility overview and photo tour copy.',
+    },
+    contact: {
+        icon: MessagesSquare,
+        description: 'Contact details and the quote form introduction.',
+    },
+    privacy: {
+        icon: ShieldCheck,
+        description: 'Privacy policy in English and Turkish.',
+    },
+};
+
+const pageOrder: readonly string[] = ['navigation', 'home', ...NAV, 'privacy'];
 
 export function cmsPages(navigation: CmsPageLink[]): CmsDestination[] {
     const listedPages = new Map(navigation.map((page) => [page.key, page]));
@@ -79,7 +88,7 @@ export function cmsPages(navigation: CmsPageLink[]): CmsDestination[] {
         if (!page) return [];
 
         const details = Object.hasOwn(pageDetails, key)
-            ? pageDetails[key as PageKey]
+            ? pageDetails[key as CmsPageKey]
             : { icon: FileText, description: 'Page content and SEO.' };
 
         return [{ ...details, title: page.title, href: edit(key) }];

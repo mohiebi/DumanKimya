@@ -22,6 +22,10 @@ class ImportCmsContent extends Command
         $copy = File::json(resource_path('js/i18n/site-copy.json'));
 
         foreach (config('cms.pages') as $page => $definition) {
+            if ($page === 'navigation') {
+                continue;
+            }
+
             $imported = Cache::lock("cms-page:{$page}", 30)->block(5, function () use ($catalog, $copy, $page, $definition): bool {
                 if (DB::table('cms_page_revisions')->where('page', $page)->exists()) {
                     return false;
