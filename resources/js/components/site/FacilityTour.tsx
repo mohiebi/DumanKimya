@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 const photoIndices = [0, 5, 2];
 
-export function FacilityTour() {
+export function FacilityTour({ fullWidth = false }: { fullWidth?: boolean }) {
     const { d, pages, preview } = useLang();
     const [active, setActive] = useState(0);
     const id = useId();
@@ -36,26 +36,55 @@ export function FacilityTour() {
 
     return (
         <section
-            className="bg-hero-bg site-section site-dark"
+            className={
+                fullWidth
+                    ? 'border-t bg-background'
+                    : 'bg-hero-bg site-section site-dark'
+            }
             aria-labelledby={id + '-title'}
         >
-            <div className="container-page">
-                <div className="mb-7 grid gap-5 lg:grid-cols-[1fr_21rem] lg:items-end lg:gap-9">
+            <div className={cn(!fullWidth && 'container-page')}>
+                <div
+                    className={cn(
+                        'grid gap-5 lg:grid-cols-[1fr_21rem] lg:items-end lg:gap-9',
+                        fullWidth
+                            ? 'container-page pt-14 pb-8 md:pt-20'
+                            : 'mb-7',
+                    )}
+                >
                     <div>
                         <p className="mb-4 site-kicker">{d.nav.facility}</p>
                         <h2 id={id + '-title'} className="site-heading">
                             {d.facility.tourTitle}
                         </h2>
                     </div>
-                    <p className="max-w-sm text-base leading-relaxed text-hero-muted">
+                    <p
+                        className={cn(
+                            'max-w-sm text-base leading-relaxed',
+                            fullWidth
+                                ? 'text-muted-foreground'
+                                : 'text-hero-muted',
+                        )}
+                    >
                         {d.facility.tourSub}
                     </p>
                 </div>
-                <div className="grid gap-2.5 lg:grid-cols-[minmax(0,2.65fr)_minmax(15rem,1fr)]">
+                <div
+                    className={cn(
+                        'grid',
+                        !fullWidth &&
+                            'gap-2.5 lg:grid-cols-[minmax(0,2.65fr)_minmax(15rem,1fr)]',
+                    )}
+                >
                     <div
                         role="tablist"
                         aria-label={d.facility.viewsLabel}
-                        className="grid grid-cols-3 divide-x border lg:col-start-2 lg:row-start-1 lg:grid-cols-1 lg:divide-x-0 lg:divide-y"
+                        className={cn(
+                            'grid grid-cols-3 divide-x',
+                            fullWidth
+                                ? 'container-page border-t'
+                                : 'border lg:col-start-2 lg:row-start-1 lg:grid-cols-1 lg:divide-x-0 lg:divide-y',
+                        )}
                     >
                         {d.facility.views.map((label, index) => (
                             <button
@@ -74,14 +103,29 @@ export function FacilityTour() {
                                     handleTabKey(event, index)
                                 }
                                 className={cn(
-                                    'relative flex min-h-12 cursor-pointer items-center justify-center gap-2 px-2 py-3 text-center text-xs font-bold hover:bg-brand-charcoal sm:text-sm lg:justify-between lg:px-5 lg:text-left lg:text-base',
+                                    'relative flex min-h-12 cursor-pointer items-center justify-center gap-2 px-2 py-3 text-center text-xs font-bold sm:text-sm',
+                                    fullWidth
+                                        ? 'hover:bg-surface-alt'
+                                        : 'hover:bg-brand-charcoal lg:justify-between lg:px-5 lg:text-left lg:text-base',
+                                    active === index && [
+                                        'after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-brand-orange',
+                                        fullWidth
+                                            ? 'bg-surface-alt'
+                                            : 'bg-brand-charcoal',
+                                    ],
                                     active === index &&
-                                        'bg-brand-charcoal after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-brand-orange lg:after:inset-y-0 lg:after:right-auto lg:after:h-auto lg:after:w-[3px]',
+                                        !fullWidth &&
+                                        'lg:after:inset-y-0 lg:after:right-auto lg:after:h-auto lg:after:w-[3px]',
                                 )}
                             >
                                 {label}
                                 <ArrowUpRight
-                                    className="hidden size-4 text-brand-amber lg:block"
+                                    className={cn(
+                                        'hidden size-4 lg:block',
+                                        fullWidth
+                                            ? 'text-brand-rust'
+                                            : 'text-brand-amber',
+                                    )}
                                     aria-hidden="true"
                                 />
                             </button>
@@ -92,7 +136,12 @@ export function FacilityTour() {
                         role="tabpanel"
                         aria-labelledby={id + '-tab-' + active}
                         tabIndex={0}
-                        className="relative isolate aspect-[4/3] overflow-hidden bg-brand-charcoal sm:aspect-video lg:col-start-1 lg:row-start-1 lg:aspect-[1.95]"
+                        className={cn(
+                            'relative isolate overflow-hidden bg-brand-charcoal',
+                            fullWidth
+                                ? 'min-h-[clamp(20rem,60svh,45rem)]'
+                                : 'aspect-[4/3] sm:aspect-video lg:col-start-1 lg:row-start-1 lg:aspect-[1.95]',
+                        )}
                     >
                         <img
                             key={photoIndex}
@@ -102,9 +151,17 @@ export function FacilityTour() {
                             decoding="async"
                             className="absolute inset-0 h-full w-full object-cover"
                         />
-                        <p className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent px-4 pt-12 pb-4 text-sm sm:px-6">
-                            {d.about.gallery[photoIndex]}
-                        </p>
+                        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent pt-12 pb-4 text-sm text-brand-white">
+                            <p
+                                className={
+                                    fullWidth
+                                        ? 'container-page'
+                                        : 'px-4 sm:px-6'
+                                }
+                            >
+                                {d.about.gallery[photoIndex]}
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>

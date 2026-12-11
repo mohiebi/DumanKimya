@@ -106,40 +106,52 @@
     color: var(--brand-white);
 }
 
-@utility company-hero-photo {
-    width: 81%;
-    height: 100%;
-    object-position: center 55%;
-    mask-image: linear-gradient(90deg, transparent, black 14%);
-
-    @media (max-width: 767px) {
-        width: 100%;
-        height: 69%;
-        object-position: 58% 64%;
-        mask-image: none;
-    }
+.photo-section {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: end;
+    overflow: clip;
+    background: var(--hero-bg);
 }
 
-@utility company-hero-overlay {
+.photo-section::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
     background:
         linear-gradient(
-            90deg,
-            #181818f5 0%,
-            #181818dc 23%,
-            #181818ae 39%,
-            #18181825 70%,
-            #18181817 100%
+            0deg,
+            color-mix(in srgb, var(--hero-bg) 96%, transparent),
+            transparent 76%
         ),
-        linear-gradient(0deg, #181818bd, transparent 38%);
+        linear-gradient(
+            90deg,
+            color-mix(in srgb, var(--hero-bg) 88%, transparent),
+            color-mix(in srgb, var(--hero-bg) 52%, transparent) 55%,
+            transparent 90%
+        );
+    content: '';
+}
 
-    @media (max-width: 767px) {
+.photo-section-image {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--photo-position, center);
+}
+
+@media (max-width: 47.999rem) {
+    .photo-section::after {
         background: linear-gradient(
-            180deg,
-            var(--hero-bg) 26%,
-            #2b2b2beb 42%,
-            #242424a8 59%,
-            #1e1e1e1f 81%,
-            #181818a3 100%
+            0deg,
+            var(--hero-bg) 5%,
+            color-mix(in srgb, var(--hero-bg) 88%, transparent) 39%,
+            color-mix(in srgb, var(--hero-bg) 40%, transparent) 78%,
+            transparent
         );
     }
 }

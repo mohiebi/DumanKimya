@@ -1,0 +1,101 @@
+.logo-reveal {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    min-height: var(--logo-reveal-height, clamp(16rem, 62svh, 42rem));
+    overflow: clip;
+    place-items: center;
+    padding: 2rem;
+    background: color-mix(in srgb, var(--brand-charcoal) 35%, black);
+}
+
+.logo-reveal-photo {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 63%;
+    opacity: 0.32;
+}
+
+.logo-reveal-mark {
+    position: relative;
+    width: min(100%, 50rem);
+}
+
+.logo-reveal-lockup {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.logo-reveal-mask {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .logo-reveal-mark {
+            animation: logo-reveal-wipe linear both;
+            animation-timeline: view();
+            animation-range: entry 18% cover 55%;
+        }
+
+        .logo-reveal-lockup {
+            position: relative;
+            animation: logo-reveal-lockup linear both;
+            animation-timeline: view();
+            animation-range: entry 42% cover 62%;
+        }
+
+        .logo-reveal-mask {
+            position: absolute;
+            inset: 0;
+            display: block;
+            mask: url('../brand/duman-lockup-on-charcoal.svg') center / contain
+                no-repeat;
+            animation: logo-reveal-mask linear both;
+            animation-timeline: view();
+            animation-range: entry 42% cover 62%;
+        }
+
+        .logo-reveal-mask img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 76% 74%;
+            filter: brightness(1.5);
+        }
+    }
+}
+
+@keyframes logo-reveal-wipe {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@keyframes logo-reveal-lockup {
+    0%,
+    42% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes logo-reveal-mask {
+    0%,
+    42% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}

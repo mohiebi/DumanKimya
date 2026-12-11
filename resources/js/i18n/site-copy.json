@@ -29,6 +29,7 @@
             "tagline": "Industrial chemical raw materials: supply, import and export."
         },
         "home": {
+            "sections": "On this page",
             "heroEyebrow": "Tekirdağ, Türkiye",
             "heroTitle": "Built for",
             "heroAccent": "industrial chemistry.",
@@ -331,6 +332,7 @@
             "tagline": "Endüstriyel kimyasal hammadde tedariki, ithalatı ve ihracatı."
         },
         "home": {
+            "sections": "Bu sayfada",
             "heroEyebrow": "Tekirdağ, Türkiye",
             "heroTitle": "Endüstriyel kimya",
             "heroAccent": "için kuruldu.",

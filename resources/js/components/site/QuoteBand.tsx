@@ -3,13 +3,20 @@ import { Button } from '@/components/site/ui/button';
 import { PATHS } from '@/i18n/config';
 import { DICT } from '@/i18n/dict';
 import { useLang } from '@/i18n/use-lang';
+import { cn } from '@/lib/utils';
 import { LocalLink } from './LocalLink';
 
-export function QuoteBand() {
+export function QuoteBand({
+    id,
+    className,
+}: {
+    id?: string;
+    className?: string;
+}) {
     const { lang, d } = useLang();
 
     return (
-        <section className="bg-hero-bg site-dark">
+        <section id={id} className={cn('bg-hero-bg site-dark', className)}>
             <div className="container-page flex flex-col gap-7 py-14 md:flex-row md:items-end md:justify-between md:py-18">
                 <div>
                     <p className="mb-4 site-kicker">{d.nav.contact}</p>

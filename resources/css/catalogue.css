@@ -158,43 +158,6 @@
     padding-block: 0.4rem 1rem;
 }
 
-.catalogue-interlude {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    min-height: clamp(16rem, 62svh, 42rem);
-    overflow: clip;
-    place-items: center;
-    padding: 2rem;
-    background: var(--catalogue-fold);
-}
-
-.catalogue-interlude > img {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 63%;
-    opacity: 0.32;
-}
-
-.catalogue-interlude-mark {
-    position: relative;
-    width: min(100%, 50rem);
-}
-
-.catalogue-lockup {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.catalogue-mask {
-    display: none;
-}
-
 @media (min-width: 48rem) {
     .catalogue-reader > div:nth-of-type(even) .catalogue-product-copy {
         justify-self: end;
@@ -247,38 +210,6 @@
             animation-timeline: view();
             animation-range: entry 0% cover 75%;
         }
-
-        .catalogue-interlude-mark {
-            animation: catalogue-uncover linear both;
-            animation-timeline: view();
-            animation-range: entry 18% cover 55%;
-        }
-
-        .catalogue-lockup {
-            position: relative;
-            animation: catalogue-lockup linear both;
-            animation-timeline: view();
-            animation-range: entry 42% cover 62%;
-        }
-
-        .catalogue-mask {
-            position: absolute;
-            inset: 0;
-            display: block;
-            mask: url('../brand/duman-lockup-on-charcoal.svg') center / contain
-                no-repeat;
-            animation: catalogue-mask linear both;
-            animation-timeline: view();
-            animation-range: entry 42% cover 62%;
-        }
-
-        .catalogue-mask img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: 76% 74%;
-            filter: brightness(1.5);
-        }
     }
 }
 
@@ -299,34 +230,5 @@
     }
     to {
         transform: scale(1);
-    }
-}
-
-@keyframes catalogue-uncover {
-    from {
-        clip-path: inset(0 100% 0 0);
-    }
-    to {
-        clip-path: inset(0);
-    }
-}
-
-@keyframes catalogue-lockup {
-    0%,
-    42% {
-        opacity: 0;
-    }
-    100% {
-        opacity: 1;
-    }
-}
-
-@keyframes catalogue-mask {
-    0%,
-    42% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0;
     }
 }

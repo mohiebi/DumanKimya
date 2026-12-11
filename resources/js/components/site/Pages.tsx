@@ -1,13 +1,17 @@
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import productionWide from '@/assets/facility/ergene-production-wide.webp';
+import liquidPhoto from '@/assets/products/liquid-caustic-soda.webp';
 import { aboutPhotos } from '@/data/facility';
 import { publishedIndustries } from '@/data/industries';
 import { productPath } from '@/data/products';
 import { PATHS, type Lang } from '@/i18n/config';
 import { DICT } from '@/i18n/dict';
 import { useLang } from '@/i18n/use-lang';
+import { cn } from '@/lib/utils';
 import { FacilityTour } from './FacilityTour';
 import { Hero } from './Hero';
 import { LocalLink } from './LocalLink';
+import { LogoReveal } from './LogoReveal';
 import { PageHeader } from './PageHeader';
 import { ProductList } from './ProductList';
 import { QuoteBand } from './QuoteBand';
@@ -42,11 +46,14 @@ function SectionHeading({
     );
 }
 
-function Operations() {
+function Operations({ id, className }: { id?: string; className?: string }) {
     const { d } = useLang();
 
     return (
-        <section className="border-y bg-surface-alt site-section">
+        <section
+            id={id}
+            className={cn('border-y bg-surface-alt site-section', className)}
+        >
             <div className="container-page">
                 <SectionHeading
                     title={d.corporate.operationsTitle}
@@ -74,56 +81,139 @@ function Operations() {
 
 export function HomePage({ lang }: { lang: Lang }) {
     const { d } = useLang();
+    const chapters = [
+        { id: 'company', label: d.nav.about },
+        { id: 'products', label: d.nav.products },
+        { id: 'operations', label: d.nav.industries },
+        { id: 'contact', label: d.nav.contact },
+    ];
 
     return (
-        <>
+        <div className="home-page">
             <Hero />
-            <section
-                aria-label={d.nav.industries}
-                className="border-b bg-surface-alt"
-            >
-                <div className="container-page grid divide-y md:grid-cols-3 md:divide-x md:divide-y-0">
-                    {d.corporate.capabilities.map(([title, detail]) => (
-                        <div
-                            key={title}
-                            className="grid grid-cols-[7.5rem_1fr] items-center gap-x-3 py-3.5 md:flex md:min-h-24 md:flex-col md:items-start md:justify-center md:px-6 md:first:pl-0"
-                        >
-                            <p className="text-sm font-bold md:text-base">
-                                {title}
-                            </p>
-                            <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground md:text-sm">
-                                {detail}
-                            </p>
-                        </div>
+            <LogoReveal
+                image={productionWide}
+                className="home-facility-reveal"
+            />
+            <nav aria-label={d.home.sections} className="bg-hero-bg site-dark">
+                <ul className="container-page grid grid-cols-2 sm:grid-cols-4">
+                    {chapters.map(({ id, label }) => (
+                        <li key={id} className="border-t border-brand-white/20">
+                            <a
+                                href={`#${id}`}
+                                className="flex min-h-14 items-center justify-between gap-2 px-2 text-sm font-bold text-hero-muted hover:text-brand-amber sm:px-5"
+                            >
+                                {label}
+                                <ArrowUpRight
+                                    className="size-4 shrink-0"
+                                    aria-hidden="true"
+                                />
+                            </a>
+                        </li>
                     ))}
-                </div>
-            </section>
+                </ul>
+            </nav>
             <section
                 id="company"
                 tabIndex={-1}
-                className="container-page grid gap-6 site-section lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-20"
+                aria-labelledby="home-company-title"
             >
-                <div>
-                    <p className="mb-4 site-kicker">{d.nav.about}</p>
-                    <h2 className="site-heading">{d.corporate.companyTitle}</h2>
+                <div className="container-page site-section">
+                    <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-20">
+                        <div className="border-l-4 border-brand-orange pl-5 sm:pl-8">
+                            <p className="mb-4 text-sm font-bold text-brand-rust">
+                                {d.nav.about}
+                            </p>
+                            <h2
+                                id="home-company-title"
+                                className="site-heading"
+                            >
+                                {d.corporate.companyTitle}
+                            </h2>
+                        </div>
+                        <div>
+                            <p className="max-w-xl text-lg leading-relaxed">
+                                {d.corporate.companyIntro}
+                            </p>
+                            <LocalLink
+                                to={PATHS.about[lang]}
+                                className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary hover:underline"
+                            >
+                                {d.corporate.explore}
+                                <ArrowUpRight
+                                    aria-hidden="true"
+                                    className="size-4"
+                                />
+                            </LocalLink>
+                        </div>
+                    </div>
+                    <dl className="mt-10 grid divide-y border-y md:grid-cols-3 md:divide-x md:divide-y-0">
+                        {d.corporate.capabilities.map(([title, detail]) => (
+                            <div
+                                key={title}
+                                className="py-4 md:min-h-24 md:px-6 md:py-6 md:first:pl-0"
+                            >
+                                <dt className="text-base font-bold md:text-lg">
+                                    {title}
+                                </dt>
+                                <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                                    {detail}
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
                 </div>
-                <div>
-                    <p className="max-w-xl text-lg leading-relaxed">
-                        {d.corporate.companyIntro}
-                    </p>
+                <FacilityTour fullWidth />
+            </section>
+            <section id="products" aria-labelledby="home-products-title">
+                <div className="home-product-spread photo-section site-dark">
+                    <img
+                        src={liquidPhoto}
+                        className="photo-section-image"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                    />
+                    <div className="container-page site-section">
+                        <span
+                            className="mb-5 block h-1 w-12 bg-brand-orange"
+                            aria-hidden="true"
+                        />
+                        <h2 id="home-products-title" className="site-heading">
+                            {d.home.productsTitle}
+                        </h2>
+                        <p className="mt-4 max-w-md text-hero-muted">
+                            {d.home.productsSub}
+                        </p>
+                        <LocalLink
+                            to={PATHS.catalogues[lang]}
+                            className="mt-5 inline-flex min-h-11 items-center gap-2 bg-brand-amber px-4 text-sm font-bold text-brand-charcoal hover:bg-brand-yellow"
+                        >
+                            {d.catalogues.title}
+                            <ArrowUpRight
+                                className="size-4"
+                                aria-hidden="true"
+                            />
+                        </LocalLink>
+                    </div>
+                </div>
+                <div className="container-page py-10 md:py-16">
+                    <ProductList expandable />
                     <LocalLink
-                        to={PATHS.about[lang]}
-                        className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary hover:underline"
+                        to={PATHS.products[lang]}
+                        className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary hover:underline"
                     >
-                        {d.corporate.explore}
-                        <ArrowUpRight aria-hidden="true" className="size-4" />
+                        {d.cta.browse}
+                        <ArrowUpRight className="size-4" aria-hidden="true" />
                     </LocalLink>
                 </div>
             </section>
-            <FacilityTour />
-            <Operations />
-            <section className="container-page flex flex-wrap items-center justify-between gap-4 border-b py-8">
-                <h2 className="text-xl font-bold tracking-tight">
+            <Operations
+                id="operations"
+                className="grid min-h-[33rem] content-center md:min-h-[clamp(36rem,68svh,54rem)]"
+            />
+            <section className="container-page flex min-h-56 flex-wrap content-center items-center justify-between gap-x-8 gap-y-4 border-b py-12 md:min-h-[clamp(19rem,34svh,29rem)]">
+                <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
                     {d.home.certTitle}
                 </h2>
                 <LocalLink
@@ -134,22 +224,11 @@ export function HomePage({ lang }: { lang: Lang }) {
                     <ArrowUpRight className="size-4" aria-hidden="true" />
                 </LocalLink>
             </section>
-            <section className="container-page site-section">
-                <SectionHeading
-                    title={d.home.productsTitle}
-                    sub={d.home.productsSub}
-                />
-                <ProductList expandable />
-                <LocalLink
-                    to={PATHS.products[lang]}
-                    className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary hover:underline"
-                >
-                    {d.cta.browse}
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
-                </LocalLink>
-            </section>
-            <QuoteBand />
-        </>
+            <QuoteBand
+                id="contact"
+                className="grid min-h-[28rem] content-center md:min-h-[clamp(34rem,63svh,50rem)]"
+            />
+        </div>
     );
 }
 

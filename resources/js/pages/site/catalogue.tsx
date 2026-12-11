@@ -4,6 +4,7 @@ import { CatalogueDownloads } from '@/components/site/CataloguesPage';
 import { LanguageSwitcher } from '@/components/site/LanguageSwitcher';
 import { LocalLink } from '@/components/site/LocalLink';
 import { Logo } from '@/components/site/Logo';
+import { LogoReveal } from '@/components/site/LogoReveal';
 import { productArtwork } from '@/data/product-artwork';
 import { productPath, type Product } from '@/data/products';
 import { PATHS } from '@/i18n/config';
@@ -11,7 +12,6 @@ import { SiteHead } from '@/i18n/seo';
 import { useLang, type PageEntry } from '@/i18n/use-lang';
 import { catalogueDownload as downloadEn } from '@/routes/site/en';
 import { catalogueDownload as downloadTr } from '@/routes/site/tr';
-import approvedLockup from '../../../brand/duman-lockup-on-charcoal.svg';
 
 const coverId = 'catalogue-cover';
 const chapterId = (id: string) => `catalogue-${id}`;
@@ -196,9 +196,7 @@ function CatalogueReader({ catalogue }: { catalogue: PageEntry }) {
             {catalog.map((product, index) => (
                 <div key={product.id}>
                     {index === 2 && (
-                        <CatalogueInterlude
-                            image={productArtwork[product.id]}
-                        />
+                        <LogoReveal image={productArtwork[product.id]} />
                     )}
                     <CatalogueProduct
                         product={product}
@@ -207,31 +205,6 @@ function CatalogueReader({ catalogue }: { catalogue: PageEntry }) {
                     />
                 </div>
             ))}
-        </div>
-    );
-}
-
-function CatalogueInterlude({ image }: { image?: string }) {
-    return (
-        <div className="catalogue-interlude" aria-hidden="true">
-            {image && (
-                <img src={image} alt="" loading="lazy" decoding="async" />
-            )}
-            <div className="catalogue-interlude-mark">
-                {image && (
-                    <span className="catalogue-mask">
-                        <img src={image} alt="" loading="lazy" />
-                    </span>
-                )}
-                <img
-                    className="catalogue-lockup"
-                    src={approvedLockup}
-                    width={1190}
-                    height={264}
-                    alt=""
-                    loading="lazy"
-                />
-            </div>
         </div>
     );
 }
