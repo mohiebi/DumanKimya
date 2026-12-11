@@ -1,5 +1,13 @@
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import {
+    ArrowDown,
+    ArrowUpRight,
+    Mail,
+    MapPin,
+    MessageCircle,
+    Phone,
+} from 'lucide-react';
 import productionWide from '@/assets/facility/ergene-production-wide.webp';
+import productionHall from '@/assets/facility/production-hall.jpg';
 import liquidPhoto from '@/assets/products/liquid-caustic-soda.webp';
 import { aboutPhotos } from '@/data/facility';
 import { publishedIndustries } from '@/data/industries';
@@ -8,6 +16,7 @@ import { PATHS, type Lang } from '@/i18n/config';
 import { DICT } from '@/i18n/dict';
 import { useLang } from '@/i18n/use-lang';
 import { cn } from '@/lib/utils';
+import { EditorialHero } from './EditorialHero';
 import { FacilityTour } from './FacilityTour';
 import { Hero } from './Hero';
 import { LocalLink } from './LocalLink';
@@ -32,7 +41,12 @@ function SectionHeading({
     sub?: string;
 }) {
     return (
-        <div className="mb-8 grid gap-4 md:mb-10 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-12">
+        <div
+            className={cn(
+                'mb-8 grid gap-4 md:mb-10',
+                sub && 'lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-12',
+            )}
+        >
             <div>
                 {label && <p className="mb-4 site-kicker">{label}</p>}
                 <h2 className="site-heading">{title}</h2>
@@ -46,7 +60,15 @@ function SectionHeading({
     );
 }
 
-function Operations({ id, className }: { id?: string; className?: string }) {
+function Operations({
+    id,
+    className,
+    editorial = false,
+}: {
+    id?: string;
+    className?: string;
+    editorial?: boolean;
+}) {
     const { d } = useLang();
 
     return (
@@ -54,21 +76,43 @@ function Operations({ id, className }: { id?: string; className?: string }) {
             id={id}
             className={cn('border-y bg-surface-alt site-section', className)}
         >
-            <div className="container-page">
+            <div
+                className={cn(
+                    'container-page',
+                    editorial &&
+                        'lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16',
+                )}
+            >
                 <SectionHeading
                     title={d.corporate.operationsTitle}
                     label={d.nav.industries}
                 />
-                <div className="grid border-t md:grid-cols-3 md:divide-x">
+                <div
+                    className={cn(
+                        'grid border-t',
+                        editorial
+                            ? 'divide-y border-b'
+                            : 'md:grid-cols-3 md:divide-x',
+                    )}
+                >
                     {d.corporate.operations.map(({ title, text }) => (
                         <article
                             key={title}
-                            className="border-b py-5 md:border-b-0 md:px-6 md:py-7 md:first:pl-0 lg:px-9"
+                            className={
+                                editorial
+                                    ? 'grid gap-2 py-6 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-6 md:py-8'
+                                    : 'border-b py-5 md:border-b-0 md:px-6 md:py-7 md:first:pl-0 lg:px-9'
+                            }
                         >
                             <h3 className="text-xl font-bold tracking-tight md:text-2xl">
                                 {title}
                             </h3>
-                            <p className="mt-2 max-w-sm leading-relaxed text-muted-foreground">
+                            <p
+                                className={cn(
+                                    'max-w-sm leading-relaxed text-muted-foreground',
+                                    !editorial && 'mt-2',
+                                )}
+                            >
                                 {text}
                             </p>
                         </article>
@@ -238,20 +282,64 @@ export function IndustriesPage({ lang }: { lang: Lang }) {
 
     return (
         <>
-            <PageHeader
+            <EditorialHero
+                image={productionHall}
                 title={
                     d.industries.title === DICT[lang].industries.title
                         ? d.nav.industries
                         : d.industries.title
                 }
-                sub={d.industries.sub}
-                crumbs={[home(lang), { label: d.nav.industries }]}
-            />
-            <Operations />
+                summary={d.industries.sub}
+                breadcrumbs={[home(lang), { label: d.nav.industries }]}
+            >
+                <a
+                    href={
+                        industries.length > 0
+                            ? '#industry-index'
+                            : '#operations-overview'
+                    }
+                    className="catalogue-primary"
+                >
+                    {industries.length > 0
+                        ? d.home.industriesTitle
+                        : d.corporate.operationsTitle}
+                    <ArrowDown className="size-4" aria-hidden="true" />
+                </a>
+            </EditorialHero>
+            <Operations id="operations-overview" editorial />
             {industries.length > 0 && (
-                <section className="container-page site-section">
-                    <SectionHeading title={d.home.industriesTitle} />
-                    <div className="divide-y border-y">
+                <section
+                    id="industry-index"
+                    className="container-page grid gap-8 site-section lg:grid-cols-[minmax(13rem,0.6fr)_minmax(0,1.4fr)] lg:gap-16"
+                    aria-labelledby="industry-index-title"
+                >
+                    <div className="lg:sticky lg:top-8 lg:self-start">
+                        <h2 id="industry-index-title" className="site-heading">
+                            {d.home.industriesTitle}
+                        </h2>
+                        <nav
+                            aria-labelledby="industry-index-title"
+                            className="mt-5"
+                        >
+                            <ul className="flex flex-wrap gap-x-4 gap-y-1 lg:block lg:divide-y lg:border-y">
+                                {industries.map(({ id, name }) => (
+                                    <li key={id}>
+                                        <a
+                                            href={`#${id}`}
+                                            className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-rust hover:underline lg:flex lg:justify-between"
+                                        >
+                                            {name[lang]}
+                                            <ArrowUpRight
+                                                className="size-4 shrink-0"
+                                                aria-hidden="true"
+                                            />
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                    </div>
+                    <div className="min-w-0 divide-y border-y">
                         {industries.map((industry) => {
                             const related = catalog.filter((product) =>
                                 product.industries.includes(industry.id),
@@ -262,10 +350,10 @@ export function IndustriesPage({ lang }: { lang: Lang }) {
                                     key={industry.id}
                                     id={industry.id}
                                     tabIndex={-1}
-                                    className="grid scroll-mt-6 items-start gap-4 py-6 md:grid-cols-[1.05fr_1fr] md:gap-8 md:py-9"
+                                    className="scroll-mt-6 py-7 first:border-t-2 first:border-t-brand-orange md:py-10"
                                 >
                                     <div>
-                                        <h3 className="text-xl font-bold tracking-tight md:text-2xl">
+                                        <h3 className="text-2xl font-black tracking-tight wrap-anywhere md:text-4xl">
                                             {industry.name[lang]}
                                         </h3>
                                         <p className="mt-2 max-w-lg leading-relaxed text-muted-foreground">
@@ -273,7 +361,7 @@ export function IndustriesPage({ lang }: { lang: Lang }) {
                                         </p>
                                     </div>
                                     {related.length > 0 && (
-                                        <div>
+                                        <div className="mt-5">
                                             <p className="text-sm font-bold text-muted-foreground">
                                                 {d.industries.productsUsed}
                                             </p>
