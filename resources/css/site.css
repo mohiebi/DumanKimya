@@ -156,40 +156,6 @@
     }
 }
 
-.catalog-hero,
-.product-hero {
-    padding-block: 1.5rem clamp(2.5rem, 6vw, 5.5rem);
-}
-
-.catalog-layout,
-.product-hero-grid {
-    display: grid;
-    gap: clamp(1.5rem, 4vw, 4rem);
-    margin-top: clamp(1.75rem, 4vw, 3.75rem);
-}
-
-.catalog-title,
-.product-title {
-    font-weight: 900;
-    line-height: 0.99;
-    letter-spacing: -0.068em;
-    overflow-wrap: anywhere;
-}
-
-.catalog-title {
-    font-size: clamp(3.75rem, 8.25vw, 7.75rem);
-}
-
-.catalog-title::before,
-.product-title::before {
-    display: block;
-    width: 2.5rem;
-    height: 0.25rem;
-    margin-bottom: 1.15rem;
-    background: var(--brand-orange);
-    content: '';
-}
-
 .catalog-selector {
     align-self: start;
     border-top: 1px solid var(--border);
@@ -289,7 +255,6 @@
     min-width: 0;
     min-height: clamp(23rem, 43vw, 38rem);
     overflow: hidden;
-    border-radius: var(--radius);
     background: var(--hero-bg);
 }
 
@@ -372,24 +337,8 @@
     color: var(--brand-amber);
 }
 
-.product-hero-grid {
-    align-items: center;
-}
-
-.product-title {
-    font-size: clamp(2.75rem, 6.1vw, 5.5rem);
-}
-
-.product-intro {
-    animation: product-rise 550ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.product-hero-grid .product-visual {
-    min-height: clamp(16rem, 34vw, 31rem);
-}
-
 .product-content :is(section[id], div[id]) {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 4rem;
 }
 
 .product-nav {
@@ -397,7 +346,7 @@
     z-index: 5;
     top: 0;
     border-block: 1px solid var(--border);
-    background: var(--brand-white);
+    background: var(--brand-charcoal);
 }
 
 .product-nav-link {
@@ -406,17 +355,22 @@
     align-items: center;
     padding-block: 0.4rem;
     border-bottom: 2px solid transparent;
-    color: var(--brand-charcoal);
+    color: var(--brand-white);
     font-size: 0.875rem;
     font-weight: 700;
+    white-space: nowrap;
     transition:
         border-color 220ms ease,
         color 220ms ease;
 }
 
-.product-nav-link:hover {
-    border-bottom-color: var(--brand-orange);
-    color: var(--brand-rust);
+.product-nav-link:is(:hover, :focus-visible) {
+    border-bottom-color: var(--brand-amber);
+    color: var(--brand-amber);
+}
+
+.product-nav-link:focus-visible {
+    outline-offset: -3px;
 }
 
 .product-section,
@@ -561,28 +515,6 @@
 }
 
 @media (min-width: 900px) {
-    .catalog-layout {
-        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-        grid-template-rows: auto 1fr;
-        row-gap: 1.5rem;
-    }
-
-    .catalog-selector {
-        grid-area: 2 / 1;
-    }
-
-    .catalog-spotlight {
-        grid-area: 1 / 2 / span 2;
-    }
-
-    .catalog-spotlight .product-visual {
-        min-height: clamp(23rem, min(43vw, 100svh - 12rem), 38rem);
-    }
-
-    .product-hero-grid {
-        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    }
-
     .product-section-grid {
         grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
     }
@@ -593,14 +525,6 @@
 }
 
 @media (min-width: 900px) and (max-height: 720px) {
-    .catalog-layout {
-        margin-top: clamp(1.75rem, 4vh, 2.4rem);
-    }
-
-    .catalog-title {
-        font-size: clamp(3.75rem, min(8.25vw, 13.5vh), 7.75rem);
-    }
-
     .catalog-selector button {
         padding-block: 0.85rem;
     }
@@ -887,6 +811,10 @@ button.certificate-matte:focus-visible .certificate-expand {
     gap: 2rem;
     padding-block: 4rem 2rem;
 }
+.gallery-index,
+.dossier .sample {
+    min-width: 0;
+}
 .gallery-index nav {
     color: var(--hero-muted);
 }
@@ -911,6 +839,22 @@ button.certificate-matte:focus-visible .certificate-expand {
 }
 .gallery-index .catalog-selector button span + span {
     white-space: normal;
+}
+.dossier {
+    display: grid;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+}
+.dossier .sample img {
+    height: clamp(13rem, 35svh, 22rem);
+}
+.dossier :is(.product-section-grid, .product-technical-grid) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+}
+.dossier .product-section-title {
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
 }
 @media (min-width: 64rem) {
     .material-gallery {
@@ -945,6 +889,16 @@ button.certificate-matte:focus-visible .certificate-expand {
     .material-gallery .product-visual-caption {
         width: 100%;
         padding-bottom: clamp(3rem, 10vh, 8rem);
+    }
+    .dossier {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    }
+    .dossier .sample {
+        position: sticky;
+        top: 5rem;
+    }
+    .dossier .sample img {
+        height: min(55svh, 40rem);
     }
 }
 @media (max-width: 63.999rem) {
