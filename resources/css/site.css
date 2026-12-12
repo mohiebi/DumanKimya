@@ -908,6 +908,66 @@ button.certificate-matte:focus-visible .certificate-expand {
     border: clamp(6px, 1vw, 1rem) solid var(--surface-alt);
     margin-bottom: -3rem;
 }
+.tour-stage [role='tablist'] {
+    position: relative;
+    z-index: 1;
+}
+.tour-marker {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    width: 2.6rem;
+    flex: none;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-weight: 700;
+}
+.tour-stage [aria-selected='true'] .tour-marker {
+    background: var(--brand-rust);
+    color: var(--brand-white);
+    border-color: var(--brand-rust);
+}
+@media (min-width: 48rem) {
+    .tour-stage [role='tabpanel'],
+    .tour-stage [role='tablist'] {
+        grid-area: 1/1;
+    }
+    .tour-stage [role='tabpanel'] {
+        min-height: clamp(30rem, 75svh, 60rem);
+    }
+    .tour-stage [role='tablist'] {
+        align-self: center;
+        align-items: center;
+        border: 0;
+        pointer-events: none;
+    }
+    .tour-stage [role='tab'] {
+        pointer-events: auto;
+        justify-self: center;
+        background: var(--brand-white);
+        border: 0;
+        padding: 0.65rem 1rem;
+        box-shadow: 0 4px 24px #0003;
+    }
+    .tour-stage [role='tab']:first-child {
+        top: 5rem;
+    }
+    .tour-stage [role='tab']:nth-child(2) {
+        top: -6rem;
+    }
+    .tour-stage [role='tab']:hover .tour-marker {
+        outline: 2px solid var(--brand-orange);
+        outline-offset: 3px;
+    }
+}
+@media (max-width: 47.999rem) {
+    .tour-stage [role='tab'] {
+        flex-direction: column;
+        justify-content: start;
+        overflow-wrap: anywhere;
+    }
+}
+
 /* Operations */
 .operations-cover::after {
     background: linear-gradient(
@@ -957,6 +1017,9 @@ button.certificate-matte:focus-visible .certificate-expand {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    .tour-stage img {
+        animation: tour-in 550ms ease-out;
+    }
     @supports (animation-timeline: view()) {
         .process-stages {
             view-timeline-name: --process;
@@ -972,6 +1035,12 @@ button.certificate-matte:focus-visible .certificate-expand {
             animation-timeline: view();
             animation-range: entry 0% entry 75%;
         }
+    }
+}
+@keyframes tour-in {
+    from {
+        opacity: 0.5;
+        transform: scale(1.035);
     }
 }
 @keyframes trace-process {

@@ -583,12 +583,14 @@ export function FacilityPage({ lang }: { lang: Lang }) {
 
     return (
         <>
-            <PageHeader
-                title={d.facility.title}
-                sub={d.facility.sub}
-                crumbs={[home(lang), { label: d.nav.facility }]}
-            />
-            <FacilityTour />
+            <header className="container-page pt-9 pb-6">
+                <Breadcrumbs items={[home(lang), { label: d.nav.facility }]} />
+                <div className="mt-6 flex flex-wrap items-end justify-between gap-5">
+                    <h1 className="site-heading">{d.facility.title}</h1>
+                    <p className="max-w-lg">{d.facility.sub}</p>
+                </div>
+            </header>
+            <FacilityTour id="facility-tour" fullWidth />
             <FacilityGrounds />
             <QuoteBand />
         </>
@@ -604,23 +606,32 @@ function FacilityGrounds() {
             : d.about.galleryTitle;
 
     return (
-        <section className="container-page site-section">
-            <SectionHeading title={title} />
-            <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
-                {siteGrounds.map((index) => (
-                    <figure key={index}>
-                        <img
-                            src={photos.gallery[index]}
-                            alt={d.about.gallery[index]}
-                            className="aspect-square w-full object-cover"
-                            loading="lazy"
-                            decoding="async"
-                        />
-                        <figcaption className="mt-2 text-sm font-bold">
-                            {d.about.gallery[index]}
-                        </figcaption>
-                    </figure>
-                ))}
+        <section className="bg-surface-alt">
+            <div className="container-page site-section">
+                <SectionHeading title={title} />
+                <div className="grid gap-x-6 gap-y-9 md:grid-cols-5">
+                    {siteGrounds.map((index, position) => (
+                        <figure
+                            key={index}
+                            className={
+                                position === 0 || position === 3
+                                    ? 'md:col-span-3'
+                                    : 'md:col-span-2'
+                            }
+                        >
+                            <img
+                                src={photos.gallery[index]}
+                                alt={d.about.gallery[index]}
+                                className="aspect-[4/3] w-full object-cover md:aspect-auto md:h-[clamp(16rem,30vw,27rem)]"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                            <figcaption className="border-b py-3 text-sm font-bold">
+                                {d.about.gallery[index]}
+                            </figcaption>
+                        </figure>
+                    ))}
+                </div>
             </div>
         </section>
     );

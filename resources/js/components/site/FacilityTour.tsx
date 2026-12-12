@@ -6,7 +6,13 @@ import { cn } from '@/lib/utils';
 
 const photoIndices = [0, 5, 2];
 
-export function FacilityTour({ fullWidth = false }: { fullWidth?: boolean }) {
+export function FacilityTour({
+    id: sectionId,
+    fullWidth = false,
+}: {
+    id?: string;
+    fullWidth?: boolean;
+}) {
     const { d, pages, preview } = useLang();
     const [active, setActive] = useState(0);
     const id = useId();
@@ -36,6 +42,8 @@ export function FacilityTour({ fullWidth = false }: { fullWidth?: boolean }) {
 
     return (
         <section
+            id={sectionId}
+            tabIndex={sectionId ? -1 : undefined}
             className={
                 fullWidth
                     ? 'border-t bg-background'
@@ -43,13 +51,11 @@ export function FacilityTour({ fullWidth = false }: { fullWidth?: boolean }) {
             }
             aria-labelledby={id + '-title'}
         >
-            <div className={cn(!fullWidth && 'container-page')}>
+            <div className={cn(fullWidth ? 'flex flex-col' : 'container-page')}>
                 <div
                     className={cn(
                         'grid gap-5 lg:grid-cols-[1fr_21rem] lg:items-end lg:gap-9',
-                        fullWidth
-                            ? 'container-page pt-14 pb-8 md:pt-20'
-                            : 'mb-7',
+                        fullWidth ? 'order-last container-page py-10' : 'mb-7',
                     )}
                 >
                     <div>
@@ -72,6 +78,7 @@ export function FacilityTour({ fullWidth = false }: { fullWidth?: boolean }) {
                 <div
                     className={cn(
                         'grid',
+                        fullWidth && 'tour-stage',
                         !fullWidth &&
                             'gap-2.5 lg:grid-cols-[minmax(0,2.65fr)_minmax(15rem,1fr)]',
                     )}
@@ -118,6 +125,14 @@ export function FacilityTour({ fullWidth = false }: { fullWidth?: boolean }) {
                                         'lg:after:inset-y-0 lg:after:right-auto lg:after:h-auto lg:after:w-[3px]',
                                 )}
                             >
+                                {fullWidth && (
+                                    <span
+                                        aria-hidden="true"
+                                        className="tour-marker"
+                                    >
+                                        0{index + 1}
+                                    </span>
+                                )}
                                 {label}
                                 <ArrowUpRight
                                     className={cn(
@@ -147,9 +162,9 @@ export function FacilityTour({ fullWidth = false }: { fullWidth?: boolean }) {
                             key={photoIndex}
                             src={photos.gallery[photoIndex]}
                             alt={d.about.gallery[photoIndex]}
-                            loading="lazy"
+                            loading={fullWidth ? 'eager' : 'lazy'}
                             decoding="async"
-                            className="absolute inset-0 h-full w-full object-cover"
+                            className="tour-photo absolute inset-0 h-full w-full object-cover"
                         />
                         <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent pt-12 pb-4 text-sm text-brand-white">
                             <p
