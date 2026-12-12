@@ -35,7 +35,7 @@ export function Header() {
 
     return (
         <header
-            className="relative z-10 bg-brand-charcoal site-dark"
+            className="site-header relative z-10 bg-brand-charcoal site-dark"
             onKeyDown={(event) => {
                 if (event.key === 'Escape' && open) {
                     setOpen(false);
@@ -54,7 +54,7 @@ export function Header() {
                             !open && 'hidden',
                         )}
                     >
-                        <ul className="lg:flex lg:flex-wrap lg:items-center lg:justify-center lg:gap-x-5 lg:py-2 xl:gap-x-8">
+                        <ul className="grid sm:grid-cols-2 sm:gap-x-6 lg:flex lg:flex-wrap lg:items-center lg:justify-center lg:gap-x-5 lg:py-2 xl:gap-x-8">
                             {items.map(({ id, label, url, custom }) => {
                                 const current = !custom && pathname === url;
                                 const section =
@@ -62,7 +62,7 @@ export function Header() {
                                     url !== PATHS.home[lang] &&
                                     pathname.startsWith(url + '/');
                                 const className = cn(
-                                    'flex min-h-11 items-center py-2 text-sm font-bold wrap-anywhere hover:text-brand-amber',
+                                    'menu-link flex min-h-12 items-center py-2 text-base font-bold wrap-anywhere hover:text-brand-amber lg:min-h-11 lg:text-sm',
                                     (current || section) && 'text-brand-amber',
                                 );
 
