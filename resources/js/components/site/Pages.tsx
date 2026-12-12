@@ -22,7 +22,6 @@ import { FacilityTour } from './FacilityTour';
 import { Hero } from './Hero';
 import { LocalLink } from './LocalLink';
 import { LogoReveal } from './LogoReveal';
-import { PageHeader } from './PageHeader';
 import { ProductList } from './ProductList';
 import { QuoteBand } from './QuoteBand';
 import { QuoteForm } from './QuoteForm';
@@ -775,23 +774,39 @@ export function PrivacyPage({ lang }: { lang: Lang }) {
 
     return (
         <>
-            <PageHeader
-                title={d.privacy.title}
-                crumbs={[home(lang), { label: d.nav.privacy }]}
-            />
-            <section className="container-page site-section">
-                <div className="grid max-w-prose gap-5 border-t pt-7 text-lg leading-relaxed">
+            <section className="container-page grid items-start gap-10 site-section lg:grid-cols-[1fr_1.7fr]">
+                <header className="lg:sticky lg:top-10">
+                    <Breadcrumbs
+                        items={[home(lang), { label: d.nav.privacy }]}
+                    />
+                    <h1 className="my-8 text-4xl font-black tracking-tight md:text-5xl">
+                        {d.privacy.title}
+                    </h1>
+                    <nav
+                        className="flex flex-wrap gap-6 text-sm font-bold text-brand-rust underline"
+                        aria-label={d.privacy.title}
+                    >
+                        <a href="#policy">{d.nav.privacy}</a>
+                        <a href="#privacy-contact">{d.nav.contact}</a>
+                    </nav>
+                </header>
+                <div
+                    id="policy"
+                    className="grid max-w-[65ch] gap-5 border-l-2 border-brand-orange pl-5 text-lg leading-relaxed sm:pl-8"
+                >
                     {d.privacy.body
                         .filter((paragraph) => paragraph !== placeholder)
                         .map((paragraph, index) => (
                             <p key={index}>{paragraph}</p>
                         ))}
-                    <a
-                        href={contact.emailHref}
-                        className="w-fit text-sm font-bold text-primary underline underline-offset-4"
-                    >
-                        {contact.email}
-                    </a>
+                    <div id="privacy-contact" className="border-t pt-4">
+                        <a
+                            href={contact.emailHref}
+                            className="w-fit text-sm font-bold wrap-anywhere text-brand-rust underline underline-offset-4"
+                        >
+                            {contact.email}
+                        </a>
+                    </div>
                 </div>
             </section>
         </>
