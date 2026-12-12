@@ -74,7 +74,13 @@ function Operations({
     return (
         <section
             id={id}
-            className={cn('border-y bg-surface-alt site-section', className)}
+            className={cn(
+                'site-section',
+                editorial
+                    ? 'process bg-hero-bg site-dark'
+                    : 'border-y bg-surface-alt',
+                className,
+            )}
         >
             <div
                 className={cn(
@@ -91,11 +97,11 @@ function Operations({
                     className={cn(
                         'grid border-t',
                         editorial
-                            ? 'divide-y border-b'
+                            ? 'process-stages'
                             : 'md:grid-cols-3 md:divide-x',
                     )}
                 >
-                    {d.corporate.operations.map(({ title, text }) => (
+                    {d.corporate.operations.map(({ title, text }, index) => (
                         <article
                             key={title}
                             className={
@@ -104,6 +110,14 @@ function Operations({
                                     : 'border-b py-5 md:border-b-0 md:px-6 md:py-7 md:first:pl-0 lg:px-9'
                             }
                         >
+                            {editorial && (
+                                <span
+                                    className="stage-number"
+                                    aria-hidden="true"
+                                >
+                                    {String(index + 1).padStart(2, '0')}
+                                </span>
+                            )}
                             <h3 className="text-xl font-bold tracking-tight md:text-2xl">
                                 {title}
                             </h3>

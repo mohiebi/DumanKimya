@@ -886,14 +886,78 @@ button.certificate-matte:focus-visible .certificate-expand {
         max-width: 36vw;
     }
 }
+/* Operations */
+.operations-cover::after {
+    background: linear-gradient(
+        0deg,
+        var(--hero-bg),
+        color-mix(in srgb, var(--hero-bg) 68%, transparent) 65%,
+        transparent
+    );
+}
+.process-stages {
+    position: relative;
+    border: 0;
+    padding-left: 4rem;
+}
+.process-stages::before {
+    content: '';
+    position: absolute;
+    left: 1.45rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--brand-orange);
+    transform-origin: top;
+}
+.process-stages article {
+    position: relative;
+    align-content: center;
+    min-height: clamp(12rem, 32svh, 23rem);
+    border-bottom: 1px solid var(--border);
+}
+.process-stages p {
+    color: var(--hero-muted);
+}
+.stage-number {
+    position: absolute;
+    left: -4rem;
+    top: calc(50% - 1.5rem);
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    background: var(--hero-bg);
+    border: 2px solid var(--brand-orange);
+    border-radius: 50%;
+    font-weight: 700;
+    color: var(--brand-amber);
+}
+
 @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
+        .process-stages {
+            view-timeline-name: --process;
+        }
+        .process-stages::before {
+            animation: trace-process linear both;
+            animation-timeline: --process;
+            animation-range: entry 15% exit 75%;
+        }
         .company-collage img,
         .home-page .home-product-spread .photo-section-image {
             animation: photo-wipe linear both;
             animation-timeline: view();
             animation-range: entry 0% entry 75%;
         }
+    }
+}
+@keyframes trace-process {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
     }
 }
 @keyframes photo-wipe {

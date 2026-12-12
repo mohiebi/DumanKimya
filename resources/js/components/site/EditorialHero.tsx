@@ -15,7 +15,7 @@ export function EditorialHero({
     children?: ReactNode;
 }) {
     return (
-        <section className="photo-section site-dark">
+        <section className="operations-cover photo-section site-dark">
             <img
                 src={image}
                 alt=""
@@ -26,21 +26,21 @@ export function EditorialHero({
                 <div className="w-fit border border-brand-white/20 bg-hero-bg/90 px-3 py-2 [&_nav]:text-hero-muted [&_nav_a:hover]:text-brand-amber">
                     <Breadcrumbs items={breadcrumbs} />
                 </div>
-                <div className="mt-auto pt-12">
+                <div className="my-auto pt-12 text-center">
                     <span
-                        className="mb-5 block h-1 w-12 bg-brand-orange"
+                        className="mx-auto mb-5 block h-1 w-12 bg-brand-orange"
                         aria-hidden="true"
                     />
-                    <h1 className="max-w-4xl text-[clamp(2.85rem,7.7vw,7.5rem)] leading-[0.95] font-black tracking-[-0.045em] text-balance wrap-anywhere">
+                    <h1 className="mx-auto max-w-4xl text-[clamp(2.85rem,7.7vw,7.5rem)] leading-[0.95] font-black tracking-[-0.045em] text-balance wrap-anywhere">
                         {title}
                     </h1>
                     {summary && (
-                        <p className="mt-5 max-w-xl text-base leading-relaxed text-hero-muted sm:text-lg">
+                        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-hero-muted sm:text-lg">
                             {summary}
                         </p>
                     )}
                     {children && (
-                        <div className="mt-7 flex flex-wrap items-center gap-4">
+                        <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
                             {children}
                         </div>
                     )}
