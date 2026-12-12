@@ -139,15 +139,24 @@ export function HomePage({ lang }: { lang: Lang }) {
                 image={productionWide}
                 className="home-facility-reveal"
             />
-            <nav aria-label={d.home.sections} className="bg-hero-bg site-dark">
+            <nav
+                aria-label={d.home.sections}
+                className="home-chapters bg-hero-bg site-dark"
+            >
                 <ul className="container-page grid grid-cols-2 sm:grid-cols-4">
-                    {chapters.map(({ id, label }) => (
+                    {chapters.map(({ id, label }, index) => (
                         <li key={id} className="border-t border-brand-white/20">
                             <a
                                 href={`#${id}`}
                                 className="flex min-h-14 items-center justify-between gap-2 px-2 text-sm font-bold text-hero-muted hover:text-brand-amber sm:px-5"
                             >
-                                {label}
+                                <span
+                                    className="text-xs text-brand-amber"
+                                    aria-hidden="true"
+                                >
+                                    0{index + 1}
+                                </span>{' '}
+                                <span className="mr-auto">{label}</span>
                                 <ArrowUpRight
                                     className="size-4 shrink-0"
                                     aria-hidden="true"

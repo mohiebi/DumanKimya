@@ -67,8 +67,51 @@
     }
 }
 
+.home-chapters a {
+    position: relative;
+    min-height: clamp(5rem, 9vw, 9rem);
+    transition: background-color 240ms ease;
+}
+.home-chapters a::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--brand-orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms ease;
+}
+.home-chapters a:is(:hover, :focus-visible) {
+    background: var(--brand-charcoal);
+}
+.home-chapters a:is(:hover, :focus-visible)::before {
+    transform: scaleX(1);
+}
+@media (min-width: 64rem) {
+    .home-chapters a {
+        font-size: 1.15rem;
+    }
+    .home-chapters a span:first-child {
+        font-size: 1.75rem;
+        font-weight: 300;
+        margin-right: 0.65rem;
+    }
+}
 @media (prefers-reduced-motion: no-preference) {
-    html:has(.home-page) {
-        scroll-behavior: smooth;
+    @supports (animation-timeline: view()) {
+        .home-hero {
+            view-timeline-name: --opening;
+        }
+        .home-hero .photo-section-image {
+            animation: opening-zoom linear both;
+            animation-timeline: --opening;
+            animation-range: exit 0% exit 100%;
+        }
+    }
+}
+@keyframes opening-zoom {
+    to {
+        transform: scale(1.08);
     }
 }
