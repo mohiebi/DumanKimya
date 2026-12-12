@@ -1,3 +1,4 @@
+import { ArrowUp } from 'lucide-react';
 import { NAV, PATHS } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -8,23 +9,41 @@ export function Footer() {
     const { lang, d, contact } = useLang();
 
     return (
-        <footer className="bg-brand-charcoal site-dark">
+        <footer className="site-footer bg-brand-charcoal site-dark">
+            <div className="container-page">
+                <div className="flex items-center justify-between gap-6 border-b py-10 md:py-16">
+                    <div className="footer-lockup">
+                        <Logo onCharcoal />
+                    </div>
+                    <a
+                        href="#page-start"
+                        className="inline-flex min-h-12 shrink-0 items-center gap-3 text-sm font-bold hover:text-brand-amber"
+                    >
+                        <span className="sr-only sm:not-sr-only">
+                            {lang === 'tr' ? 'Başa dön' : 'Back to top'}
+                        </span>
+                        <ArrowUp
+                            aria-hidden="true"
+                            className="size-12 border p-3"
+                        />
+                    </a>
+                </div>
+            </div>
             <div className="container-page grid gap-10 py-12 md:grid-cols-[1.25fr_1fr_1fr] md:py-16">
                 <div>
-                    <Logo onCharcoal />
-                    <p className="mt-4 max-w-64 text-sm leading-relaxed text-hero-muted">
+                    <p className="max-w-sm text-2xl leading-tight font-light tracking-tight md:text-3xl">
                         {d.brand.tagline}
                     </p>
                     <LanguageSwitcher onCharcoal className="mt-4 -ml-2" />
                 </div>
                 <div>
                     <h2 className="mb-3 text-sm font-bold">{d.footer.pages}</h2>
-                    <ul className="grid gap-x-5 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
+                    <ul className="grid grid-cols-2 gap-x-5 md:grid-cols-1 xl:grid-cols-2">
                         {([...NAV, 'privacy'] as const).map((key) => (
                             <li key={key}>
                                 <LocalLink
                                     to={PATHS[key][lang]}
-                                    className="inline-flex min-h-10 items-center text-sm text-hero-muted hover:text-brand-amber"
+                                    className="inline-flex min-h-11 items-center text-sm text-hero-muted hover:text-brand-amber"
                                 >
                                     {d.nav[key]}
                                 </LocalLink>

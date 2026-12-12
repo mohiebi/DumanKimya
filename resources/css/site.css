@@ -799,6 +799,13 @@ button.certificate-matte:focus-visible .certificate-expand {
 .menu-link:is([aria-current], :hover, :focus-visible)::after {
     transform: scaleX(1);
 }
+.site-footer {
+    border-top: 4px solid var(--brand-orange);
+}
+
+.footer-lockup img {
+    width: clamp(10rem, 44vw, 35rem);
+}
 @media (max-width: 63.999rem) {
     .site-header img {
         max-width: 36vw;
