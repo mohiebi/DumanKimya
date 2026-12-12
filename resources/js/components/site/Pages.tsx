@@ -638,13 +638,19 @@ function FacilityGrounds() {
 }
 
 export function ContactPage({ lang }: { lang: Lang }) {
-    const { d, contact } = useLang();
+    const { d, contact, pages } = useLang();
+    const photos = aboutPhotos(pages.about, false);
+    const directions =
+        contact.mapUrl ||
+        (contact.address
+            ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(contact.address)}`
+            : undefined);
     const rows = [
         {
             Icon: MapPin,
             label: d.contact.address,
             value: contact.address,
-            href: undefined,
+            href: directions,
         },
         {
             Icon: Phone,
@@ -668,73 +674,96 @@ export function ContactPage({ lang }: { lang: Lang }) {
 
     return (
         <>
-            <PageHeader
-                title={d.contact.title}
-                sub={d.contact.sub}
-                crumbs={[home(lang), { label: d.nav.contact }]}
-            />
-            <div className="container-page grid items-start gap-9 site-section lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
-                <aside className="bg-hero-bg p-6 site-dark md:p-8">
-                    <p className="mb-4 site-kicker">{d.nav.contact}</p>
-                    <h2 className="mb-5 text-xl font-black tracking-tight">
-                        {contact.companyName}
-                    </h2>
-                    <ul className="divide-y border-y">
-                        {rows
-                            .filter(({ value }) => value)
-                            .map(({ Icon, label, value, href }) => (
-                                <li key={label} className="flex gap-3 py-4">
-                                    <Icon
-                                        className="mt-0.5 size-5 shrink-0 text-brand-amber"
-                                        aria-hidden="true"
-                                    />
-                                    <div className="min-w-0">
-                                        <p className="text-sm text-hero-muted">
-                                            {label}
-                                        </p>
-                                        {href ? (
-                                            <a
-                                                href={href}
-                                                className="font-bold break-all hover:text-brand-amber"
-                                            >
-                                                {value}
-                                            </a>
-                                        ) : (
-                                            <p className="font-bold">{value}</p>
-                                        )}
-                                    </div>
-                                </li>
-                            ))}
-                    </ul>
-                    {contact.mapUrl && (
-                        <a
-                            href={contact.mapUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-brand-amber underline underline-offset-4"
-                        >
-                            {d.contact.map.startsWith('[')
-                                ? d.contact.address
-                                : d.contact.map}
-                            <ArrowUpRight
-                                className="size-4"
-                                aria-hidden="true"
-                            />
-                        </a>
-                    )}
-                </aside>
+            <div className="container-page grid items-start gap-10 site-section lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+                <header className="min-w-0 lg:col-start-1">
+                    <Breadcrumbs
+                        items={[home(lang), { label: d.nav.contact }]}
+                    />
+                    <h1 className="mt-8 site-heading wrap-anywhere">
+                        {d.contact.title}
+                    </h1>
+                    <p className="mt-4 max-w-md text-lg">{d.contact.sub}</p>
+                    <a
+                        href="#contact-quote"
+                        className="catalogue-primary mt-6 lg:hidden"
+                    >
+                        {d.cta.quote}
+                        <ArrowDown className="size-4" aria-hidden="true" />
+                    </a>
+                </header>
                 <section
+                    id="contact-quote"
+                    tabIndex={-1}
                     aria-labelledby="form-title"
-                    className="border bg-surface-alt p-5 md:p-8"
+                    className="min-w-0 border-y border-t-4 border-t-brand-orange py-7 md:py-10 lg:col-start-2 lg:row-span-2 lg:row-start-1"
                 >
                     <h2
                         id="form-title"
-                        className="mb-6 text-2xl font-black tracking-tight md:text-3xl"
+                        className="mb-7 text-3xl font-black tracking-tight md:text-5xl"
                     >
                         {d.contact.formTitle}
                     </h2>
                     <QuoteForm />
                 </section>
+                <aside className="min-w-0 bg-surface-alt lg:col-start-1 lg:row-start-2">
+                    <img
+                        src={photos.gallery[2]}
+                        alt={d.about.gallery[2]}
+                        className="h-44 w-full object-cover"
+                    />
+                    <div className="p-6 md:p-8">
+                        <h2 className="mb-5 text-2xl font-black tracking-tight wrap-anywhere">
+                            {contact.companyName}
+                        </h2>
+                        <ul className="divide-y border-y">
+                            {rows
+                                .filter(({ value }) => value)
+                                .map(({ Icon, label, value, href }) => (
+                                    <li key={label} className="flex gap-3 py-4">
+                                        <Icon
+                                            className="mt-0.5 size-5 shrink-0 text-brand-rust"
+                                            aria-hidden="true"
+                                        />
+                                        <div className="min-w-0">
+                                            <p className="text-sm text-muted-foreground">
+                                                {label}
+                                            </p>
+                                            {href ? (
+                                                <a
+                                                    href={href}
+                                                    className="font-bold wrap-anywhere hover:text-brand-rust"
+                                                >
+                                                    {value}
+                                                </a>
+                                            ) : (
+                                                <p className="font-bold">
+                                                    {value}
+                                                </p>
+                                            )}
+                                        </div>
+                                    </li>
+                                ))}
+                        </ul>
+                        {directions && (
+                            <a
+                                href={directions}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-brand-rust underline underline-offset-4"
+                            >
+                                {d.contact.map.startsWith('[')
+                                    ? lang === 'tr'
+                                        ? 'Yol tarifi'
+                                        : 'Get directions'
+                                    : d.contact.map}
+                                <ArrowUpRight
+                                    className="size-4"
+                                    aria-hidden="true"
+                                />
+                            </a>
+                        )}
+                    </div>
+                </aside>
             </div>
         </>
     );
