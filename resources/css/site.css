@@ -881,11 +881,97 @@ button.certificate-matte:focus-visible .certificate-expand {
     }
 }
 
+/* Material gallery */
+.gallery-grid {
+    display: grid;
+    gap: 2rem;
+    padding-block: 4rem 2rem;
+}
+.gallery-index nav {
+    color: var(--hero-muted);
+}
+.gallery-index nav a:hover {
+    color: var(--brand-amber);
+}
+.gallery-index .catalog-selector li[data-active='true'] {
+    --selector-background: var(--brand-charcoal);
+}
+.gallery-index .catalog-selector button,
+.gallery-index .catalog-selector-link {
+    color: var(--brand-white);
+}
+.gallery-index
+    .catalog-selector
+    button:is(:hover, [aria-pressed='true'])
+    span:first-child {
+    color: var(--brand-amber);
+}
+.gallery-index .catalog-selector button {
+    overflow-wrap: anywhere;
+}
+.gallery-index .catalog-selector button span + span {
+    white-space: normal;
+}
+@media (min-width: 64rem) {
+    .material-gallery {
+        position: relative;
+        isolation: isolate;
+    }
+    .gallery-grid {
+        min-height: calc(100svh - 4.8125rem);
+        align-items: center;
+        grid-template-columns: 40% 1fr;
+    }
+
+    .material-gallery .product-visual {
+        position: static;
+        isolation: auto;
+        overflow: visible;
+        background: transparent;
+    }
+    .material-gallery .catalog-spotlight {
+        align-self: stretch;
+    }
+    .material-gallery .product-visual-media::after {
+        background:
+            linear-gradient(
+                90deg,
+                var(--hero-bg),
+                color-mix(in srgb, var(--hero-bg) 85%, transparent) 39%,
+                transparent 75%
+            ),
+            linear-gradient(0deg, var(--hero-bg), transparent 85%);
+    }
+    .material-gallery .product-visual-caption {
+        width: 100%;
+        padding-bottom: clamp(3rem, 10vh, 8rem);
+    }
+}
 @media (max-width: 63.999rem) {
     .site-header img {
         max-width: 36vw;
     }
+    .gallery-index .catalog-selector {
+        display: flex;
+        overflow: auto;
+        scroll-snap-type: x proximity;
+    }
+    .gallery-index .catalog-selector li {
+        flex: 0 0 min(78vw, 20rem);
+        scroll-snap-align: start;
+    }
+    .gallery-index .catalog-selector button {
+        grid-template-columns: 1fr;
+    }
+    .material-gallery .product-visual {
+        min-height: clamp(24rem, 54svh, 38rem);
+    }
+    .gallery-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
 }
+
 /* Company and facility */
 .company-collage {
     display: grid;

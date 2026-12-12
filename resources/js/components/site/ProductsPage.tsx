@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen } from 'lucide-react';
 import { useState } from 'react';
 import { productPath, type Product } from '@/data/products';
 import { PATHS, type Lang } from '@/i18n/config';
@@ -20,29 +20,32 @@ export function ProductsPage({ lang }: { lang: Lang }) {
 
     return (
         <>
-            <section className="catalog-hero container-page">
-                <Breadcrumbs
-                    items={[
-                        { label: d.nav.home, to: PATHS.home[lang] },
-                        { label: d.nav.products },
-                    ]}
-                />
-                <div className="catalog-layout">
-                    <div className="catalog-heading">
-                        <h1 className="catalog-title">{d.products.title}</h1>
-                        <p className="mt-4 max-w-sm text-base leading-relaxed text-muted-foreground md:text-lg">
+            <section
+                id="product-range"
+                className="material-gallery bg-hero-bg site-dark"
+            >
+                <div className="gallery-grid container-page">
+                    <div className="gallery-index">
+                        <Breadcrumbs
+                            items={[
+                                { label: d.nav.home, to: PATHS.home[lang] },
+                                { label: d.nav.products },
+                            ]}
+                        />
+                        <h1 className="mt-8 site-heading">
+                            {d.products.title}
+                        </h1>
+                        <p className="mt-3 max-w-md text-hero-muted">
                             {d.products.sub}
                         </p>
                         <LocalLink
                             to={PATHS.catalogues[lang]}
-                            className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary underline-offset-4 hover:underline"
+                            className="catalogue-text-link my-4"
                         >
-                            <Download className="size-4" aria-hidden="true" />
+                            <BookOpen className="size-4" aria-hidden="true" />
                             {d.catalogues.title}
                         </LocalLink>
-                    </div>
-                    {selected ? (
-                        <>
+                        {selected ? (
                             <ul
                                 className="catalog-selector"
                                 aria-label={d.nav.products}
@@ -80,43 +83,51 @@ export function ProductsPage({ lang }: { lang: Lang }) {
                                     );
                                 })}
                             </ul>
-                            <div
-                                id="catalog-spotlight"
-                                className="catalog-spotlight"
+                        ) : (
+                            <LocalLink
+                                to={PATHS.contact[lang]}
+                                className="block font-bold text-brand-amber underline"
                             >
-                                <ProductVisual
-                                    products={catalog}
-                                    selected={selected}
+                                {d.corporate.productsEmpty}
+                            </LocalLink>
+                        )}
+                    </div>
+                    {selected && (
+                        <div
+                            aria-live="polite"
+                            id="catalog-spotlight"
+                            className="catalog-spotlight"
+                        >
+                            <ProductVisual
+                                products={catalog}
+                                selected={selected}
+                            >
+                                <div
+                                    key={`summary-${selected.id}`}
+                                    className="catalog-spotlight-copy"
                                 >
-                                    <div
-                                        key={`summary-${selected.id}`}
-                                        className="catalog-spotlight-copy"
-                                    >
-                                        <p className="max-w-lg leading-relaxed text-hero-muted">
+                                    <div className="max-w-lg min-w-0">
+                                        <h2 className="text-xl font-black tracking-tight wrap-anywhere sm:text-2xl">
+                                            {selected.name[lang]}
+                                        </h2>
+                                        <p className="mt-2 leading-relaxed text-hero-muted">
                                             {selected.summary[lang]}
                                         </p>
-                                        <LocalLink
-                                            to={detailPath(selected)}
-                                            viewTransition
-                                            className="material-link"
-                                        >
-                                            {d.cta.viewProduct}
-                                            <ArrowRight
-                                                className="size-4"
-                                                aria-hidden="true"
-                                            />
-                                        </LocalLink>
                                     </div>
-                                </ProductVisual>
-                            </div>
-                        </>
-                    ) : (
-                        <LocalLink
-                            to={PATHS.contact[lang]}
-                            className="font-bold text-primary underline"
-                        >
-                            {d.corporate.productsEmpty}
-                        </LocalLink>
+                                    <LocalLink
+                                        to={detailPath(selected)}
+                                        viewTransition
+                                        className="material-link"
+                                    >
+                                        {d.cta.viewProduct}
+                                        <ArrowRight
+                                            className="size-4"
+                                            aria-hidden="true"
+                                        />
+                                    </LocalLink>
+                                </div>
+                            </ProductVisual>
+                        </div>
                     )}
                 </div>
             </section>
