@@ -15,25 +15,23 @@ export function ArticlesPage() {
 
     return (
         <>
-            <header className="border-b bg-surface-alt">
-                <div className="container-page pt-6 pb-10 md:pt-8 md:pb-12">
-                    <Breadcrumbs
-                        items={[
-                            { label: d.nav.home, to: PATHS.home[lang] },
-                            { label: d.nav.articles },
-                        ]}
-                    />
-                    <div className="mt-8 grid gap-5 md:mt-12 md:grid-cols-[1fr_21rem] md:items-end lg:grid-cols-[1fr_26rem]">
-                        <h1 className="border-l-4 border-brand-orange pl-4 text-5xl leading-[0.94] font-black tracking-[-0.06em] break-words sm:text-7xl lg:text-[5.5rem]">
-                            {d.articles.title}
-                        </h1>
-                        <p className="max-w-sm text-base leading-relaxed text-ink/80 md:pb-0.5 md:text-lg">
-                            {d.articles.sub}
-                        </p>
-                    </div>
+            <header className="container-page pt-10 pb-8">
+                <Breadcrumbs
+                    items={[
+                        { label: d.nav.home, to: PATHS.home[lang] },
+                        { label: d.nav.articles },
+                    ]}
+                />
+                <div className="mt-8 grid items-end gap-6 border-t-4 border-brand-orange pt-5 md:grid-cols-[1.4fr_1fr]">
+                    <h1 className="text-[clamp(3rem,10vw,10rem)] leading-none font-black tracking-[-0.06em] wrap-anywhere">
+                        {d.articles.title}
+                    </h1>
+                    <p className="max-w-md text-xl font-light md:pb-3">
+                        {d.articles.sub}
+                    </p>
                 </div>
             </header>
-            <div className="container-page pt-7 pb-16 md:pt-10 md:pb-24">
+            <div className="container-page pb-16 md:pb-24">
                 {lead ? (
                     <ArticleListing entry={lead} lead />
                 ) : (
@@ -48,11 +46,11 @@ export function ArticlesPage() {
                     >
                         <h2
                             id="more-articles"
-                            className="border-b border-ink pb-4 text-2xl font-black tracking-tight sm:text-3xl"
+                            className="border-b border-ink pb-5 site-heading"
                         >
                             {d.resources.moreArticles}
                         </h2>
-                        <ul>
+                        <ul className="journal-grid">
                             {articles.map((entry) => (
                                 <li key={entry.id}>
                                     <ArticleListing entry={entry} />
@@ -82,30 +80,30 @@ function ArticleListing({
     return (
         <article
             className={cn(
-                'group relative min-w-0 overflow-hidden',
+                'article-listing group relative min-w-0 overflow-hidden',
                 lead
-                    ? 'grid border-b-4 border-brand-orange bg-brand-charcoal site-dark'
-                    : 'grid gap-5 border-b py-6 sm:items-center sm:py-7',
-                image &&
-                    (lead
-                        ? 'md:grid-cols-[1.3fr_1fr]'
-                        : 'grid-cols-[5.5rem_minmax(0,1fr)] sm:grid-cols-[11rem_minmax(0,1fr)] md:gap-8'),
+                    ? 'grid border-b-4 border-brand-orange bg-hero-bg site-dark'
+                    : 'grid gap-5 border-b py-7 sm:items-center md:py-9',
+                lead &&
+                    image &&
+                    'photo-section min-h-[clamp(23rem,62svh,43rem)]',
+                !lead &&
+                    image &&
+                    'sm:grid-cols-[minmax(0,0.42fr)_minmax(0,1fr)] md:gap-10',
             )}
         >
             {image && (
                 <div
                     className={cn(
-                        'relative overflow-hidden bg-surface-alt',
                         lead
-                            ? 'aspect-[16/10] md:aspect-auto md:min-h-[23rem]'
-                            : 'aspect-[4/3]',
+                            ? 'photo-section-image'
+                            : 'relative aspect-[16/10] max-h-60 overflow-hidden bg-surface-alt',
                     )}
                 >
                     <img
                         src={image.src}
                         alt={image.alt}
-                        loading={lead ? undefined : 'lazy'}
-                        fetchPriority={lead ? 'high' : undefined}
+                        loading="lazy"
                         className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.025]"
                     />
                 </div>
@@ -113,15 +111,15 @@ function ArticleListing({
             <div
                 className={cn(
                     'flex min-w-0 flex-col items-start justify-center',
-                    lead && 'px-6 py-7 sm:px-9 sm:py-10 lg:px-11 lg:py-12',
+                    lead && 'px-6 py-8 sm:px-9 sm:py-12 lg:px-14 lg:py-16',
                 )}
             >
                 <Heading
                     className={cn(
                         'font-black tracking-tight break-words',
                         lead
-                            ? 'max-w-[19ch] text-3xl leading-[1.06] text-balance sm:text-4xl xl:text-5xl'
-                            : 'text-lg leading-tight sm:text-2xl',
+                            ? 'max-w-[20ch] text-4xl leading-[1.02] text-balance sm:text-5xl xl:text-6xl'
+                            : 'text-xl leading-tight sm:text-3xl',
                     )}
                 >
                     {title}
