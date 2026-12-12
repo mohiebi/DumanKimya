@@ -1056,7 +1056,23 @@ button.certificate-matte:focus-visible .certificate-expand {
     color: var(--brand-amber);
 }
 
+/* Archive and journal */
+.archive .certificate-card {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    border-top: 1px solid var(--border);
+    padding-block: 2rem;
+}
+.archive .certificate-caption h3 {
+    font-size: clamp(1.4rem, 2vw, 2rem);
+}
+.archive .certificate-matte {
+    height: clamp(17rem, 26vw, 25rem);
+}
 @media (prefers-reduced-motion: no-preference) {
+    .certificate-dialog[data-state='open'] {
+        animation: open-archive 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
     .tour-stage img {
         animation: tour-in 550ms ease-out;
     }
@@ -1075,6 +1091,11 @@ button.certificate-matte:focus-visible .certificate-expand {
             animation-timeline: view();
             animation-range: entry 0% entry 75%;
         }
+    }
+}
+@keyframes open-archive {
+    from {
+        transform: translateX(100%);
     }
 }
 @keyframes tour-in {

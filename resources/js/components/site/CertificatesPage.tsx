@@ -1,11 +1,9 @@
 import {
-    ArrowDown,
     ArrowDownToLine,
     ArrowUpRight,
     FileBadge,
     Maximize2,
 } from 'lucide-react';
-import storageHall from '@/assets/facility/storage-hall.jpg';
 import { Button } from '@/components/site/ui/button';
 import {
     Dialog,
@@ -16,7 +14,7 @@ import {
 import { publishedCertificates, type Certificate } from '@/data/certificates';
 import { PATHS, type Lang } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
-import { EditorialHero } from './EditorialHero';
+import { Breadcrumbs } from './Breadcrumbs';
 import { LocalLink } from './LocalLink';
 
 export function CertificatesPage({ lang }: { lang: Lang }) {
@@ -29,20 +27,26 @@ export function CertificatesPage({ lang }: { lang: Lang }) {
 
     return (
         <>
-            <EditorialHero
-                image={storageHall}
-                title={labels.title}
-                summary={labels.sub}
-                breadcrumbs={[
-                    { label: d.nav.home, to: PATHS.home[lang] },
-                    { label: d.nav.certificates },
-                ]}
-            >
-                <a className="catalogue-primary" href="#certificate-documents">
-                    {labels.documents}
-                    <ArrowDown className="size-4" aria-hidden="true" />
-                </a>
-            </EditorialHero>
+            <header className="container-page pt-10">
+                <Breadcrumbs
+                    items={[
+                        { label: d.nav.home, to: PATHS.home[lang] },
+                        { label: d.nav.certificates },
+                    ]}
+                />
+                <div className="mt-10 flex items-end justify-between gap-5 border-b-2 border-ink pb-6">
+                    <h1 className="min-w-0 site-heading wrap-anywhere">
+                        {labels.title}
+                    </h1>
+                    <span
+                        className="text-4xl font-light text-brand-rust md:text-7xl"
+                        aria-hidden="true"
+                    >
+                        {String(certificates.length).padStart(2, '0')}
+                    </span>
+                </div>
+                <p className="mt-5 max-w-xl text-lg">{labels.sub}</p>
+            </header>
             <section
                 id="certificate-documents"
                 aria-labelledby="certificate-documents-title"
@@ -55,7 +59,7 @@ export function CertificatesPage({ lang }: { lang: Lang }) {
                     {labels.documents}
                 </h2>
                 {certificates.length > 0 ? (
-                    <ul className="divide-y border-y">
+                    <ul className="archive grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
                         {certificates.map((certificate) => (
                             <CertificateCard
                                 key={certificate.id}
@@ -141,7 +145,7 @@ function CertificateCard({
                         </button>
                     </DialogTrigger>
                     <DialogContent
-                        className="certificate-dialog max-h-[calc(100dvh-2rem)] overflow-auto bg-brand-white text-brand-charcoal sm:max-w-3xl"
+                        className="certificate-dialog top-0 right-0 left-auto h-dvh max-w-full translate-x-0 translate-y-0 content-start overflow-auto rounded-none bg-brand-white text-brand-charcoal sm:max-w-2xl"
                         closeLabel={labels.closeView}
                         aria-describedby={undefined}
                     >
