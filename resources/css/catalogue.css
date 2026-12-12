@@ -183,10 +183,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    html:has(.catalogue-reader) {
-        scroll-behavior: smooth;
-    }
-
     @supports (animation-timeline: view()) {
         .catalogue-page-turn {
             position: absolute;

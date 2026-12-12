@@ -799,6 +799,21 @@ button.certificate-matte:focus-visible .certificate-expand {
 .menu-link:is([aria-current], :hover, :focus-visible)::after {
     transform: scaleX(1);
 }
+
+.public-site
+    :is(
+        img.photo-section-image,
+        .tour-photo,
+        .article-listing img,
+        .product-visual-media img,
+        .home-facility-reveal .logo-reveal-photo,
+        .catalogue-cover-image,
+        .catalogue-product-image
+    ),
+.public-site #main figure > img.object-cover {
+    filter: saturate(0.9) contrast(1.045) sepia(0.055);
+}
+
 .site-footer {
     border-top: 4px solid var(--brand-orange);
 }
@@ -806,8 +821,104 @@ button.certificate-matte:focus-visible .certificate-expand {
 .footer-lockup img {
     width: clamp(10rem, 44vw, 35rem);
 }
+
+.public-site
+    :is(.menu-link, .site-footer a, .catalogue-primary, .catalogue-text-link) {
+    transition:
+        color 180ms ease,
+        background-color 180ms ease;
+}
+
+.public-site :is(.site-footer a, .catalogue-primary, .catalogue-text-link) svg {
+    transition: translate 220ms ease;
+}
+
+@media (hover: hover) {
+    .catalogue-primary:hover svg {
+        translate: 0 2px;
+    }
+
+    .site-footer a:hover svg,
+    .catalogue-text-link:hover svg {
+        translate: 0 -3px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.public-site) {
+        scroll-behavior: smooth;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 260ms;
+    }
+
+    @supports (animation-timeline: view()) {
+        .public-site
+            #main
+            :is(
+                figure,
+                .article-listing,
+                .certificate-card,
+                .home-product-spread
+            ) {
+            animation: site-enter linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 55%;
+        }
+    }
+}
+
+@keyframes site-enter {
+    from {
+        opacity: 0.65;
+        translate: 0 1.25rem;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
 @media (max-width: 63.999rem) {
     .site-header img {
         max-width: 36vw;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .company-collage img,
+        .home-page .home-product-spread .photo-section-image {
+            animation: photo-wipe linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 75%;
+        }
+    }
+}
+@keyframes photo-wipe {
+    from {
+        clip-path: polygon(
+            0 0,
+            40% 0,
+            40% 33%,
+            10% 33%,
+            10% 66%,
+            25% 66%,
+            25% 100%,
+            0 100%
+        );
+    }
+    to {
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            100% 33%,
+            100% 33%,
+            100% 66%,
+            100% 66%,
+            100% 100%,
+            0 100%
+        );
     }
 }
