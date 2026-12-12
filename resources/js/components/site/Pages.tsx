@@ -16,6 +16,7 @@ import { PATHS, type Lang } from '@/i18n/config';
 import { DICT } from '@/i18n/dict';
 import { useLang } from '@/i18n/use-lang';
 import { cn } from '@/lib/utils';
+import { Breadcrumbs } from './Breadcrumbs';
 import { EditorialHero } from './EditorialHero';
 import { FacilityTour } from './FacilityTour';
 import { Hero } from './Hero';
@@ -439,14 +440,49 @@ export function AboutPage({ lang }: { lang: Lang }) {
 
     return (
         <>
-            <PageHeader
-                title={d.about.title}
-                sub={d.about.sub}
-                crumbs={[home(lang), { label: d.nav.about }]}
-            />
-            <section className="container-page grid gap-8 site-section lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-16">
+            <header className="company-intro bg-surface-alt">
+                <div className="container-page pt-10">
+                    <Breadcrumbs items={[home(lang), { label: d.nav.about }]} />
+                    <div className="mt-10 grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]">
+                        <h1 className="text-[clamp(3rem,8vw,8rem)] leading-[0.94] font-black tracking-[-0.055em] wrap-anywhere">
+                            {d.about.title}
+                        </h1>
+                        <div>
+                            <p className="text-xl font-light md:text-2xl">
+                                {d.about.sub}
+                            </p>
+                            <a
+                                href="#company-information"
+                                className="mt-5 inline-flex items-center gap-3 font-bold text-brand-rust"
+                            >
+                                {d.about.factsTitle}
+                                <ArrowDown
+                                    className="size-4"
+                                    aria-hidden="true"
+                                />
+                            </a>
+                        </div>
+                    </div>
+                    <figure className="company-collage">
+                        <img
+                            src={photos.gallery[3]}
+                            alt={d.about.gallery[3]}
+                            className="object-cover"
+                            fetchPriority="high"
+                        />
+                        <img
+                            src={photos.gallery[6]}
+                            alt={d.about.gallery[6]}
+                            className="object-cover"
+                        />
+                    </figure>
+                </div>
+            </header>
+            <section className="container-page grid gap-10 site-section lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-20">
                 <div className="grid gap-5">
-                    <h2 className="site-heading">{d.corporate.companyTitle}</h2>
+                    <h2 className="border-l-4 border-brand-orange pl-5 site-heading">
+                        {d.corporate.companyTitle}
+                    </h2>
                     {d.about.body.map((paragraph, index) => (
                         <p
                             key={index}
@@ -471,7 +507,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
                                 <dt className="text-xs text-muted-foreground sm:text-sm">
                                     {label}
                                 </dt>
-                                <dd className="text-2xl font-black tracking-tight text-primary sm:text-3xl">
+                                <dd className="text-2xl font-black tracking-tight wrap-anywhere text-primary sm:text-3xl">
                                     {value}
                                 </dd>
                             </div>
@@ -482,7 +518,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
                     <img
                         src={photos.main}
                         alt={d.about.image}
-                        className="aspect-[4/5] w-full object-cover"
+                        className="aspect-[4/3] w-full border-b-4 border-brand-orange object-cover lg:aspect-[4/5]"
                         loading="lazy"
                         decoding="async"
                     />
@@ -491,7 +527,11 @@ export function AboutPage({ lang }: { lang: Lang }) {
                     </figcaption>
                 </figure>
             </section>
-            <section className="border-t bg-surface-alt site-section">
+            <section
+                id="company-information"
+                tabIndex={-1}
+                className="border-t bg-surface-alt site-section"
+            >
                 <div className="container-page grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
                     <h2 className="site-heading">{d.about.factsTitle}</h2>
                     <dl className="divide-y border-y">
