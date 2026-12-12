@@ -1094,6 +1094,20 @@ button.certificate-matte:focus-visible .certificate-expand {
         animation: tour-in 550ms ease-out;
     }
     @supports (animation-timeline: view()) {
+        .story {
+            view-timeline-name: --story;
+        }
+        .story-progress {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            height: 4px;
+            background: var(--brand-orange);
+            transform-origin: left;
+            animation: story-read linear both;
+            animation-timeline: --story;
+            animation-range: contain 0% contain 100%;
+        }
         .process-stages {
             view-timeline-name: --process;
         }
@@ -1119,6 +1133,14 @@ button.certificate-matte:focus-visible .certificate-expand {
     from {
         opacity: 0.5;
         transform: scale(1.035);
+    }
+}
+@keyframes story-read {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
     }
 }
 @keyframes trace-process {

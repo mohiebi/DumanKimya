@@ -32,47 +32,35 @@ export default function SiteResource({
                 description={summary ?? ''}
                 type="article"
             />
-            <article>
-                <header className="border-b bg-surface-alt">
-                    <div className="container-page pt-6 pb-10 md:pt-8 md:pb-14">
-                        <Breadcrumbs
-                            items={[
-                                { label: d.nav.home, to: PATHS.home[lang] },
-                                {
-                                    label: d.nav.articles,
-                                    to: PATHS.articles[lang],
-                                },
-                                { label: title ?? '' },
-                            ]}
-                        />
-                        <div className="mx-auto mt-8 max-w-4xl md:mt-12">
-                            <span
-                                aria-hidden="true"
-                                className="mb-5 block h-1 w-12 bg-brand-orange"
-                            />
-                            <h1 className="site-heading break-words">
-                                {title}
-                            </h1>
-                            {summary && (
-                                <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-ink/80 sm:text-xl">
-                                    {summary}
-                                </p>
-                            )}
-                        </div>
+            <article className="story">
+                <div className="story-progress" aria-hidden="true" />
+                <header className="container-page pt-10">
+                    <Breadcrumbs
+                        items={[
+                            { label: d.nav.home, to: PATHS.home[lang] },
+                            { label: d.nav.articles, to: PATHS.articles[lang] },
+                            { label: title ?? '' },
+                        ]}
+                    />
+                    <div className="mx-auto max-w-5xl py-10 md:py-20">
+                        <h1 className="site-heading wrap-anywhere">{title}</h1>
+                        <p className="mt-6 max-w-3xl text-xl font-light md:text-2xl">
+                            {summary}
+                        </p>
                     </div>
                 </header>
-                <div className="container-page pb-16 md:pb-24">
-                    {image && (
-                        <figure className="mx-auto mt-6 max-w-6xl border-b-4 border-brand-orange md:mt-9">
-                            <img
-                                src={image.src}
-                                alt={image.alt}
-                                fetchPriority="high"
-                                className="aspect-[16/10] w-full object-cover md:aspect-[2.4]"
-                            />
-                        </figure>
-                    )}
-                    <div className="mx-auto mt-9 max-w-[65ch] text-base text-ink sm:text-lg md:mt-14">
+                {image && (
+                    <figure>
+                        <img
+                            src={image.src}
+                            alt={image.alt}
+                            fetchPriority="high"
+                            className="h-[clamp(16rem,55svh,42rem)] w-full object-cover"
+                        />
+                    </figure>
+                )}
+                <div className="container-page site-section">
+                    <div className="mx-auto max-w-[65ch] border-l-2 border-brand-orange pl-5 text-base text-ink sm:pl-9 sm:text-lg">
                         {body && <ArticleBody body={body} />}
                         <div className="mt-10 border-t pt-4 md:mt-14">
                             <LocalLink
