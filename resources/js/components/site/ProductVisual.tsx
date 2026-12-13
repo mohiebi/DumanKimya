@@ -1,3 +1,4 @@
+import glassFlow from '@/assets/glass-flow.webp';
 import type { ReactNode } from 'react';
 import { productArtwork } from '@/data/product-artwork';
 import type { Product } from '@/data/products';
@@ -15,23 +16,21 @@ export function ProductVisual({
         <div className="product-visual site-dark">
             <div className="product-visual-media" aria-hidden="true">
                 {products.map((product) => {
-                    const source = productArtwork[product.id];
+                    const source = productArtwork[product.id] ?? glassFlow;
 
                     return (
-                        source && (
-                            <img
-                                key={product.id}
-                                src={source}
-                                alt=""
-                                width={1200}
-                                height={800}
-                                decoding="async"
-                                fetchPriority={
-                                    product === products[0] ? 'high' : 'low'
-                                }
-                                data-active={product.id === selected.id}
-                            />
-                        )
+                        <img
+                            key={product.id}
+                            src={source}
+                            alt=""
+                            width={1200}
+                            height={800}
+                            decoding="async"
+                            fetchPriority={
+                                product === products[0] ? 'high' : 'low'
+                            }
+                            data-active={product.id === selected.id}
+                        />
                     );
                 })}
             </div>

@@ -1,3 +1,5 @@
+import glassFlow from '@/assets/glass-flow.webp';
+import { productArtwork } from '@/data/product-artwork';
 import { ArrowRight, ArrowUpRight, BookOpen } from 'lucide-react';
 import { useState } from 'react';
 import { productPath, type Product } from '@/data/products';
@@ -107,6 +109,15 @@ export function ProductsPage({ lang }: { lang: Lang }) {
                                                         });
                                                 }}
                                             >
+                                                <img
+                                                    alt=""
+                                                    className="material-swatch"
+                                                    src={
+                                                        productArtwork[
+                                                            product.id
+                                                        ] ?? glassFlow
+                                                    }
+                                                />
                                                 <span>
                                                     {product.name[lang]}
                                                 </span>
@@ -166,7 +177,7 @@ export function ProductsPage({ lang }: { lang: Lang }) {
                                                 </span>
                                             )}
                                         </p>
-                                        <h2 className="text-xl font-black tracking-tight wrap-anywhere sm:text-2xl">
+                                        <h2 className="text-xl font-bold tracking-tight wrap-anywhere sm:text-2xl">
                                             {selected.name[lang]}
                                         </h2>
                                         <p className="mt-2 leading-relaxed text-hero-muted">
