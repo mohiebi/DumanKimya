@@ -1,9 +1,12 @@
 import {
     ArrowDownToLine,
+    ArrowLeft,
+    ArrowRight,
     ArrowUpRight,
     FileBadge,
     Maximize2,
 } from 'lucide-react';
+import { useId, useRef, useState } from 'react';
 import { Button } from '@/components/site/ui/button';
 import {
     Dialog,
@@ -91,6 +94,126 @@ export function CertificatesPage({ lang }: { lang: Lang }) {
                 )}
             </section>
         </>
+    );
+}
+
+export function CertificateCarousel() {
+    const { lang, d, pages, contact } = useLang();
+    const documents = publishedCertificates(pages.certificates, false);
+    const track = useRef<HTMLUListElement>(null);
+    const id = useId();
+    const [position, setPosition] = useState(0);
+    const total = documents.length;
+    const active = Math.min(position, total - 1);
+    const move = (step: number) => {
+        const list = track.current;
+        if (!list || total < 2) return;
+        const target = (active + step + total) % total;
+        list.scrollTo({
+            left: target * list.clientWidth,
+            behavior: Math.abs(target - active) > 1 ? 'instant' : 'auto',
+        });
+    };
+    return (
+        <section
+            className="home-quality container-page site-dark"
+            aria-labelledby={id + '-heading'}
+        >
+            <div className="quality-header">
+                <div>
+                    <p className="mb-4 site-kicker">{d.nav.certificates}</p>
+                    <h2 className="site-heading" id={id + '-heading'}>
+                        {d.home.certTitle}
+                    </h2>
+                </div>
+                {total > 1 && (
+                    <div className="quality-controls">
+                        <button
+                            type="button"
+                            aria-controls={id}
+                            aria-label={
+                                lang === 'tr'
+                                    ? 'Önceki sertifika'
+                                    : 'Previous certificate'
+                            }
+                            onClick={() => move(-1)}
+                        >
+                            <ArrowLeft aria-hidden="true" />
+                        </button>
+                        <span aria-live="polite" aria-atomic="true">
+                            {String(active + 1).padStart(2, '0')} /{' '}
+                            {String(total).padStart(2, '0')}
+                            <span className="sr-only">
+                                {' '}
+                                {documents[active].title[lang]}
+                            </span>
+                        </span>
+                        <button
+                            type="button"
+                            aria-controls={id}
+                            aria-label={
+                                lang === 'tr'
+                                    ? 'Sonraki sertifika'
+                                    : 'Next certificate'
+                            }
+                            onClick={() => move(1)}
+                        >
+                            <ArrowRight aria-hidden="true" />
+                        </button>
+                    </div>
+                )}
+            </div>
+            {total ? (
+                <ul
+                    id={id}
+                    className="quality-track"
+                    ref={track}
+                    aria-label={d.certificates.documents}
+                    tabIndex={0}
+                    onScroll={(event) => {
+                        const el = event.currentTarget;
+                        if (el.clientWidth)
+                            setPosition(
+                                Math.max(
+                                    0,
+                                    Math.round(el.scrollLeft / el.clientWidth),
+                                ),
+                            );
+                    }}
+                    onKeyDown={(event) => {
+                        if (
+                            event.key !== 'ArrowLeft' &&
+                            event.key !== 'ArrowRight'
+                        )
+                            return;
+                        event.preventDefault();
+                        track.current?.focus({ preventScroll: true });
+                        move(event.key === 'ArrowRight' ? 1 : -1);
+                    }}
+                >
+                    {documents.map((certificate) => (
+                        <CertificateCard
+                            key={certificate.id}
+                            certificate={certificate}
+                            lang={lang}
+                            labels={d.certificates}
+                            downloadLabel={d.cta.download}
+                            requestLabel={d.products.notAvailable}
+                            emailHref={contact.emailHref}
+                        />
+                    ))}
+                </ul>
+            ) : (
+                <p className="py-8">{d.corporate.certificatesEmpty}</p>
+            )}
+            <LocalLink
+                className="catalogue-text-link mt-5"
+                to={PATHS.certificates[lang]}
+            >
+                {d.home.certLink}
+                <ArrowUpRight aria-hidden="true" className="size-4" />
+            </LocalLink>
+        </section>
     );
 }
 

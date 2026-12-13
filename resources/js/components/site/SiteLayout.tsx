@@ -1,4 +1,3 @@
-import { usePage } from '@inertiajs/react';
 import { useEffect, type ReactNode } from 'react';
 import { useLang } from '@/i18n/use-lang';
 import { edit } from '@/routes/cms/pages';
@@ -8,7 +7,6 @@ import { WhatsAppButton } from './WhatsAppButton';
 import { CookieBanner } from './CookieBanner';
 
 export function SiteLayout({ children }: { children: ReactNode }) {
-    const { component } = usePage();
     const { d, lang, pathname, preview } = useLang();
 
     useEffect(() => {
@@ -40,7 +38,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                     </a>
                 </p>
             )}
-            {component !== 'site/catalogue' && <Header key={pathname} />}
+            <Header key={pathname} />
             <main id="main" tabIndex={-1} className="flex-1">
                 {children}
             </main>

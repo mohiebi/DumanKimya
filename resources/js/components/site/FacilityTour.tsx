@@ -9,9 +9,11 @@ const photoIndices = [0, 5, 2];
 export function FacilityTour({
     id: sectionId,
     fullWidth = false,
+    crossfade = false,
 }: {
     id?: string;
     fullWidth?: boolean;
+    crossfade?: boolean;
 }) {
     const { d, pages, preview } = useLang();
     const [active, setActive] = useState(0);
@@ -55,7 +57,11 @@ export function FacilityTour({
                 <div
                     className={cn(
                         'grid gap-5 lg:grid-cols-[1fr_21rem] lg:items-end lg:gap-9',
-                        fullWidth ? 'order-last container-page py-10' : 'mb-7',
+                        crossfade
+                            ? 'container-page pb-8'
+                            : fullWidth
+                              ? 'order-last container-page py-10'
+                              : 'mb-7',
                     )}
                 >
                     <div>
@@ -158,14 +164,27 @@ export function FacilityTour({
                                 : 'aspect-[4/3] sm:aspect-video lg:col-start-1 lg:row-start-1 lg:aspect-[1.95]',
                         )}
                     >
-                        <img
-                            key={photoIndex}
-                            src={photos.gallery[photoIndex]}
-                            alt={d.about.gallery[photoIndex]}
-                            loading={fullWidth ? 'eager' : 'lazy'}
-                            decoding="async"
-                            className="tour-photo absolute inset-0 h-full w-full object-cover"
-                        />
+                        {(crossfade ? photoIndices : [photoIndex]).map(
+                            (index) => (
+                                <img
+                                    key={index}
+                                    src={photos.gallery[index]}
+                                    alt={
+                                        index === photoIndex
+                                            ? d.about.gallery[index]
+                                            : ''
+                                    }
+                                    aria-hidden={index !== photoIndex}
+                                    loading={
+                                        fullWidth && !crossfade
+                                            ? 'eager'
+                                            : 'lazy'
+                                    }
+                                    decoding="async"
+                                    className="tour-photo absolute inset-0 h-full w-full object-cover"
+                                />
+                            ),
+                        )}
                         <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent pt-12 pb-4 text-sm text-brand-white">
                             <p
                                 className={

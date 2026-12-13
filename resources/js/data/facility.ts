@@ -1,9 +1,9 @@
-import productionHall from '@/assets/facility/production-hall.jpg';
+import productionHall from '@/assets/facility/hall-aisle.webp';
 import warehouseExterior from '@/assets/facility/warehouse-exterior.jpg';
-import warehouseLoading from '@/assets/facility/warehouse-loading.jpg';
+import warehouseLoading from '@/assets/facility/dispatch-bay.webp';
 import facilityEntrance from '@/assets/facility/facility-entrance.jpg';
 import officeFacade from '@/assets/facility/office-facade.jpg';
-import storageHall from '@/assets/facility/storage-hall.jpg';
+import storageHall from '@/assets/facility/ibc-stacks.webp';
 import siteYard from '@/assets/facility/site-yard.jpg';
 import type { PageContent } from '@/i18n/use-lang';
 import { preview } from '@/routes/cms/pages/media';
@@ -25,10 +25,11 @@ export const ABOUT_PHOTO = officeFacade;
 export function heroPhoto(
     content: PageContent | undefined,
     draft: boolean,
+    fallback = HERO_PHOTO,
 ): string {
     const asset = content?.shared?.heroImage;
     const url = draft ? preview.url : show.url;
-    return asset ? url(['home', asset]) : HERO_PHOTO;
+    return asset ? url(['home', asset]) : fallback;
 }
 
 export function aboutPhotos(content: PageContent | undefined, draft: boolean) {

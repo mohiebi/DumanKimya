@@ -48,6 +48,26 @@ export function ProductsPage({ lang }: { lang: Lang }) {
                         {selected ? (
                             <ul
                                 className="catalog-selector"
+                                onScrollEnd={(event) => {
+                                    const list = event.currentTarget;
+                                    if (list.scrollWidth <= list.clientWidth)
+                                        return;
+                                    const center =
+                                        list.getBoundingClientRect().left +
+                                        list.clientWidth / 2;
+                                    const index = Array.from(
+                                        list.children,
+                                    ).findIndex((child) => {
+                                        const bounds =
+                                            child.getBoundingClientRect();
+                                        return (
+                                            bounds.left <= center &&
+                                            center <= bounds.right
+                                        );
+                                    });
+                                    if (catalog[index])
+                                        setSelectedId(catalog[index].id);
+                                }}
                                 aria-label={d.nav.products}
                             >
                                 {catalog.map((product) => {
@@ -62,9 +82,30 @@ export function ProductsPage({ lang }: { lang: Lang }) {
                                                 type="button"
                                                 aria-controls="catalog-spotlight"
                                                 aria-pressed={active}
-                                                onClick={() =>
-                                                    setSelectedId(product.id)
-                                                }
+                                                onClick={(event) => {
+                                                    setSelectedId(product.id);
+                                                    const row =
+                                                        event.currentTarget
+                                                            .parentElement;
+                                                    const list =
+                                                        row?.parentElement;
+                                                    if (
+                                                        row &&
+                                                        list &&
+                                                        list.scrollWidth >
+                                                            list.clientWidth
+                                                    )
+                                                        list.scrollBy({
+                                                            left:
+                                                                row.getBoundingClientRect()
+                                                                    .left -
+                                                                list.getBoundingClientRect()
+                                                                    .left +
+                                                                (row.clientWidth -
+                                                                    list.clientWidth) /
+                                                                    2,
+                                                        });
+                                                }}
                                             >
                                                 <span>
                                                     {product.name[lang]}
@@ -107,6 +148,24 @@ export function ProductsPage({ lang }: { lang: Lang }) {
                                     className="catalog-spotlight-copy"
                                 >
                                     <div className="max-w-lg min-w-0">
+                                        <p className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-brand-white/40 pt-4 text-xs font-bold tracking-widest">
+                                            <span className="text-brand-amber">
+                                                {String(
+                                                    catalog.indexOf(selected) +
+                                                        1,
+                                                ).padStart(2, '0')}{' '}
+                                                /{' '}
+                                                {String(
+                                                    catalog.length,
+                                                ).padStart(2, '0')}
+                                            </span>
+                                            {selected.specs.cas && (
+                                                <span>
+                                                    {d.products.cas}{' '}
+                                                    {selected.specs.cas}
+                                                </span>
+                                            )}
+                                        </p>
                                         <h2 className="text-xl font-black tracking-tight wrap-anywhere sm:text-2xl">
                                             {selected.name[lang]}
                                         </h2>

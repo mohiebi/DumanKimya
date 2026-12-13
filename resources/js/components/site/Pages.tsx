@@ -7,7 +7,11 @@ import {
     Phone,
 } from 'lucide-react';
 import productionWide from '@/assets/facility/ergene-production-wide.webp';
-import productionHall from '@/assets/facility/production-hall.jpg';
+import ibcStacks from '@/assets/facility/ibc-stacks.webp';
+import officeEntry from '@/assets/facility/office-entry.webp';
+import officeWide from '@/assets/facility/office-wide.webp';
+import officePortrait from '@/assets/facility/office-portrait.webp';
+import glassFlow from '@/assets/glass-flow.webp';
 import liquidPhoto from '@/assets/products/liquid-caustic-soda.webp';
 import { aboutPhotos } from '@/data/facility';
 import { publishedIndustries } from '@/data/industries';
@@ -17,6 +21,7 @@ import { DICT } from '@/i18n/dict';
 import { useLang } from '@/i18n/use-lang';
 import { cn } from '@/lib/utils';
 import { Breadcrumbs } from './Breadcrumbs';
+import { CertificateCarousel } from './CertificatesPage';
 import { EditorialHero } from './EditorialHero';
 import { FacilityTour } from './FacilityTour';
 import { Hero } from './Hero';
@@ -62,31 +67,36 @@ function SectionHeading({
 
 function Operations({
     id,
-    className,
     editorial = false,
 }: {
-    id?: string;
-    className?: string;
+    id: string;
     editorial?: boolean;
 }) {
-    const { d } = useLang();
-
+    const { d, lang } = useLang();
     return (
         <section
             id={id}
+            tabIndex={-1}
             className={cn(
-                'site-section',
-                editorial
-                    ? 'process bg-hero-bg site-dark'
-                    : 'border-y bg-surface-alt',
-                className,
+                'site-section site-dark',
+                editorial ? 'process bg-hero-bg' : 'home-work home-glass',
             )}
         >
+            {!editorial && (
+                <img
+                    className="glass-art"
+                    src={glassFlow}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                />
+            )}
             <div
                 className={cn(
                     'container-page',
-                    editorial &&
-                        'lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16',
+                    editorial
+                        ? 'lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16'
+                        : 'home-work-body',
                 )}
             >
                 <SectionHeading
@@ -94,12 +104,11 @@ function Operations({
                     label={d.nav.industries}
                 />
                 <div
-                    className={cn(
-                        'grid border-t',
+                    className={
                         editorial
-                            ? 'process-stages'
-                            : 'md:grid-cols-3 md:divide-x',
-                    )}
+                            ? 'process-stages grid border-t'
+                            : 'service-index'
+                    }
                 >
                     {d.corporate.operations.map(({ title, text }, index) => (
                         <article
@@ -107,31 +116,39 @@ function Operations({
                             className={
                                 editorial
                                     ? 'grid gap-2 py-6 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-6 md:py-8'
-                                    : 'border-b py-5 md:border-b-0 md:px-6 md:py-7 md:first:pl-0 lg:px-9'
+                                    : undefined
                             }
                         >
-                            {editorial && (
-                                <span
-                                    className="stage-number"
-                                    aria-hidden="true"
-                                >
-                                    {String(index + 1).padStart(2, '0')}
-                                </span>
-                            )}
-                            <h3 className="text-xl font-bold tracking-tight md:text-2xl">
-                                {title}
-                            </h3>
-                            <p
-                                className={cn(
-                                    'max-w-sm leading-relaxed text-muted-foreground',
-                                    !editorial && 'mt-2',
-                                )}
+                            <span
+                                className={
+                                    editorial
+                                        ? 'stage-number'
+                                        : 'service-number'
+                                }
+                                aria-hidden="true"
                             >
-                                {text}
-                            </p>
+                                {String(index + 1).padStart(2, '0')}
+                            </span>
+                            <div className={editorial ? 'contents' : undefined}>
+                                <h3 className="text-xl font-bold tracking-tight md:text-2xl">
+                                    {title}
+                                </h3>
+                                <p className="max-w-sm leading-relaxed text-hero-muted">
+                                    {text}
+                                </p>
+                            </div>
                         </article>
                     ))}
                 </div>
+                {!editorial && (
+                    <LocalLink
+                        className="catalogue-text-link mt-6"
+                        to={PATHS.industries[lang]}
+                    >
+                        {d.corporate.explore}
+                        <ArrowUpRight className="size-4" aria-hidden="true" />
+                    </LocalLink>
+                )}
             </div>
         </section>
     );
@@ -182,6 +199,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </nav>
             <section
                 id="company"
+                className="home-company site-dark"
                 tabIndex={-1}
                 aria-labelledby="home-company-title"
             >
@@ -230,71 +248,68 @@ export function HomePage({ lang }: { lang: Lang }) {
                         ))}
                     </dl>
                 </div>
-                <FacilityTour fullWidth />
+                <FacilityTour fullWidth crossfade />
             </section>
-            <section id="products" aria-labelledby="home-products-title">
-                <div className="home-product-spread photo-section site-dark">
-                    <img
-                        src={liquidPhoto}
-                        className="photo-section-image"
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                    />
-                    <div className="container-page site-section">
-                        <span
-                            className="mb-5 block h-1 w-12 bg-brand-orange"
-                            aria-hidden="true"
-                        />
+            <section
+                id="products"
+                tabIndex={-1}
+                className="home-materials home-glass site-dark"
+                aria-labelledby="home-products-title"
+            >
+                <img
+                    src={liquidPhoto}
+                    className="glass-art"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                />
+                <div className="container-page site-section">
+                    <div className="material-index">
+                        <p className="mb-5 site-kicker">{d.nav.products}</p>
                         <h2 id="home-products-title" className="site-heading">
                             {d.home.productsTitle}
                         </h2>
-                        <p className="mt-4 max-w-md text-hero-muted">
+                        <p className="mt-4 mb-8 text-hero-muted">
                             {d.home.productsSub}
                         </p>
-                        <LocalLink
-                            to={PATHS.catalogues[lang]}
-                            className="mt-5 inline-flex min-h-11 items-center gap-2 bg-brand-amber px-4 text-sm font-bold text-brand-charcoal hover:bg-brand-yellow"
-                        >
-                            {d.catalogues.title}
-                            <ArrowUpRight
-                                className="size-4"
-                                aria-hidden="true"
-                            />
-                        </LocalLink>
+                        <ProductList expandable />
+                        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+                            <LocalLink
+                                to={PATHS.catalogues[lang]}
+                                className="catalogue-primary"
+                            >
+                                {d.catalogues.title}
+                                <ArrowUpRight
+                                    aria-hidden="true"
+                                    className="size-4"
+                                />
+                            </LocalLink>
+                            <LocalLink
+                                to={PATHS.products[lang]}
+                                className="catalogue-text-link"
+                            >
+                                {d.cta.browse}
+                                <ArrowUpRight
+                                    aria-hidden="true"
+                                    className="size-4"
+                                />
+                            </LocalLink>
+                        </div>
                     </div>
                 </div>
-                <div className="container-page py-10 md:py-16">
-                    <ProductList expandable />
-                    <LocalLink
-                        to={PATHS.products[lang]}
-                        className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary hover:underline"
-                    >
-                        {d.cta.browse}
-                        <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </LocalLink>
-                </div>
             </section>
-            <Operations
-                id="operations"
-                className="grid min-h-[33rem] content-center md:min-h-[clamp(36rem,68svh,54rem)]"
-            />
-            <section className="container-page flex min-h-56 flex-wrap content-center items-center justify-between gap-x-8 gap-y-4 border-b py-12 md:min-h-[clamp(19rem,34svh,29rem)]">
-                <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
-                    {d.home.certTitle}
-                </h2>
-                <LocalLink
-                    to={PATHS.certificates[lang]}
-                    className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary hover:underline"
-                >
-                    {d.home.certLink}
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
-                </LocalLink>
-            </section>
-            <QuoteBand
-                id="contact"
-                className="grid min-h-[28rem] content-center md:min-h-[clamp(34rem,63svh,50rem)]"
-            />
+            <Operations id="operations" />
+            <CertificateCarousel />
+            <div className="home-contact home-glass">
+                <img
+                    className="glass-art"
+                    src={glassFlow}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                />
+                <QuoteBand id="contact" />
+            </div>
         </div>
     );
 }
@@ -306,7 +321,7 @@ export function IndustriesPage({ lang }: { lang: Lang }) {
     return (
         <>
             <EditorialHero
-                image={productionHall}
+                image={ibcStacks}
                 title={
                     d.industries.title === DICT[lang].industries.title
                         ? d.nav.industries
@@ -420,6 +435,12 @@ export function IndustriesPage({ lang }: { lang: Lang }) {
     );
 }
 
+function officeDescription(lang: Lang) {
+    return lang === 'tr'
+        ? 'Ergene tesisindeki Duman Kimya ofisi'
+        : 'Duman Kimya office at the Ergene facility';
+}
+
 export function AboutPage({ lang }: { lang: Lang }) {
     const { d, pages, preview, contact } = useLang();
     const photos = aboutPhotos(pages.about, preview === 'about');
@@ -464,20 +485,38 @@ export function AboutPage({ lang }: { lang: Lang }) {
                     </div>
                     <figure className="company-collage">
                         <img
-                            src={photos.gallery[3]}
-                            alt={d.about.gallery[3]}
+                            src={
+                                pages.about?.shared?.gallery3
+                                    ? photos.gallery[3]
+                                    : officeWide
+                            }
+                            alt={
+                                pages.about?.shared?.gallery3
+                                    ? d.about.gallery[3]
+                                    : officeDescription(lang)
+                            }
                             className="object-cover"
                             fetchPriority="high"
                         />
                         <img
-                            src={photos.gallery[6]}
-                            alt={d.about.gallery[6]}
+                            src={
+                                pages.about?.shared?.gallery6
+                                    ? photos.gallery[6]
+                                    : officeEntry
+                            }
+                            alt={
+                                pages.about?.shared?.gallery6
+                                    ? d.about.gallery[6]
+                                    : lang === 'tr'
+                                      ? 'İdari bina girişi'
+                                      : 'Office entrance'
+                            }
                             className="object-cover"
                         />
                     </figure>
                 </div>
             </header>
-            <section className="container-page grid gap-10 site-section lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-20">
+            <section className="company-story container-page grid gap-10 site-section lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-20">
                 <div className="grid gap-5">
                     <h2 className="border-l-4 border-brand-orange pl-5 site-heading">
                         {d.corporate.companyTitle}
@@ -506,21 +545,29 @@ export function AboutPage({ lang }: { lang: Lang }) {
                                 <dt className="text-xs text-muted-foreground sm:text-sm">
                                     {label}
                                 </dt>
-                                <dd className="text-2xl font-black tracking-tight wrap-anywhere text-primary sm:text-3xl">
+                                <dd className="text-3xl font-light tracking-tight wrap-anywhere text-brand-rust sm:text-5xl">
                                     {value}
                                 </dd>
                             </div>
                         ))}
                     </dl>
                 </div>
-                <figure>
-                    <img
-                        src={photos.main}
-                        alt={d.about.image}
-                        className="aspect-[4/3] w-full border-b-4 border-brand-orange object-cover lg:aspect-[4/5]"
-                        loading="lazy"
-                        decoding="async"
-                    />
+                <figure className="story-photo">
+                    <div>
+                        <img
+                            src={photos.main}
+                            alt={d.about.image}
+                            className="aspect-[4/3] w-full border-b-4 border-brand-orange object-cover lg:aspect-[4/5]"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <img
+                            className="story-photo-detail"
+                            src={photos.gallery[3]}
+                            alt=""
+                            loading="lazy"
+                        />
+                    </div>
                     <figcaption className="mt-3 text-sm text-muted-foreground">
                         {d.about.image}
                     </figcaption>
@@ -678,7 +725,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
                     <Breadcrumbs
                         items={[home(lang), { label: d.nav.contact }]}
                     />
-                    <h1 className="mt-8 site-heading wrap-anywhere">
+                    <h1 className="contact-display mt-8 site-heading wrap-anywhere">
                         {d.contact.title}
                     </h1>
                     <p className="mt-4 max-w-md text-lg">{d.contact.sub}</p>
@@ -705,11 +752,27 @@ export function ContactPage({ lang }: { lang: Lang }) {
                     <QuoteForm />
                 </section>
                 <aside className="min-w-0 bg-surface-alt lg:col-start-1 lg:row-start-2">
-                    <img
-                        src={photos.gallery[2]}
-                        alt={d.about.gallery[2]}
-                        className="h-44 w-full object-cover"
-                    />
+                    <picture>
+                        {!pages.about?.shared?.gallery2 && (
+                            <source
+                                media="(max-width: 35.999rem)"
+                                srcSet={officePortrait}
+                            />
+                        )}
+                        <img
+                            src={
+                                pages.about?.shared?.gallery2
+                                    ? photos.gallery[2]
+                                    : officeWide
+                            }
+                            alt={
+                                pages.about?.shared?.gallery2
+                                    ? d.about.gallery[2]
+                                    : officeDescription(lang)
+                            }
+                            className="contact-photo h-64 w-full object-cover object-[center_60%] sm:aspect-video sm:h-auto"
+                        />
+                    </picture>
                     <div className="p-6 md:p-8">
                         <h2 className="mb-5 text-2xl font-black tracking-tight wrap-anywhere">
                             {contact.companyName}

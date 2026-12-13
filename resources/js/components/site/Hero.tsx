@@ -1,5 +1,7 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/site/ui/button';
+import factoryExterior from '@/assets/facility/factory-exterior.webp';
+import warehousePortrait from '@/assets/facility/warehouse-portrait.webp';
 import { heroPhoto } from '@/data/facility';
 import { PATHS } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
@@ -10,13 +12,28 @@ export function Hero() {
     const h = d.home;
 
     return (
-        <section className="home-hero photo-section site-dark">
-            <img
-                src={heroPhoto(pages.home, preview === 'home')}
-                alt={pages.home?.shared?.heroImage ? h.heroImage : ''}
-                fetchPriority="high"
-                className="photo-section-image"
-            />
+        <section
+            className="home-hero photo-section site-dark"
+            data-exterior={!pages.home?.shared?.heroImage}
+        >
+            <picture className="contents">
+                {!pages.home?.shared?.heroImage && (
+                    <source
+                        media="(max-width: 47.999rem)"
+                        srcSet={warehousePortrait}
+                    />
+                )}
+                <img
+                    src={heroPhoto(
+                        pages.home,
+                        preview === 'home',
+                        factoryExterior,
+                    )}
+                    alt={pages.home?.shared?.heroImage ? h.heroImage : ''}
+                    fetchPriority="high"
+                    className="photo-section-image"
+                />
+            </picture>
             <div className="home-hero-content container-page">
                 {h.heroEyebrow && (
                     <p className="mb-6 site-kicker text-brand-white">
@@ -25,7 +42,7 @@ export function Hero() {
                 )}
                 <h1 className="home-display">
                     <span className="block">{h.heroTitle}</span>{' '}
-                    <span className="block">{h.heroAccent}</span>
+                    <span className="block font-light">{h.heroAccent}</span>
                 </h1>
                 <p className="mt-6 max-w-[34rem] text-base leading-relaxed text-hero-muted md:text-lg md:font-light">
                     {h.heroSub}

@@ -39,16 +39,11 @@
 .home-display {
     max-width: 54rem;
     font-size: clamp(2.9rem, 7.7vw, 8rem);
-    font-weight: 900;
+    font-weight: 400;
     line-height: 0.94;
     letter-spacing: -0.045em;
     text-wrap: balance;
     overflow-wrap: anywhere;
-}
-
-.home-product-spread {
-    --photo-position: 62% 56%;
-    min-height: clamp(22rem, 54svh, 36rem);
 }
 
 @media (min-width: 64rem) {
@@ -113,5 +108,423 @@
 @keyframes opening-zoom {
     to {
         transform: scale(1.08);
+    }
+}
+
+/* A continuous charcoal surface connects the factory tour and material studies. */
+.home-page {
+    --studio: color-mix(in srgb, var(--brand-charcoal) 22%, black);
+    background: var(--studio);
+}
+.home-company {
+    background: linear-gradient(var(--hero-bg), var(--studio) 60%);
+}
+.home-company :is(.text-muted-foreground, .tour-stage [role='tabpanel']) {
+    color: var(--hero-muted);
+}
+.home-company :is(.text-brand-rust, .text-primary) {
+    color: var(--brand-amber);
+}
+.home-company > section {
+    border: 0;
+    background: transparent;
+}
+.home-company .tour-photo[aria-hidden='true'] {
+    opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .home-company .tour-stage .tour-photo {
+        animation: none;
+        transition: opacity 540ms ease-in-out;
+    }
+    @supports (interpolate-size: allow-keywords) {
+        .material-index details {
+            interpolate-size: allow-keywords;
+        }
+        .material-index details::details-content {
+            height: 0;
+            overflow: clip;
+            transition:
+                height 300ms ease,
+                content-visibility 300ms allow-discrete;
+        }
+        .material-index details[open]::details-content {
+            height: auto;
+        }
+    }
+}
+.home-company .tour-stage [role='tabpanel'] {
+    background: var(--studio);
+    min-height: clamp(25rem, 70svh, 54rem);
+}
+.home-company .tour-photo {
+    mask-image: linear-gradient(transparent, black 20%, black 65%, transparent);
+}
+.home-company .tour-stage [role='tabpanel'] > div {
+    background: none;
+    padding-bottom: clamp(2rem, 6vh, 5rem);
+}
+.home-company .tour-stage [role='tablist'] {
+    align-self: end;
+    margin-bottom: clamp(6rem, 14vh, 10rem);
+    border: 0;
+    gap: 2px;
+    max-width: 64rem;
+}
+.home-company .tour-stage [role='tab'] {
+    top: 0;
+    width: 100%;
+    border: none;
+    background: color-mix(in srgb, var(--studio) 84%, transparent);
+    color: var(--brand-white);
+    box-shadow: none;
+    padding: 1rem;
+    transition: background-color 250ms ease;
+}
+.home-company .tour-stage [role='tab']:is([aria-selected='true'], :hover) {
+    background: var(--brand-charcoal);
+}
+.home-company .tour-marker {
+    width: auto;
+    aspect-ratio: auto;
+    background: none;
+    border: none;
+    color: var(--brand-amber);
+    font-size: 0.75rem;
+}
+.home-company .tour-stage [role='tab']:hover .tour-marker {
+    outline: 0;
+}
+.home-glass {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background: var(--studio);
+    display: grid;
+    align-items: center;
+}
+.glass-art {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mask-image: linear-gradient(transparent, black 19%, black 83%, transparent);
+    pointer-events: none;
+}
+.home-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        var(--studio),
+        color-mix(in srgb, var(--studio) 88%, transparent) 35%,
+        transparent 73%
+    );
+}
+.home-materials {
+    min-height: min(94svh, 65rem);
+}
+.home-materials .glass-art {
+    object-position: 68% center;
+}
+.material-index {
+    max-width: 39rem;
+    width: 51%;
+}
+.material-index .text-muted-foreground {
+    color: var(--hero-muted);
+}
+.material-index :is(.text-primary, summary:hover, details[open] summary) {
+    color: var(--brand-amber);
+}
+.material-index summary {
+    transition: color 240ms ease;
+}
+.home-work {
+    min-height: clamp(42rem, 88svh, 65rem);
+}
+.home-work::before {
+    transform: scaleX(-1);
+}
+.home-work .glass-art {
+    object-position: 36% center;
+}
+.home-work-body {
+    display: grid;
+    grid-template-columns: 52% minmax(0, 1fr);
+}
+.home-work-body > * {
+    grid-column: 2;
+}
+.home-work-body > a {
+    justify-self: start;
+}
+.service-index article {
+    display: grid;
+    grid-template-columns: clamp(3rem, 5vw, 5.25rem) minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: clamp(1.5rem, 3vw, 2.4rem);
+    border-top: 1px solid var(--border);
+}
+.service-index {
+    border-bottom: 1px solid var(--border);
+}
+.service-number {
+    font-size: clamp(2rem, 3.3vw, 3.6rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-weight: 300;
+    color: var(--brand-amber);
+}
+.service-index h3 {
+    font-size: clamp(1.3rem, 2vw, 2rem);
+    line-height: 1.15;
+}
+.service-index p {
+    max-width: 46ch;
+    margin-top: 0.65rem;
+}
+
+.home-page :is(.site-heading, .home-contact h2) {
+    font-weight: 400;
+    letter-spacing: -0.043em;
+    line-height: 1.07;
+}
+.home-page .home-display {
+    font-weight: 400;
+    line-height: 1.02;
+}
+.home-page .service-index h3 {
+    font-weight: 400;
+}
+.home-hero[data-exterior='true'] {
+    --photo-position: center 37%;
+}
+@media (max-width: 47.999rem) {
+    .home-hero[data-exterior='true'] {
+        --photo-position: center 43%;
+    }
+}
+.home-quality {
+    padding-block: clamp(4rem, 8vw, 8rem);
+    border-block: 1px solid var(--border);
+}
+.quality-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: clamp(2rem, 4vw, 4rem);
+}
+.quality-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+.quality-controls button {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--brand-amber);
+    transition:
+        color 180ms ease,
+        background 180ms ease;
+}
+.quality-controls button:hover {
+    background: var(--brand-amber);
+    color: var(--brand-charcoal);
+}
+.quality-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+.home-quality .certificate-card {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    padding: 0;
+    animation: none;
+    grid-template-columns: minmax(0, 1fr);
+}
+.home-quality .certificate-matte {
+    height: clamp(22rem, 58svh, 40rem);
+    background: color-mix(in srgb, var(--brand-charcoal) 42%, var(--studio));
+    padding: clamp(1rem, 2.5vw, 2.5rem);
+}
+.home-quality .certificate-matte:focus-visible {
+    outline-offset: -4px;
+}
+.home-quality .certificate-caption {
+    padding: 0.5rem;
+}
+.home-quality .certificate-caption h3 {
+    font-size: clamp(1.7rem, 3vw, 3rem);
+    font-weight: 400;
+    line-height: 1.13;
+    text-wrap: balance;
+}
+.home-quality .certificate-metadata {
+    color: var(--hero-muted);
+    margin-block: 2rem;
+}
+.home-quality .certificate-download {
+    color: var(--brand-amber);
+}
+@media (min-width: 48rem) {
+    .home-quality .certificate-card {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .quality-track {
+        scroll-behavior: smooth;
+    }
+}
+.home-contact #contact {
+    background: transparent;
+    display: grid;
+    align-items: center;
+    min-height: clamp(32rem, 72svh, 56rem);
+}
+.home-contact #contact > div {
+    flex-direction: column;
+    align-items: start;
+    gap: 2rem;
+}
+.home-contact #contact > div > div {
+    width: 54%;
+}
+.home-contact h2 {
+    font-size: clamp(2.75rem, 5.6vw, 5.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.05em;
+    overflow-wrap: anywhere;
+}
+.home-contact h2 + p {
+    margin-top: 1.5rem;
+    line-height: 1.6;
+}
+.home-contact a {
+    background: var(--brand-amber);
+    color: var(--brand-charcoal);
+    border-radius: 0;
+}
+.home-contact a:hover {
+    background: var(--brand-yellow);
+}
+.home-contact .glass-art {
+    rotate: 180deg;
+    object-position: 36% center;
+}
+@media (max-width: 55.999rem) {
+    .home-work-body {
+        display: block;
+    }
+    .material-index,
+    .home-contact #contact > div > div {
+        width: 100%;
+    }
+    .home-glass {
+        min-height: 0;
+    }
+    .home-glass .glass-art {
+        width: 100%;
+        height: clamp(17rem, 62vw, 28rem);
+        mask-image: linear-gradient(
+            transparent,
+            black 22%,
+            black 65%,
+            transparent
+        );
+    }
+    .home-glass::before {
+        display: none;
+    }
+    .home-work,
+    .home-materials,
+    .home-contact {
+        padding-top: clamp(13rem, 48vw, 22rem);
+    }
+    .home-work .glass-art {
+        object-position: 10% center;
+    }
+    .home-work-body,
+    .home-materials > .container-page {
+        padding-top: 2rem;
+    }
+    .home-contact .glass-art {
+        object-position: 10% center;
+    }
+    .home-contact #contact {
+        min-height: auto;
+    }
+    .home-contact #contact > div {
+        padding-top: 2rem;
+    }
+}
+@media (max-width: 47.999rem) {
+    .home-company .tour-stage [role='tablist'] {
+        margin-bottom: 0;
+    }
+    .home-company .tour-stage [role='tab'] {
+        padding: 0.75rem 0.25rem;
+        background: var(--hero-bg);
+    }
+    .home-company .tour-stage [role='tabpanel'] {
+        min-height: 22rem;
+    }
+    .material-index summary {
+        gap: 0.55rem;
+    }
+    .material-index summary span:nth-child(2) {
+        font-size: 0.75rem;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .home-glass {
+            view-timeline-name: --glass;
+        }
+        .home-glass .glass-art {
+            animation: glass-drift linear both;
+            animation-timeline: --glass;
+            animation-range: cover;
+        }
+        .service-index article {
+            animation: service-arrival linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 90%;
+        }
+    }
+}
+@keyframes glass-drift {
+    from {
+        transform: scale(1.035) translateX(-1.25%);
+    }
+    to {
+        transform: scale(1.035) translateX(1.25%);
+    }
+}
+@keyframes service-arrival {
+    from {
+        opacity: 0.68;
+        transform: translateY(0.8rem);
+    }
+    to {
+        opacity: 1;
+        transform: none;
     }
 }

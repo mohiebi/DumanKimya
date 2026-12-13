@@ -1,9 +1,6 @@
 import { ArrowDown, ArrowLeft, ArrowRight, Download } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
 import { CatalogueDownloads } from '@/components/site/CataloguesPage';
-import { LanguageSwitcher } from '@/components/site/LanguageSwitcher';
 import { LocalLink } from '@/components/site/LocalLink';
-import { Logo } from '@/components/site/Logo';
 import { LogoReveal } from '@/components/site/LogoReveal';
 import { productArtwork } from '@/data/product-artwork';
 import { productPath, type Product } from '@/data/products';
@@ -52,8 +49,6 @@ export default function Catalogue({
 
 function CatalogueReader({ catalogue }: { catalogue: PageEntry }) {
     const { d, lang, catalog } = useLang();
-    const reader = useRef<HTMLDivElement>(null);
-    const [active, setActive] = useState(coverId);
     const { title, summary, pdf } = catalogue[lang];
     const first = catalog[0];
     const artwork = first && productArtwork[first.id];
@@ -61,83 +56,11 @@ function CatalogueReader({ catalogue }: { catalogue: PageEntry }) {
         catalogue.id,
     );
 
-    useEffect(() => {
-        if (!reader.current || typeof IntersectionObserver === 'undefined')
-            return;
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                for (const entry of entries) {
-                    if (entry.isIntersecting) setActive(entry.target.id);
-                }
-            },
-            { rootMargin: '-24% 0px -62% 0px' },
-        );
-
-        reader.current
-            .querySelectorAll('[data-catalogue-chapter]')
-            .forEach((section) => observer.observe(section));
-        return () => observer.disconnect();
-    }, [catalog]);
-
-    useEffect(() => {
-        const link = reader.current?.querySelector<HTMLAnchorElement>(
-            '.catalogue-chapters [aria-current="location"]',
-        );
-        const list = link?.closest('ul');
-        if (!link || !list || list.scrollWidth <= list.clientWidth) return;
-
-        const distance =
-            link.getBoundingClientRect().left -
-            list.getBoundingClientRect().left;
-        list.scrollLeft += distance - (list.clientWidth - link.offsetWidth) / 2;
-    }, [active]);
-
     return (
-        <div ref={reader} className="catalogue-reader bg-hero-bg site-dark">
-            <div className="catalogue-chapters">
-                <div className="container-page grid min-h-[3.125rem] grid-cols-[auto_minmax(0,1fr)] items-center justify-items-start gap-x-4 sm:gap-x-8 xl:grid-cols-[10rem_minmax(0,1fr)_10rem]">
-                    <Logo onCharcoal />
-                    {first && (
-                        <nav
-                            className="w-full min-w-0"
-                            aria-label={d.catalogues.contents}
-                        >
-                            <ul className="flex items-center gap-x-6 overflow-x-auto sm:gap-x-8 lg:justify-center-safe">
-                                <li>
-                                    <a
-                                        href={`#${coverId}`}
-                                        aria-current={
-                                            active === coverId
-                                                ? 'location'
-                                                : undefined
-                                        }
-                                    >
-                                        {d.catalogues.cover}
-                                    </a>
-                                </li>
-                                {catalog.map((product) => (
-                                    <li key={product.id}>
-                                        <a
-                                            href={`#${chapterId(product.id)}`}
-                                            aria-current={
-                                                active === chapterId(product.id)
-                                                    ? 'location'
-                                                    : undefined
-                                            }
-                                        >
-                                            {product.name[lang]}
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </nav>
-                    )}
-                </div>
-            </div>
+        <div className="catalogue-reader bg-hero-bg site-dark">
             <section
                 id={coverId}
-                data-catalogue-chapter
+
                 className="catalogue-cover"
             >
                 {artwork && (
@@ -188,7 +111,6 @@ function CatalogueReader({ catalogue }: { catalogue: PageEntry }) {
                                     {d.resources.download}
                                 </a>
                             )}
-                            <LanguageSwitcher onCharcoal />
                         </div>
                     </div>
                 </div>
@@ -230,7 +152,7 @@ function CatalogueProduct({
     return (
         <section
             id={chapterId(product.id)}
-            data-catalogue-chapter
+
             className="catalogue-product"
             aria-labelledby={`${chapterId(product.id)}-title`}
         >

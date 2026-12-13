@@ -79,6 +79,26 @@ function ArticleListing({
 
     return (
         <article
+            onPointerMove={
+                lead && !draft && image
+                    ? (event) => {
+                          if (event.pointerType !== 'mouse') return;
+                          const element = event.currentTarget;
+                          const rect = element.getBoundingClientRect();
+                          element.style.setProperty(
+                              '--pointer-x',
+                              Math.min(
+                                  rect.width - 140,
+                                  event.clientX - rect.left + 18,
+                              ) + 'px',
+                          );
+                          element.style.setProperty(
+                              '--pointer-y',
+                              Math.max(4, event.clientY - rect.top - 54) + 'px',
+                          );
+                      }
+                    : undefined
+            }
             className={cn(
                 'article-listing group relative min-w-0 overflow-hidden',
                 lead
@@ -92,6 +112,11 @@ function ArticleListing({
                     'sm:grid-cols-[minmax(0,0.42fr)_minmax(0,1fr)] md:gap-10',
             )}
         >
+            {lead && !draft && image && (
+                <span className="story-cursor" aria-hidden="true">
+                    {d.resources.read}
+                </span>
+            )}
             {image && (
                 <div
                     className={cn(
