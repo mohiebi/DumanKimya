@@ -740,10 +740,6 @@ button.certificate-matte:focus-visible .certificate-expand {
     filter: saturate(0.9) contrast(1.045) sepia(0.055);
 }
 
-.site-footer {
-    border-top: 4px solid var(--brand-orange);
-}
-
 .footer-lockup img {
     width: clamp(8rem, 20vw, 14rem);
 }
@@ -995,45 +991,6 @@ button.certificate-matte:focus-visible .certificate-expand {
         transparent
     );
 }
-.process-stages {
-    position: relative;
-    border: 0;
-    padding-left: 4rem;
-}
-.process-stages::before {
-    content: '';
-    position: absolute;
-    left: 1.45rem;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: var(--brand-orange);
-    transform-origin: top;
-}
-.process-stages article {
-    position: relative;
-    align-content: center;
-    min-height: clamp(12rem, 32svh, 23rem);
-    border-bottom: 1px solid var(--border);
-}
-.process-stages p {
-    color: var(--hero-muted);
-}
-.stage-number {
-    position: absolute;
-    left: -4rem;
-    top: calc(50% - 1.5rem);
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    background: var(--hero-bg);
-    border: 2px solid var(--brand-orange);
-    border-radius: 50%;
-    font-weight: 700;
-    color: var(--brand-amber);
-}
-
 /* Archive and journal */
 .archive .certificate-card {
     grid-template-columns: minmax(0, 1fr);
@@ -1086,14 +1043,6 @@ button.certificate-matte:focus-visible .certificate-expand {
             animation-timeline: --story;
             animation-range: contain 0% contain 100%;
         }
-        .process-stages {
-            view-timeline-name: --process;
-        }
-        .process-stages::before {
-            animation: trace-process linear both;
-            animation-timeline: --process;
-            animation-range: entry 15% exit 75%;
-        }
         .company-collage img {
             animation: photo-wipe linear both;
             animation-timeline: view();
@@ -1118,14 +1067,6 @@ button.certificate-matte:focus-visible .certificate-expand {
     }
     to {
         transform: scaleX(1);
-    }
-}
-@keyframes trace-process {
-    from {
-        transform: scaleY(0);
-    }
-    to {
-        transform: scaleY(1);
     }
 }
 @keyframes photo-wipe {
@@ -1159,11 +1100,7 @@ button.certificate-matte:focus-visible .certificate-expand {
 .public-site .site-kicker {
     letter-spacing: 0.16em;
 }
-.public-site .contact-display {
-    font-size: clamp(3.5rem, 7.6vw, 7.25rem);
-    line-height: 0.96;
-    letter-spacing: -0.06em;
-}
+
 .story-photo-detail,
 .story-cursor {
     display: none;
@@ -1244,11 +1181,6 @@ button.certificate-matte:focus-visible .certificate-expand {
         border-left: 2px solid var(--brand-orange);
         padding-left: 2rem;
     }
-    .process > div > div:first-child {
-        position: sticky;
-        top: 15vh;
-        align-self: start;
-    }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .article-listing:hover .story-cursor {
@@ -1309,7 +1241,6 @@ button.certificate-matte:focus-visible .certificate-expand {
             animation: editorial-zoom linear both;
             animation-timeline: --illustration;
         }
-        .process-stages article,
         .company-story > div > p {
             animation: line-enter linear both;
             animation-timeline: view();

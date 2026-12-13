@@ -31,7 +31,7 @@ export function EditorialHero({
                         className="mx-auto mb-5 block h-1 w-12 bg-brand-orange"
                         aria-hidden="true"
                     />
-                    <h1 className="mx-auto max-w-4xl text-[clamp(2.85rem,7.7vw,7.5rem)] leading-[0.95] font-black tracking-[-0.045em] text-balance wrap-anywhere">
+                    <h1 className="mx-auto max-w-4xl text-[clamp(2.85rem,7.7vw,7.5rem)] leading-[0.95] font-normal tracking-[-0.045em] text-balance wrap-anywhere">
                         {title}
                     </h1>
                     {summary && (

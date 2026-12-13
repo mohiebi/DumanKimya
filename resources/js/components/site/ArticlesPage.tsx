@@ -4,7 +4,8 @@ import { PATHS } from '@/i18n/config';
 import { articlePath } from '@/i18n/paths';
 import { useLang, type PageEntry } from '@/i18n/use-lang';
 import { cn } from '@/lib/utils';
-import { Breadcrumbs } from './Breadcrumbs';
+import { PageHeader } from './PageHeader';
+import { QuoteBand } from './QuoteBand';
 import { LocalLink } from './LocalLink';
 
 export function ArticlesPage() {
@@ -15,23 +16,15 @@ export function ArticlesPage() {
 
     return (
         <>
-            <header className="container-page pt-10 pb-8">
-                <Breadcrumbs
-                    items={[
-                        { label: d.nav.home, to: PATHS.home[lang] },
-                        { label: d.nav.articles },
-                    ]}
-                />
-                <div className="mt-8 grid items-end gap-6 border-t-4 border-brand-orange pt-5 md:grid-cols-[1.4fr_1fr]">
-                    <h1 className="text-[clamp(3rem,10vw,10rem)] leading-none font-black tracking-[-0.06em] wrap-anywhere">
-                        {d.articles.title}
-                    </h1>
-                    <p className="max-w-md text-xl font-light md:pb-3">
-                        {d.articles.sub}
-                    </p>
-                </div>
-            </header>
-            <div className="container-page pb-16 md:pb-24">
+            <PageHeader
+                title={d.articles.title}
+                sub={d.articles.sub}
+                crumbs={[
+                    { label: d.nav.home, to: PATHS.home[lang] },
+                    { label: d.nav.articles },
+                ]}
+            />
+            <div className="container-page site-section">
                 {lead ? (
                     <ArticleListing entry={lead} lead />
                 ) : (
@@ -60,6 +53,7 @@ export function ArticlesPage() {
                     </section>
                 )}
             </div>
+            <QuoteBand />
         </>
     );
 }

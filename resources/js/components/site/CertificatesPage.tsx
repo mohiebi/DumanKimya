@@ -17,7 +17,8 @@ import {
 import { publishedCertificates, type Certificate } from '@/data/certificates';
 import { PATHS, type Lang } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
-import { Breadcrumbs } from './Breadcrumbs';
+import { PageHeader } from './PageHeader';
+import { QuoteBand } from './QuoteBand';
 import { LocalLink } from './LocalLink';
 
 export function CertificatesPage({ lang }: { lang: Lang }) {
@@ -30,26 +31,14 @@ export function CertificatesPage({ lang }: { lang: Lang }) {
 
     return (
         <>
-            <header className="container-page pt-10">
-                <Breadcrumbs
-                    items={[
-                        { label: d.nav.home, to: PATHS.home[lang] },
-                        { label: d.nav.certificates },
-                    ]}
-                />
-                <div className="mt-10 flex items-end justify-between gap-5 border-b-2 border-ink pb-6">
-                    <h1 className="min-w-0 site-heading wrap-anywhere">
-                        {labels.title}
-                    </h1>
-                    <span
-                        className="text-4xl font-light text-brand-rust md:text-7xl"
-                        aria-hidden="true"
-                    >
-                        {String(certificates.length).padStart(2, '0')}
-                    </span>
-                </div>
-                <p className="mt-5 max-w-xl text-lg">{labels.sub}</p>
-            </header>
+            <PageHeader
+                title={labels.title}
+                sub={labels.sub}
+                crumbs={[
+                    { label: d.nav.home, to: PATHS.home[lang] },
+                    { label: d.nav.certificates },
+                ]}
+            />
             <section
                 id="certificate-documents"
                 aria-labelledby="certificate-documents-title"
@@ -59,7 +48,13 @@ export function CertificatesPage({ lang }: { lang: Lang }) {
                     id="certificate-documents-title"
                     className="mb-8 site-heading"
                 >
-                    {labels.documents}
+                    {labels.documents}{' '}
+                    <span
+                        className="ml-3 font-light text-brand-rust"
+                        aria-hidden="true"
+                    >
+                        {String(certificates.length).padStart(2, '0')}
+                    </span>
                 </h2>
                 {certificates.length > 0 ? (
                     <ul className="archive grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -93,6 +88,7 @@ export function CertificatesPage({ lang }: { lang: Lang }) {
                     </div>
                 )}
             </section>
+            <QuoteBand />
         </>
     );
 }

@@ -11,7 +11,7 @@ import ibcStacks from '@/assets/facility/ibc-stacks.webp';
 import officeEntry from '@/assets/facility/office-entry.webp';
 import officeWide from '@/assets/facility/office-wide.webp';
 import officePortrait from '@/assets/facility/office-portrait.webp';
-import glassDrop from '@/assets/glass-drop.webp';
+import { PageHeader } from './PageHeader';
 import glassFlow from '@/assets/glass-flow.webp';
 import liquidPhoto from '@/assets/products/liquid-caustic-soda.webp';
 import { aboutPhotos } from '@/data/facility';
@@ -68,69 +68,37 @@ function SectionHeading({
 
 function Operations({
     id,
-    editorial = false,
+    showLink = false,
 }: {
     id: string;
-    editorial?: boolean;
+    showLink?: boolean;
 }) {
     const { d, lang } = useLang();
     return (
         <section
             id={id}
             tabIndex={-1}
-            className={cn(
-                'site-section site-dark',
-                editorial ? 'process bg-hero-bg' : 'home-work home-glass',
-            )}
+            className="home-work home-glass site-section site-dark"
         >
-            {!editorial && (
-                <img
-                    className="glass-art"
-                    src={glassFlow}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                />
-            )}
-            <div
-                className={cn(
-                    'container-page',
-                    editorial
-                        ? 'lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16'
-                        : 'home-work-body',
-                )}
-            >
+            <img
+                className="glass-art"
+                src={glassFlow}
+                alt=""
+                loading="lazy"
+                decoding="async"
+            />
+            <div className="home-work-body container-page">
                 <SectionHeading
                     title={d.corporate.operationsTitle}
                     label={d.nav.industries}
                 />
-                <div
-                    className={
-                        editorial
-                            ? 'process-stages grid border-t'
-                            : 'service-index'
-                    }
-                >
+                <div className="service-index">
                     {d.corporate.operations.map(({ title, text }, index) => (
-                        <article
-                            key={title}
-                            className={
-                                editorial
-                                    ? 'grid gap-2 py-6 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-6 md:py-8'
-                                    : undefined
-                            }
-                        >
-                            <span
-                                className={
-                                    editorial
-                                        ? 'stage-number'
-                                        : 'service-number'
-                                }
-                                aria-hidden="true"
-                            >
+                        <article key={title}>
+                            <span className="service-number" aria-hidden="true">
                                 {String(index + 1).padStart(2, '0')}
                             </span>
-                            <div className={editorial ? 'contents' : undefined}>
+                            <div>
                                 <h3 className="text-xl font-bold tracking-tight md:text-2xl">
                                     {title}
                                 </h3>
@@ -141,7 +109,7 @@ function Operations({
                         </article>
                     ))}
                 </div>
-                {!editorial && (
+                {showLink && (
                     <LocalLink
                         className="catalogue-text-link mt-6"
                         to={PATHS.industries[lang]}
@@ -299,28 +267,10 @@ export function HomePage({ lang }: { lang: Lang }) {
                     </div>
                 </div>
             </section>
-            <div className="home-finale">
-                <div className="finale-light" aria-hidden="true">
-                    <img
-                        src={glassDrop}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                    />
-                </div>
-                <Operations id="operations" />
+            <QuoteBand>
+                <Operations id="operations" showLink />
                 <CertificateCarousel />
-                <div className="home-contact home-glass">
-                    <img
-                        className="glass-art"
-                        src={glassFlow}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                    />
-                    <QuoteBand id="contact" />
-                </div>
-            </div>
+            </QuoteBand>
         </div>
     );
 }
@@ -355,7 +305,7 @@ export function IndustriesPage({ lang }: { lang: Lang }) {
                     <ArrowDown className="size-4" aria-hidden="true" />
                 </a>
             </EditorialHero>
-            <Operations id="operations-overview" editorial />
+            <Operations id="operations-overview" />
             {industries.length > 0 && (
                 <section
                     id="industry-index"
@@ -402,7 +352,7 @@ export function IndustriesPage({ lang }: { lang: Lang }) {
                                     className="scroll-mt-6 py-7 first:border-t-2 first:border-t-brand-orange md:py-10"
                                 >
                                     <div>
-                                        <h3 className="text-2xl font-black tracking-tight wrap-anywhere md:text-4xl">
+                                        <h3 className="text-2xl font-normal tracking-tight wrap-anywhere md:text-4xl">
                                             {industry.name[lang]}
                                         </h3>
                                         <p className="mt-2 max-w-lg leading-relaxed text-muted-foreground">
@@ -471,11 +421,11 @@ export function AboutPage({ lang }: { lang: Lang }) {
 
     return (
         <>
-            <header className="company-intro bg-surface-alt">
+            <header className="company-intro site-dark">
                 <div className="container-page pt-10">
                     <Breadcrumbs items={[home(lang), { label: d.nav.about }]} />
                     <div className="mt-10 grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]">
-                        <h1 className="text-[clamp(3rem,8vw,8rem)] leading-[0.94] font-black tracking-[-0.055em] wrap-anywhere">
+                        <h1 className="text-[clamp(3rem,8vw,8rem)] leading-[0.94] font-normal tracking-[-0.055em] wrap-anywhere">
                             {d.about.title}
                         </h1>
                         <div>
@@ -484,7 +434,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
                             </p>
                             <a
                                 href="#company-information"
-                                className="mt-5 inline-flex items-center gap-3 font-bold text-brand-rust"
+                                className="mt-5 inline-flex items-center gap-3 font-bold text-brand-amber"
                             >
                                 {d.about.factsTitle}
                                 <ArrowDown
@@ -640,13 +590,11 @@ export function FacilityPage({ lang }: { lang: Lang }) {
 
     return (
         <>
-            <header className="container-page pt-9 pb-6">
-                <Breadcrumbs items={[home(lang), { label: d.nav.facility }]} />
-                <div className="mt-6 flex flex-wrap items-end justify-between gap-5">
-                    <h1 className="site-heading">{d.facility.title}</h1>
-                    <p className="max-w-lg">{d.facility.sub}</p>
-                </div>
-            </header>
+            <PageHeader
+                title={d.facility.title}
+                sub={d.facility.sub}
+                crumbs={[home(lang), { label: d.nav.facility }]}
+            />
             <FacilityTour id="facility-tour" fullWidth />
             <FacilityGrounds />
             <QuoteBand />
@@ -731,38 +679,35 @@ export function ContactPage({ lang }: { lang: Lang }) {
 
     return (
         <>
+            <PageHeader
+                title={d.contact.title}
+                sub={d.contact.sub}
+                crumbs={[home(lang), { label: d.nav.contact }]}
+            >
+                <a
+                    href="#contact-quote"
+                    className="catalogue-primary mt-6 lg:hidden"
+                >
+                    {d.cta.quote}
+                    <ArrowDown className="size-4" aria-hidden="true" />
+                </a>
+            </PageHeader>
             <div className="container-page grid items-start gap-10 site-section lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-                <header className="min-w-0 lg:col-start-1">
-                    <Breadcrumbs
-                        items={[home(lang), { label: d.nav.contact }]}
-                    />
-                    <h1 className="contact-display mt-8 site-heading wrap-anywhere">
-                        {d.contact.title}
-                    </h1>
-                    <p className="mt-4 max-w-md text-lg">{d.contact.sub}</p>
-                    <a
-                        href="#contact-quote"
-                        className="catalogue-primary mt-6 lg:hidden"
-                    >
-                        {d.cta.quote}
-                        <ArrowDown className="size-4" aria-hidden="true" />
-                    </a>
-                </header>
                 <section
                     id="contact-quote"
                     tabIndex={-1}
                     aria-labelledby="form-title"
-                    className="min-w-0 border-y border-t-4 border-t-brand-orange py-7 md:py-10 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+                    className="min-w-0 border-y border-t-4 border-t-brand-orange py-7 md:py-10 lg:col-start-2 lg:row-start-1"
                 >
                     <h2
                         id="form-title"
-                        className="mb-7 text-3xl font-black tracking-tight md:text-5xl"
+                        className="mb-7 text-3xl font-normal tracking-tight md:text-5xl"
                     >
                         {d.contact.formTitle}
                     </h2>
                     <QuoteForm />
                 </section>
-                <aside className="min-w-0 bg-surface-alt lg:col-start-1 lg:row-start-2">
+                <aside className="min-w-0 bg-surface-alt lg:col-start-1 lg:row-start-1">
                     <picture>
                         {!pages.about?.shared?.gallery2 && (
                             <source
@@ -785,7 +730,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
                         />
                     </picture>
                     <div className="p-6 md:p-8">
-                        <h2 className="mb-5 text-2xl font-black tracking-tight wrap-anywhere">
+                        <h2 className="mb-5 text-2xl font-normal tracking-tight wrap-anywhere">
                             {contact.companyName}
                         </h2>
                         <ul className="divide-y border-y">
@@ -853,7 +798,7 @@ export function PrivacyPage({ lang }: { lang: Lang }) {
                     <Breadcrumbs
                         items={[home(lang), { label: d.nav.privacy }]}
                     />
-                    <h1 className="my-8 text-4xl font-black tracking-tight md:text-5xl">
+                    <h1 className="my-8 text-4xl font-normal tracking-tight md:text-5xl">
                         {d.privacy.title}
                     </h1>
                     <nav

@@ -1,3 +1,4 @@
+import { QuoteBand } from '@/components/site/QuoteBand';
 import { ArrowLeft } from 'lucide-react';
 import { ArticleBody } from '@/components/site/ArticlesPage';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
@@ -34,19 +35,26 @@ export default function SiteResource({
             />
             <article className="story">
                 <div className="story-progress" aria-hidden="true" />
-                <header className="container-page pt-10">
-                    <Breadcrumbs
-                        items={[
-                            { label: d.nav.home, to: PATHS.home[lang] },
-                            { label: d.nav.articles, to: PATHS.articles[lang] },
-                            { label: title ?? '' },
-                        ]}
-                    />
-                    <div className="mx-auto max-w-5xl py-10 md:py-20">
-                        <h1 className="site-heading wrap-anywhere">{title}</h1>
-                        <p className="mt-6 max-w-3xl text-xl font-light md:text-2xl">
-                            {summary}
-                        </p>
+                <header className="story-intro site-dark">
+                    <div className="container-page pt-10">
+                        <Breadcrumbs
+                            items={[
+                                { label: d.nav.home, to: PATHS.home[lang] },
+                                {
+                                    label: d.nav.articles,
+                                    to: PATHS.articles[lang],
+                                },
+                                { label: title ?? '' },
+                            ]}
+                        />
+                        <div className="mx-auto max-w-5xl py-10 md:py-20">
+                            <h1 className="site-heading wrap-anywhere">
+                                {title}
+                            </h1>
+                            <p className="mt-6 max-w-3xl text-xl font-light md:text-2xl">
+                                {summary}
+                            </p>
+                        </div>
                     </div>
                 </header>
                 {image && (
@@ -77,6 +85,7 @@ export default function SiteResource({
                     </div>
                 </div>
             </article>
+            <QuoteBand />
         </>
     );
 }
