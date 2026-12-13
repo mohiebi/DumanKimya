@@ -694,9 +694,7 @@ button.certificate-matte:focus-visible .certificate-expand {
     view-transition-name: site-navigation;
 }
 
-.site-header:has(
-        + main :is(.home-page, .operations-cover, .material-gallery)
-    )::after {
+.site-header::after {
     position: absolute;
     inset: 100% 0 auto;
     height: 3.5rem;

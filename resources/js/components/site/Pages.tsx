@@ -217,7 +217,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                         ))}
                     </dl>
                 </div>
-                <FacilityTour fullWidth crossfade />
+                <FacilityTour fullWidth />
             </section>
             <section
                 id="products"
@@ -595,7 +595,9 @@ export function FacilityPage({ lang }: { lang: Lang }) {
                 sub={d.facility.sub}
                 crumbs={[home(lang), { label: d.nav.facility }]}
             />
-            <FacilityTour id="facility-tour" fullWidth />
+            <div className="home-company facility-showcase site-dark">
+                <FacilityTour id="facility-tour" fullWidth />
+            </div>
             <FacilityGrounds />
             <QuoteBand />
         </>
@@ -611,7 +613,7 @@ function FacilityGrounds() {
             : d.about.galleryTitle;
 
     return (
-        <section className="bg-surface-alt">
+        <section className="facility-grounds site-dark">
             <div className="container-page site-section">
                 <SectionHeading title={title} />
                 <div className="grid gap-x-6 gap-y-9 md:grid-cols-5">

@@ -9,11 +9,9 @@ const photoIndices = [0, 5, 2];
 export function FacilityTour({
     id: sectionId,
     fullWidth = false,
-    crossfade = false,
 }: {
     id?: string;
     fullWidth?: boolean;
-    crossfade?: boolean;
 }) {
     const { d, pages, preview } = useLang();
     const [active, setActive] = useState(0);
@@ -57,11 +55,7 @@ export function FacilityTour({
                 <div
                     className={cn(
                         'grid gap-5 lg:grid-cols-[1fr_21rem] lg:items-end lg:gap-9',
-                        crossfade
-                            ? 'container-page pb-8'
-                            : fullWidth
-                              ? 'order-last container-page py-10'
-                              : 'mb-7',
+                        fullWidth ? 'container-page pb-8' : 'mb-7',
                     )}
                 >
                     <div>
@@ -164,7 +158,7 @@ export function FacilityTour({
                                 : 'aspect-[4/3] sm:aspect-video lg:col-start-1 lg:row-start-1 lg:aspect-[1.95]',
                         )}
                     >
-                        {(crossfade ? photoIndices : [photoIndex]).map(
+                        {(fullWidth ? photoIndices : [photoIndex]).map(
                             (index) => (
                                 <img
                                     key={index}
@@ -175,11 +169,7 @@ export function FacilityTour({
                                             : ''
                                     }
                                     aria-hidden={index !== photoIndex}
-                                    loading={
-                                        fullWidth && !crossfade
-                                            ? 'eager'
-                                            : 'lazy'
-                                    }
+                                    loading="lazy"
                                     decoding="async"
                                     className="tour-photo absolute inset-0 h-full w-full object-cover"
                                 />

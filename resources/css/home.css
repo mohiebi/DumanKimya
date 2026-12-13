@@ -655,3 +655,27 @@
         );
     }
 }
+
+.home-company.facility-showcase,
+.facility-grounds {
+    background: var(--studio);
+}
+
+.public-site #main:has(.facility-showcase) .public-intro > .container-page {
+    padding-bottom: clamp(3rem, 6vw, 6rem);
+}
+.public-site #main:not(:has(.home-finale, .catalogue-reader))::after {
+    content: '';
+    display: block;
+    height: clamp(5rem, 12vw, 11rem);
+    background:
+        linear-gradient(var(--brand-white), transparent 90%),
+        linear-gradient(transparent 25%, var(--studio)),
+        url('../js/assets/glass-flow.webp') center 55% / cover;
+}
+.catalogue-reader::after {
+    content: '';
+    display: block;
+    height: 3.5rem;
+    background: linear-gradient(var(--catalogue-fold), var(--studio));
+}
