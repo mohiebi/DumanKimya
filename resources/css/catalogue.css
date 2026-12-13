@@ -152,6 +152,60 @@
     }
 }
 
+.catalogue-reader {
+    background: var(--catalogue-fold);
+}
+.catalogue-reader :is(.catalogue-cover, .catalogue-product, .logo-reveal) {
+    background: var(--catalogue-fold);
+}
+.catalogue-reader .catalogue-cover-content {
+    position: relative;
+    z-index: 1;
+}
+.catalogue-reader :is(.catalogue-cover, .catalogue-product) .catalogue-edge {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        var(--catalogue-fold),
+        transparent 16%,
+        transparent 80%,
+        var(--catalogue-fold)
+    );
+}
+.catalogue-reader .logo-reveal::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        var(--catalogue-fold),
+        transparent 24%,
+        transparent 76%,
+        var(--catalogue-fold)
+    );
+}
+.catalogue-reader
+    :is(.catalogue-cover, .catalogue-product, .logo-reveal)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+        112deg,
+        transparent 28%,
+        rgb(255 153 0 / 8%) 41%,
+        rgb(255 255 255 / 13%) 44%,
+        transparent 48%,
+        rgb(255 153 0 / 6%) 51%,
+        transparent 61%
+    );
+    opacity: 0;
+}
+.catalogue-reader .logo-reveal {
+    overflow: clip;
+}
 @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
         .catalogue-page-turn {
@@ -171,10 +225,26 @@
             animation-range: entry 0% entry 72%;
         }
 
-        .catalogue-product-image {
-            animation: catalogue-focus linear both;
-            animation-timeline: view();
-            animation-range: entry 0% cover 75%;
+        .catalogue-reader
+            :is(.catalogue-cover, .catalogue-product, .logo-reveal) {
+            view-timeline-name: --spread;
+        }
+        .catalogue-reader
+            :is(
+                .catalogue-cover-image,
+                .catalogue-product-image,
+                .logo-reveal-photo
+            ) {
+            animation: material-pan linear both;
+            animation-timeline: --spread;
+        }
+        .catalogue-reader
+            :is(.catalogue-cover, .catalogue-product, .logo-reveal)::before {
+            animation: light-pass linear both;
+            animation-timeline: --spread;
+        }
+        .catalogue-reader > div:nth-of-type(odd) .catalogue-product-image {
+            animation-direction: reverse;
         }
     }
 }
@@ -190,11 +260,31 @@
     }
 }
 
-@keyframes catalogue-focus {
+@keyframes material-pan {
     from {
-        transform: scale(1.1);
+        transform: scale(1.24) translate(-3%, -7%);
+        opacity: 0.45;
+    }
+    48% {
+        transform: scale(1.06) translate(0, 0);
+        opacity: 1;
     }
     to {
-        transform: scale(1);
+        transform: scale(1.22) translate(3%, 7%);
+        opacity: 0.5;
+    }
+}
+@keyframes light-pass {
+    from {
+        transform: translateX(-70%);
+        opacity: 0;
+    }
+    38%,
+    62% {
+        opacity: 1;
+    }
+    to {
+        transform: translateX(70%);
+        opacity: 0;
     }
 }

@@ -6,7 +6,7 @@ import {
     FileBadge,
     Maximize2,
 } from 'lucide-react';
-import { useId, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { Button } from '@/components/site/ui/button';
 import {
     Dialog,
@@ -104,16 +104,42 @@ export function CertificateCarousel() {
     const id = useId();
     const [position, setPosition] = useState(0);
     const total = documents.length;
+    const loop = total > 1;
     const active = Math.min(position, total - 1);
-    const move = (step: number) => {
+    const slides = loop
+        ? [documents[total - 1], ...documents, documents[0]]
+        : documents;
+
+    useLayoutEffect(() => {
         const list = track.current;
-        if (!list || total < 2) return;
-        const target = (active + step + total) % total;
-        list.scrollTo({
-            left: target * list.clientWidth,
-            behavior: Math.abs(target - active) > 1 ? 'instant' : 'auto',
-        });
-    };
+        if (!list || !loop) return;
+        list.scrollTo({ left: list.clientWidth, behavior: 'instant' });
+    }, [loop, total]);
+
+    function syncSlide(list: HTMLUListElement) {
+        const width = list.clientWidth;
+        if (!loop || !width) return;
+        const offset = Math.max(
+            0,
+            Math.min(list.scrollLeft, list.scrollWidth - width),
+        );
+        const index = Math.round(offset / width);
+        setPosition((index + total - 1) % total);
+
+        // Only realign once the duplicate fully occupies the viewport.
+        if (offset === 0 || offset === list.scrollWidth - width) {
+            list.scrollTo({
+                left: offset === 0 ? total * width : width,
+                behavior: 'instant',
+            });
+        }
+    }
+
+    function move(step: number) {
+        const list = track.current;
+        if (!list || !loop) return;
+        list.scrollTo({ left: (active + 1 + step) * list.clientWidth });
+    }
     return (
         <section
             className="home-quality container-page site-dark"
@@ -170,16 +196,7 @@ export function CertificateCarousel() {
                     ref={track}
                     aria-label={d.certificates.documents}
                     tabIndex={0}
-                    onScroll={(event) => {
-                        const el = event.currentTarget;
-                        if (el.clientWidth)
-                            setPosition(
-                                Math.max(
-                                    0,
-                                    Math.round(el.scrollLeft / el.clientWidth),
-                                ),
-                            );
-                    }}
+                    onScroll={(event) => syncSlide(event.currentTarget)}
                     onKeyDown={(event) => {
                         if (
                             event.key !== 'ArrowLeft' &&
@@ -191,9 +208,10 @@ export function CertificateCarousel() {
                         move(event.key === 'ArrowRight' ? 1 : -1);
                     }}
                 >
-                    {documents.map((certificate) => (
+                    {slides.map((certificate, index) => (
                         <CertificateCard
-                            key={certificate.id}
+                            key={index + '-' + certificate.id}
+                            inactive={loop && index !== active + 1}
                             certificate={certificate}
                             lang={lang}
                             labels={d.certificates}
@@ -218,6 +236,7 @@ export function CertificateCarousel() {
 }
 
 function CertificateCard({
+    inactive = false,
     certificate,
     lang,
     labels,
@@ -225,6 +244,7 @@ function CertificateCard({
     requestLabel,
     emailHref,
 }: {
+    inactive?: boolean;
     certificate: Certificate;
     lang: Lang;
     labels: ReturnType<typeof useLang>['d']['certificates'];
@@ -244,7 +264,7 @@ function CertificateCard({
     const downloadName = `${downloadLabel} · ${title}`;
 
     return (
-        <li className="certificate-card">
+        <li className="certificate-card" inert={inactive}>
             {image ? (
                 <Dialog>
                     <DialogTrigger asChild>

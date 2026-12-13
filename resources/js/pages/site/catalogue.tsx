@@ -71,6 +71,7 @@ function CatalogueReader({ catalogue }: { catalogue: PageEntry }) {
                         fetchPriority="high"
                     />
                 )}
+                <div className="catalogue-edge" aria-hidden="true" />
                 <div className="catalogue-cover-content container-page">
                     <div className="catalogue-cover-copy">
                         <span
@@ -165,6 +166,7 @@ function CatalogueProduct({
                     decoding="async"
                 />
             )}
+            <div className="catalogue-edge" aria-hidden="true" />
             <div className="catalogue-page-turn" aria-hidden="true" />
             <div className="catalogue-product-content container-page">
                 <div className="catalogue-product-copy">

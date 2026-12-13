@@ -11,6 +11,7 @@ import ibcStacks from '@/assets/facility/ibc-stacks.webp';
 import officeEntry from '@/assets/facility/office-entry.webp';
 import officeWide from '@/assets/facility/office-wide.webp';
 import officePortrait from '@/assets/facility/office-portrait.webp';
+import glassDrop from '@/assets/glass-drop.webp';
 import glassFlow from '@/assets/glass-flow.webp';
 import liquidPhoto from '@/assets/products/liquid-caustic-soda.webp';
 import { aboutPhotos } from '@/data/facility';
@@ -298,17 +299,27 @@ export function HomePage({ lang }: { lang: Lang }) {
                     </div>
                 </div>
             </section>
-            <Operations id="operations" />
-            <CertificateCarousel />
-            <div className="home-contact home-glass">
-                <img
-                    className="glass-art"
-                    src={glassFlow}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                />
-                <QuoteBand id="contact" />
+            <div className="home-finale">
+                <div className="finale-light" aria-hidden="true">
+                    <img
+                        src={glassDrop}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </div>
+                <Operations id="operations" />
+                <CertificateCarousel />
+                <div className="home-contact home-glass">
+                    <img
+                        className="glass-art"
+                        src={glassFlow}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                    />
+                    <QuoteBand id="contact" />
+                </div>
             </div>
         </div>
     );
