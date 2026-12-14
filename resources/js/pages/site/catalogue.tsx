@@ -2,7 +2,8 @@ import { ArrowDown, ArrowLeft, ArrowRight, Download } from 'lucide-react';
 import { CatalogueDownloads } from '@/components/site/CataloguesPage';
 import { LocalLink } from '@/components/site/LocalLink';
 import { LogoReveal } from '@/components/site/LogoReveal';
-import { productArtwork } from '@/data/product-artwork';
+import { ScrollMorph } from '@/components/site/ScrollMorph';
+import { materialImage } from '@/data/product-artwork';
 import { productPath, type Product } from '@/data/products';
 import { PATHS } from '@/i18n/config';
 import { SiteHead } from '@/i18n/seo';
@@ -51,27 +52,18 @@ function CatalogueReader({ catalogue }: { catalogue: PageEntry }) {
     const { d, lang, catalog } = useLang();
     const { title, summary, pdf } = catalogue[lang];
     const first = catalog[0];
-    const artwork = first && productArtwork[first.id];
     const download = (lang === 'en' ? downloadEn : downloadTr).url(
         catalogue.id,
     );
 
     return (
-        <div className="catalogue-reader bg-hero-bg site-dark">
+        <div className="catalogue-reader morph-story bg-hero-bg site-dark">
+            {first && <ScrollMorph fallback={materialImage(first.id)} />}
             <section
                 id={coverId}
 
                 className="catalogue-cover"
             >
-                {artwork && (
-                    <img
-                        className="catalogue-cover-image"
-                        src={artwork}
-                        alt=""
-                        fetchPriority="high"
-                    />
-                )}
-                <div className="catalogue-edge" aria-hidden="true" />
                 <div className="catalogue-cover-content container-page">
                     <div className="catalogue-cover-copy">
                         <span
@@ -118,9 +110,7 @@ function CatalogueReader({ catalogue }: { catalogue: PageEntry }) {
             </section>
             {catalog.map((product, index) => (
                 <div key={product.id}>
-                    {index === 2 && (
-                        <LogoReveal image={productArtwork[product.id]} />
-                    )}
+                    {index === 2 && <LogoReveal />}
                     <CatalogueProduct
                         product={product}
                         previous={catalog[index - 1]}
@@ -142,7 +132,6 @@ function CatalogueProduct({
     next?: Product;
 }) {
     const { d, lang } = useLang();
-    const artwork = productArtwork[product.id];
     const { specs } = product;
     const facts = [
         [d.products.grade, specs.grade[lang]],
@@ -154,20 +143,17 @@ function CatalogueProduct({
         <section
             id={chapterId(product.id)}
 
+            data-scene={materialImage(product.id)}
             className="catalogue-product"
             aria-labelledby={`${chapterId(product.id)}-title`}
         >
-            {artwork && (
-                <img
-                    className="catalogue-product-image"
-                    src={artwork}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                />
-            )}
-            <div className="catalogue-edge" aria-hidden="true" />
-            <div className="catalogue-page-turn" aria-hidden="true" />
+            <img
+                className="chapter-still"
+                src={materialImage(product.id)}
+                alt=""
+                loading="lazy"
+                crossOrigin="anonymous"
+            />
             <div className="catalogue-product-content container-page">
                 <div className="catalogue-product-copy">
                     {product.formula && (

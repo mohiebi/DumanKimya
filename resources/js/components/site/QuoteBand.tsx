@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import glassDrop from '@/assets/glass-drop.webp';
+import glassFlow from '@/assets/glass-flow.webp';
 import { GlassArt } from './GlassArt';
 import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/site/ui/button';
@@ -13,19 +13,12 @@ export function QuoteBand({ children }: { children?: ReactNode }) {
 
     return (
         <div className="home-finale">
-            {children && (
-                <div className="finale-light" aria-hidden="true">
-                    <img
-                        src={glassDrop}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                    />
-                </div>
-            )}
             {children}
-            <div className="home-contact home-glass">
-                <GlassArt />
+            <div
+                data-scene={children ? glassFlow : undefined}
+                className="home-contact home-glass"
+            >
+                {!children && <GlassArt />}
                 <section id="contact" className="site-dark">
                     <div className="container-page flex flex-col gap-7 py-14 md:py-18">
                         <div>

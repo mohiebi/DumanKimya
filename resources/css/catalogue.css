@@ -19,28 +19,6 @@
         min-height: min(58rem, calc(100svh - 4.8125rem));
     }
 }
-.catalogue-cover::after,
-.catalogue-product::after {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background:
-        linear-gradient(0deg, #151515f5, #15151562 62%, #15151524),
-        linear-gradient(90deg, #151515f0, #151515a8 50%, #15151505 78%);
-    content: '';
-}
-
-.catalogue-cover-image,
-.catalogue-product-image {
-    position: absolute;
-    z-index: -2;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
 .catalogue-cover-content {
     display: flex;
     align-items: flex-end;
@@ -128,163 +106,83 @@
     padding-block: 0.4rem 1rem;
 }
 
-@media (min-width: 48rem) {
-    .catalogue-reader > div:nth-of-type(odd) .catalogue-product-copy {
-        justify-self: end;
-    }
-
-    .catalogue-reader > div:nth-of-type(odd) .catalogue-product::after {
-        background:
-            linear-gradient(0deg, #151515f5, #15151562 62%, #15151524),
-            linear-gradient(270deg, #151515f0, #151515a8 50%, #15151505 78%);
-    }
+.catalogue-reader {
+    position: relative;
+    isolation: isolate;
+    background: var(--catalogue-fold);
 }
+.morph-story {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+}
+.morph-boundary {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: clip;
+    z-index: -1;
+}
+.morph-layer {
+    position: sticky;
+    top: 0;
+    height: 100svh;
 
-@media (max-width: 47.999rem) {
-    .catalogue-cover::after,
-    .catalogue-product::after {
+    overflow: clip;
+    z-index: -1;
+    background-size: cover;
+    background-position: center;
+    mask-image: linear-gradient(transparent, black 12%, black 85%, transparent);
+}
+.morph-layer canvas:not([hidden]) {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+.morph-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.92),
+            rgba(0, 0, 0, 0.76) 42%,
+            transparent 84%
+        ),
+        linear-gradient(transparent 55%, rgba(0, 0, 0, 0.65));
+}
+.catalogue-reader .logo-reveal {
+    background: transparent;
+}
+.catalogue-product-copy,
+.catalogue-cover-copy {
+    max-width: min(100%, 52vw);
+}
+@media (max-width: 55.999rem) {
+    .catalogue-product-copy,
+    .catalogue-cover-copy {
+        max-width: 100%;
+    }
+    .morph-layer::after {
         background: linear-gradient(
-            0deg,
-            #151515 0%,
-            #151515e8 43%,
-            #15151546 88%
+            180deg,
+            rgba(0, 0, 0, 0.2),
+            rgba(0, 0, 0, 0.8) 40%,
+            rgba(0, 0, 0, 0.94)
         );
     }
 }
 
-.catalogue-reader {
-    background: var(--catalogue-fold);
-}
-.catalogue-reader :is(.catalogue-cover, .catalogue-product, .logo-reveal) {
-    background: var(--catalogue-fold);
-}
-.catalogue-reader .catalogue-cover-content {
-    position: relative;
-    z-index: 1;
-}
-.catalogue-reader :is(.catalogue-cover, .catalogue-product) .catalogue-edge {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-        var(--catalogue-fold),
-        transparent 16%,
-        transparent 80%,
-        var(--catalogue-fold)
-    );
-}
-.catalogue-reader .logo-reveal::after {
-    content: '';
+.chapter-still {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(
-        var(--catalogue-fold),
-        transparent 24%,
-        transparent 76%,
-        var(--catalogue-fold)
-    );
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.38);
 }
-.catalogue-reader
-    :is(.catalogue-cover, .catalogue-product, .logo-reveal)::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: linear-gradient(
-        112deg,
-        transparent 28%,
-        rgb(255 153 0 / 8%) 41%,
-        rgb(255 255 255 / 13%) 44%,
-        transparent 48%,
-        rgb(255 153 0 / 6%) 51%,
-        transparent 61%
-    );
-    opacity: 0;
-}
-.catalogue-reader .logo-reveal {
-    overflow: clip;
-}
-@media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-        .catalogue-page-turn {
-            position: absolute;
-            z-index: 2;
-            inset: 0;
-            transform-origin: right center;
-            pointer-events: none;
-            background: linear-gradient(
-                90deg,
-                transparent,
-                var(--catalogue-fold) 56%,
-                var(--brand-charcoal)
-            );
-            animation: catalogue-turn linear both;
-            animation-timeline: view();
-            animation-range: entry 0% entry 72%;
-        }
-
-        .catalogue-reader
-            :is(.catalogue-cover, .catalogue-product, .logo-reveal) {
-            view-timeline-name: --spread;
-        }
-        .catalogue-reader
-            :is(
-                .catalogue-cover-image,
-                .catalogue-product-image,
-                .logo-reveal-photo
-            ) {
-            animation: material-pan linear both;
-            animation-timeline: --spread;
-        }
-        .catalogue-reader
-            :is(.catalogue-cover, .catalogue-product, .logo-reveal)::before {
-            animation: light-pass linear both;
-            animation-timeline: --spread;
-        }
-        .catalogue-reader > div:nth-of-type(odd) .catalogue-product-image {
-            animation-direction: reverse;
-        }
-    }
-}
-
-@keyframes catalogue-turn {
-    from {
-        opacity: 0.65;
-        transform: perspective(90rem) rotateY(-12deg);
-    }
-    to {
-        opacity: 0;
-        transform: perspective(90rem) rotateY(-88deg);
-    }
-}
-
-@keyframes material-pan {
-    from {
-        transform: scale(1.24) translate(-3%, -7%);
-        opacity: 0.45;
-    }
-    48% {
-        transform: scale(1.06) translate(0, 0);
-        opacity: 1;
-    }
-    to {
-        transform: scale(1.22) translate(3%, 7%);
-        opacity: 0.5;
-    }
-}
-@keyframes light-pass {
-    from {
-        transform: translateX(-70%);
-        opacity: 0;
-    }
-    38%,
-    62% {
-        opacity: 1;
-    }
-    to {
-        transform: translateX(70%);
-        opacity: 0;
-    }
+.catalogue-reader:has(canvas[data-ready]) .chapter-still {
+    display: none;
 }

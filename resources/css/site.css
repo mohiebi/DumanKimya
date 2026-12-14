@@ -984,9 +984,6 @@ button.certificate-matte:focus-visible .certificate-expand {
     }
 }
 @media (prefers-reduced-motion: no-preference) {
-    .certificate-dialog[data-state='open'] {
-        animation: open-archive 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
     .tour-stage img {
         animation: tour-in 550ms ease-out;
     }
@@ -1005,16 +1002,6 @@ button.certificate-matte:focus-visible .certificate-expand {
             animation-timeline: --story;
             animation-range: contain 0% contain 100%;
         }
-        .company-inset img {
-            animation: photo-wipe linear both;
-            animation-timeline: view();
-            animation-range: entry 0% entry 75%;
-        }
-    }
-}
-@keyframes open-archive {
-    from {
-        transform: translateX(100%);
     }
 }
 @keyframes tour-in {
@@ -1031,33 +1018,6 @@ button.certificate-matte:focus-visible .certificate-expand {
         transform: scaleX(1);
     }
 }
-@keyframes photo-wipe {
-    from {
-        clip-path: polygon(
-            0 0,
-            40% 0,
-            40% 33%,
-            10% 33%,
-            10% 66%,
-            25% 66%,
-            25% 100%,
-            0 100%
-        );
-    }
-    to {
-        clip-path: polygon(
-            0 0,
-            100% 0,
-            100% 33%,
-            100% 33%,
-            100% 66%,
-            100% 66%,
-            100% 100%,
-            0 100%
-        );
-    }
-}
-
 /* Editorial rhythm */
 .public-site .site-kicker {
     letter-spacing: 0.16em;
@@ -1478,19 +1438,6 @@ button.certificate-matte:focus-visible .certificate-expand {
         ),
         linear-gradient(0deg, rgba(0, 0, 0, 0.65), transparent 60%);
 }
-.company-inset {
-    position: absolute;
-    right: 6%;
-    bottom: 0;
-    width: 19%;
-    height: 42%;
-    z-index: 1;
-    border-top: 3px solid var(--brand-orange);
-}
-.company-inset img {
-    width: 100%;
-    height: 100%;
-}
 .company-lead {
     padding-block: 6rem;
     width: min(58%, 45rem);
@@ -1537,6 +1484,8 @@ button.certificate-matte:focus-visible .certificate-expand {
     cursor: pointer;
 }
 .document-index button span {
+    flex: none;
+    white-space: nowrap;
     font-size: 0.875rem;
     font-weight: 700;
     color: var(--brand-rust);
@@ -1572,13 +1521,8 @@ button.certificate-matte:focus-visible .certificate-expand {
     font-weight: 500;
     font-size: clamp(1.5rem, 2.3vw, 2.25rem);
 }
-#document-preview .certificate-download {
-    border-bottom: 2px solid currentColor;
-}
+
 @media (max-width: 48rem) {
-    .company-inset {
-        display: none;
-    }
     .company-lead {
         width: 100%;
         padding-block: 5rem;
@@ -1617,42 +1561,211 @@ button.certificate-matte:focus-visible .certificate-expand {
 .contact-desk aside {
     overflow-wrap: anywhere;
 }
-.quote-sheet h3 {
-    border-top: 1px solid var(--border);
-    padding-top: 1.5rem;
-    margin-top: 1rem;
+
+.contact-desk {
+    gap: 0;
+    align-items: stretch;
 }
-.quote-sheet h3:first-child {
-    margin: 0;
+.contact-desk #contact-quote,
+.product-quote .quote-sheet {
+    background: var(--brand-white);
+    padding: clamp(1.35rem, 4vw, 4.5rem);
+    box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 0.09);
+    border: 1px solid var(--border);
+}
+.contact-desk #form-title {
+    font-weight: 400;
+    letter-spacing: -0.05em;
+    line-height: 1.04;
+    font-size: clamp(2.4rem, 4vw, 4.25rem);
+    margin-bottom: 2.5rem;
+}
+.contact-desk aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: var(--studio);
+    color: white;
+    position: relative;
+    isolation: isolate;
+}
+.contact-desk aside picture {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+.contact-desk aside picture img {
+    height: 100%;
+    width: 100%;
+    mask-image: linear-gradient(black, transparent 70%);
+}
+.contact-desk aside > div {
+    padding: clamp(1.5rem, 3vw, 3.5rem);
+    margin-top: 14rem;
+    background: linear-gradient(transparent, var(--studio) 32%);
+}
+.contact-desk aside :is(svg, a) {
+    color: var(--brand-amber);
+}
+.contact-desk aside a:hover {
+    color: white;
+}
+.contact-desk aside .text-muted-foreground {
+    color: var(--hero-muted);
+}
+.contact-desk aside h2 {
+    max-width: 22ch;
+    line-height: 1.24;
+    text-shadow: 0 1px 5px black;
+}
+.contact-desk aside :is(ul, li) {
+    border-color: rgb(255 255 255 / 0.22);
+}
+.quote-sheet {
+    min-width: 0;
+    container-type: inline-size;
+}
+.quote-progress {
+    display: flex;
+    gap: 0.65rem;
+    list-style: none;
+}
+.quote-progress li {
+    flex: 1;
+    min-width: 0;
+    padding-top: 0.85rem;
+    border-top: 2px solid var(--border);
+    font-size: 0.77rem;
+    line-height: 1.45;
+    color: var(--muted-foreground);
+}
+.quote-progress span {
+    display: block;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 0.3rem;
+}
+.quote-progress li:is([aria-current], [data-complete='true']) {
     border-color: var(--brand-orange);
+    color: var(--brand-rust);
+}
+.quote-sheet h3 {
+    margin: 2.5rem 0 1.75rem;
+    font-size: clamp(1.6rem, 5cqi, 2.4rem);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    outline: none;
+}
+.quote-panel:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.65rem 1.5rem;
+}
+.quote-panel > :is(fieldset, dl, :has(#country), :has(#message)) {
+    grid-column: 1/-1;
 }
 .quote-sheet :is(input:not([type='hidden']), textarea, select) {
+    border: 0;
+    border-bottom: 1px solid
+        color-mix(in srgb, var(--brand-charcoal) 36%, white);
     border-radius: 0;
     box-shadow: none;
-    border: 1px solid var(--border);
-    background: color-mix(in srgb, var(--brand-charcoal) 3%, white);
+    background: white;
     font-size: 1rem;
+    padding-inline: 0.15rem;
+    color: var(--brand-charcoal);
 }
 .quote-sheet :is(input, textarea, select):focus-visible {
-    outline: 2px solid var(--brand-orange);
-    outline-offset: 2px;
-    background: white;
+    outline: none;
+    box-shadow: 0 2px var(--brand-orange);
+    border-color: transparent;
 }
 .quote-sheet [aria-invalid='true'] {
     border-color: var(--brand-rust);
 }
 .quote-sheet fieldset label {
     border-radius: 0;
-    min-height: 3.75rem;
+    min-height: 4.7rem;
+    padding: 0.7rem;
+    gap: 0.75rem;
+}
+.quote-sheet fieldset label:hover {
+    border-color: var(--brand-orange);
 }
 .quote-sheet fieldset label:has([aria-checked='true']) {
     border-color: var(--brand-orange);
     background: var(--surface-alt);
 }
-.quote-sheet button[type='submit'] {
-    width: 100%;
+.quote-sample {
+    width: 2.75rem;
+    height: 2.75rem;
+    object-fit: cover;
+    border-radius: 50%;
+    order: -1;
+}
+.quote-summary > div {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+    padding-block: 0.8rem;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+.quote-summary dt {
+    color: var(--muted-foreground);
+}
+.quote-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-top: 2.5rem;
+}
+.quote-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    cursor: pointer;
+    min-height: 3rem;
+}
+.quote-actions button[type='submit'] {
+    width: auto;
+    margin-left: auto;
     border-radius: 0;
     min-height: 3.5rem;
+    padding-inline: 1.6rem;
+    background: var(--hero-bg);
+    color: white;
+    gap: 2rem;
+}
+.quote-actions button[type='submit'] svg {
+    color: var(--brand-amber);
+}
+.quote-actions button[type='submit']:hover {
+    background: var(--brand-rust);
+}
+@container (max-width:30rem) {
+    .quote-panel:not([hidden]),
+    .quote-panel fieldset > div {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .quote-panel > * {
+        grid-column: 1/-1;
+    }
+    .quote-progress li {
+        font-size: 0.7rem;
+        overflow-wrap: anywhere;
+    }
+    .quote-actions button[type='submit'] {
+        gap: 0.6rem;
+        padding-inline: 1rem;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .quote-panel:not([hidden]) {
+        animation: product-rise 350ms ease-out both;
+    }
 }
 .quote-letter {
     background: var(--surface-alt);

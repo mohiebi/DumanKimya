@@ -1,5 +1,5 @@
+import glassDrop from '@/assets/glass-drop.webp';
 import {
-    ArrowDownToLine,
     ArrowLeft,
     ArrowRight,
     ArrowUpRight,
@@ -7,7 +7,7 @@ import {
     Maximize2,
 } from 'lucide-react';
 import { useId, useLayoutEffect, useRef, useState } from 'react';
-import { Button } from '@/components/site/ui/button';
+
 import {
     Dialog,
     DialogContent,
@@ -22,7 +22,7 @@ import { QuoteBand } from './QuoteBand';
 import { LocalLink } from './LocalLink';
 
 export function CertificatesPage({ lang }: { lang: Lang }) {
-    const { d, pages, preview, contact } = useLang();
+    const { d, pages, preview } = useLang();
     const labels = d.certificates;
     const [selectedId, setSelectedId] = useState<string>();
     const certificates = publishedCertificates(
@@ -84,9 +84,6 @@ export function CertificatesPage({ lang }: { lang: Lang }) {
                                 certificate={selected}
                                 lang={lang}
                                 labels={labels}
-                                downloadLabel={d.cta.download}
-                                requestLabel={d.products.notAvailable}
-                                emailHref={contact.emailHref}
                             />
                         </ul>
                     </div>
@@ -114,7 +111,7 @@ export function CertificatesPage({ lang }: { lang: Lang }) {
 }
 
 export function CertificateCarousel() {
-    const { lang, d, pages, contact } = useLang();
+    const { lang, d, pages } = useLang();
     const documents = publishedCertificates(pages.certificates, false);
     const track = useRef<HTMLUListElement>(null);
     const id = useId();
@@ -158,6 +155,7 @@ export function CertificateCarousel() {
     }
     return (
         <section
+            data-scene={glassDrop}
             className="home-quality container-page site-dark"
             aria-labelledby={id + '-heading'}
         >
@@ -231,9 +229,6 @@ export function CertificateCarousel() {
                             certificate={certificate}
                             lang={lang}
                             labels={d.certificates}
-                            downloadLabel={d.cta.download}
-                            requestLabel={d.products.notAvailable}
-                            emailHref={contact.emailHref}
                         />
                     ))}
                 </ul>
@@ -256,28 +251,15 @@ function CertificateCard({
     certificate,
     lang,
     labels,
-    downloadLabel,
-    requestLabel,
-    emailHref,
 }: {
     inactive?: boolean;
     certificate: Certificate;
     lang: Lang;
     labels: ReturnType<typeof useLang>['d']['certificates'];
-    downloadLabel: string;
-    requestLabel: string;
-    emailHref: string;
 }) {
-    const {
-        title: localizedTitle,
-        issuer,
-        validUntil,
-        image,
-        pdf,
-    } = certificate;
+    const { title: localizedTitle, issuer, validUntil, image } = certificate;
     const title =
         localizedTitle[lang] || localizedTitle[lang === 'en' ? 'tr' : 'en'];
-    const downloadName = `${downloadLabel} · ${title}`;
 
     return (
         <li className="certificate-card" inert={inactive}>
@@ -304,7 +286,7 @@ function CertificateCard({
                         </button>
                     </DialogTrigger>
                     <DialogContent
-                        className="certificate-dialog top-0 right-0 left-auto h-dvh max-w-full translate-x-0 translate-y-0 content-start overflow-auto rounded-none bg-brand-white text-brand-charcoal sm:max-w-2xl"
+                        className="certificate-dialog max-h-[92dvh] overflow-auto bg-brand-white text-brand-charcoal sm:max-w-2xl"
                         closeLabel={labels.closeView}
                         aria-describedby={undefined}
                     >
@@ -314,24 +296,8 @@ function CertificateCard({
                         <img
                             src={image}
                             alt={title}
-                            className="max-h-[67dvh] w-full object-contain"
+                            className="max-h-[76dvh] w-full object-contain"
                         />
-                        {pdf && (
-                            <Button
-                                asChild
-                                size="lg"
-                                className="w-fit justify-self-end"
-                            >
-                                <a
-                                    href={pdf}
-                                    download
-                                    aria-label={downloadName}
-                                >
-                                    <ArrowDownToLine aria-hidden="true" />
-                                    {downloadLabel}
-                                </a>
-                            </Button>
-                        )}
                     </DialogContent>
                 </Dialog>
             ) : (
@@ -364,28 +330,6 @@ function CertificateCard({
                             </div>
                         )}
                     </dl>
-                )}
-                {pdf ? (
-                    <a
-                        href={pdf}
-                        download
-                        aria-label={downloadName}
-                        className="certificate-download"
-                    >
-                        <ArrowDownToLine
-                            aria-hidden="true"
-                            className="size-4"
-                        />
-                        {downloadLabel}
-                    </a>
-                ) : (
-                    <a
-                        href={`${emailHref}?subject=${encodeURIComponent(title)}`}
-                        className="certificate-download"
-                    >
-                        {requestLabel}
-                        <ArrowUpRight aria-hidden="true" className="size-4" />
-                    </a>
                 )}
             </div>
         </li>

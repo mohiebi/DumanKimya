@@ -8,7 +8,6 @@ export interface Certificate {
     title: Localized;
     issuer: string;
     validUntil: string;
-    pdf: string | null;
     image: string | null;
 }
 
@@ -36,7 +35,6 @@ export function publishedCertificates(
             image: shared?.image
                 ? mediaUrl(['certificates', shared.image])
                 : null,
-            pdf: shared?.pdf ? mediaUrl(['certificates', shared.pdf]) : null,
         }))
         .filter(({ title }) => title.en || title.tr);
 }

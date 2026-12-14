@@ -1,7 +1,13 @@
+import { MaterialThumbnail } from './MaterialThumbnail';
 import { useHttp } from '@inertiajs/react';
-import { CheckCircle2 } from 'lucide-react';
+import {
+    ArrowLeft,
+    ArrowRight,
+    ArrowUpRight,
+    CheckCircle2,
+} from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Button } from '@/components/site/ui/button';
 import { Textarea } from '@/components/site/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -30,6 +36,14 @@ const fields = [
 export function QuoteForm({ preselect }: { preselect?: ProductId }) {
     const { lang, d, preview, catalog } = useLang();
     const f = d.form;
+    const steps = [f.detailsTitle, f.materialsTitle, f.reviewTitle];
+    const [stage, setStage] = useState(0);
+    const [missingProduct, setMissingProduct] = useState(false);
+    const heading = useRef<HTMLHeadingElement>(null);
+    function goTo(index: number) {
+        setStage(index);
+        requestAnimationFrame(() => heading.current?.focus());
+    }
     const [serverError, setServerError] = useState<ErrorKey | null>(null);
     const form = useHttp({
         company: '',
@@ -60,11 +74,38 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
 
     async function submit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
+        if (form.processing) return;
+        if (stage === 0) {
+            if (event.currentTarget.reportValidity()) goTo(1);
+            return;
+        }
+        if (stage === 1) {
+            if (!form.data.products.length) {
+                setMissingProduct(true);
+                event.currentTarget
+                    .querySelector<HTMLElement>('fieldset button')
+                    ?.focus();
+                return;
+            }
+            goTo(2);
+            return;
+        }
         if (preview) return;
         setServerError(null);
 
         try {
             await form.submit(store(), {
+                onError: (errors) => {
+                    const keys = Object.keys(errors);
+                    if (fields.some((field) => keys.includes(field.name)))
+                        goTo(0);
+                    else if (
+                        keys.some((key) =>
+                            /^(products|delivery|quantity|unit)/.test(key),
+                        )
+                    )
+                        goTo(1);
+                },
                 onHttpException: (response) => {
                     setServerError(
                         response.status === 429 ? 'rate' : 'generic',
@@ -81,6 +122,12 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
         }
     }
 
+    const selectedNames = [
+        ...catalog
+            .filter((item) => form.data.products.includes(item.id))
+            .map((item) => item.name[lang]),
+        ...(form.data.products.includes('other') ? [f.other] : []),
+    ].join(', ');
     if (form.wasSuccessful) {
         return (
             <article
@@ -113,18 +160,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                     </div>
                     <div>
                         <dt className="font-bold">{f.products}</dt>
-                        <dd>
-                            {[
-                                ...catalog
-                                    .filter((item) =>
-                                        form.data.products.includes(item.id),
-                                    )
-                                    .map((item) => item.name[lang]),
-                                ...(form.data.products.includes('other')
-                                    ? [f.other]
-                                    : []),
-                            ].join(', ')}
-                        </dd>
+                        <dd>{selectedNames}</dd>
                     </div>
                 </dl>
             </article>
@@ -139,205 +175,265 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
         { id: 'other' as const, label: f.other },
     ];
     const productError =
+        (missingProduct && !form.data.products.length
+            ? 'products'
+            : undefined) ??
         form.errors.products ??
         Object.entries(form.errors).find(([key]) =>
             key.startsWith('products.'),
         )?.[1];
 
     return (
-        <form
-            onSubmit={submit}
-            noValidate
-            className="quote-sheet grid gap-5 sm:grid-cols-2"
-            lang={lang}
-        >
-            <FormHeading number="01" title={f.detailsTitle} />
-            {fields.map(({ name, autoComplete, ...attributes }) => (
+        <form onSubmit={submit} noValidate className="quote-sheet" lang={lang}>
+            <ol className="quote-progress">
+                {steps.map((label, index) => (
+                    <li
+                        key={label}
+                        aria-current={index === stage ? 'step' : undefined}
+                        data-complete={index < stage}
+                    >
+                        <span>0{index + 1}</span> {label}
+                    </li>
+                ))}
+            </ol>
+            <h3 ref={heading} tabIndex={-1} aria-live="polite">
+                {steps[stage]}
+            </h3>
+            <div hidden={stage !== 0} className="quote-panel">
+                {fields.map(({ name, autoComplete, ...attributes }) => (
+                    <Field
+                        key={name}
+                        id={name}
+                        label={f[name]}
+                        required={'required' in attributes}
+                        error={errorMessage(form.errors[name])}
+                    >
+                        <Input
+                            className="min-h-11 bg-background"
+                            id={name}
+                            name={name}
+                            autoComplete={autoComplete}
+                            aria-invalid={Boolean(form.errors[name])}
+                            aria-describedby={
+                                form.errors[name] ? `${name}-error` : undefined
+                            }
+                            value={form.data[name]}
+                            onChange={(event) =>
+                                form.setData(name, event.target.value)
+                            }
+                            {...attributes}
+                        />
+                    </Field>
+                ))}
+            </div>
+            <div hidden={stage !== 1} className="quote-panel">
+                <fieldset
+                    className="sm:col-span-2"
+                    aria-describedby={
+                        productError ? 'products-error' : undefined
+                    }
+                >
+                    <legend className="mb-3 text-sm font-medium text-ink">
+                        {f.products}{' '}
+                        <span className="text-primary" aria-hidden="true">
+                            *
+                        </span>
+                    </legend>
+                    <div className="grid gap-2.5 sm:grid-cols-2">
+                        {products.map(({ id, label }) => {
+                            const checked = form.data.products.includes(id);
+
+                            return (
+                                <label
+                                    key={id}
+                                    className={cn(
+                                        'flex min-h-11 cursor-pointer items-center gap-3 rounded-md border bg-background px-3 py-2.5 text-sm transition-colors',
+                                        checked && 'border-primary bg-accent',
+                                    )}
+                                >
+                                    <Checkbox
+                                        checked={checked}
+                                        onCheckedChange={(selected) =>
+                                            form.setData(
+                                                'products',
+                                                selected === true
+                                                    ? [
+                                                          ...form.data.products,
+                                                          id,
+                                                      ]
+                                                    : form.data.products.filter(
+                                                          (value) =>
+                                                              value !== id,
+                                                      ),
+                                            )
+                                        }
+                                    />
+                                    <MaterialThumbnail
+                                        id={id}
+                                        className="quote-sample"
+                                    />
+                                    <span>{label}</span>
+                                </label>
+                            );
+                        })}
+                    </div>
+                    {productError && (
+                        <p
+                            id="products-error"
+                            className="mt-2 text-sm text-destructive"
+                        >
+                            {errorMessage(productError)}
+                        </p>
+                    )}
+                </fieldset>{' '}
                 <Field
-                    key={name}
-                    id={name}
-                    label={f[name]}
-                    required={'required' in attributes}
-                    error={errorMessage(form.errors[name])}
+                    id="quantity"
+                    label={f.quantity}
+                    error={errorMessage(form.errors.quantity)}
+                >
+                    <div className="flex gap-2">
+                        <Input
+                            id="quantity"
+                            inputMode="decimal"
+                            className="min-h-11 min-w-0 flex-1 bg-background"
+                            aria-invalid={Boolean(form.errors.quantity)}
+                            aria-describedby={
+                                form.errors.quantity
+                                    ? 'quantity-error'
+                                    : undefined
+                            }
+                            value={form.data.quantity}
+                            onChange={(event) =>
+                                form.setData('quantity', event.target.value)
+                            }
+                        />
+                        <select
+                            aria-label={f.unit}
+                            className="h-11 rounded-md border border-input bg-background px-3 text-sm"
+                            value={form.data.unit}
+                            onChange={(event) =>
+                                form.setData('unit', event.target.value)
+                            }
+                        >
+                            <option value="kg">{f.kg}</option>
+                            <option value="tonne">{f.tonne}</option>
+                        </select>
+                    </div>
+                </Field>
+                <Field
+                    id="delivery"
+                    label={f.delivery}
+                    error={errorMessage(form.errors.delivery)}
                 >
                     <Input
                         className="min-h-11 bg-background"
-                        id={name}
-                        name={name}
-                        autoComplete={autoComplete}
-                        aria-invalid={Boolean(form.errors[name])}
+                        id="delivery"
+                        aria-invalid={Boolean(form.errors.delivery)}
                         aria-describedby={
-                            form.errors[name] ? `${name}-error` : undefined
+                            form.errors.delivery ? 'delivery-error' : undefined
                         }
-                        value={form.data[name]}
+                        value={form.data.delivery}
                         onChange={(event) =>
-                            form.setData(name, event.target.value)
+                            form.setData('delivery', event.target.value)
                         }
-                        {...attributes}
                     />
                 </Field>
-            ))}
-            <FormHeading number="02" title={f.materialsTitle} />
-            <fieldset
-                className="sm:col-span-2"
-                aria-describedby={productError ? 'products-error' : undefined}
-            >
-                <legend className="mb-3 text-sm font-medium text-ink">
-                    {f.products}{' '}
-                    <span className="text-primary" aria-hidden="true">
-                        *
-                    </span>
-                </legend>
-                <div className="grid gap-2.5 sm:grid-cols-2">
-                    {products.map(({ id, label }) => {
-                        const checked = form.data.products.includes(id);
-
-                        return (
-                            <label
-                                key={id}
-                                className={cn(
-                                    'flex min-h-11 cursor-pointer items-center gap-3 rounded-md border bg-background px-3 py-2.5 text-sm transition-colors',
-                                    checked && 'border-primary bg-accent',
-                                )}
-                            >
-                                <Checkbox
-                                    checked={checked}
-                                    onCheckedChange={(selected) =>
-                                        form.setData(
-                                            'products',
-                                            selected === true
-                                                ? [...form.data.products, id]
-                                                : form.data.products.filter(
-                                                      (value) => value !== id,
-                                                  ),
-                                        )
-                                    }
-                                />
-                                <span>{label}</span>
-                            </label>
-                        );
-                    })}
-                </div>
-                {productError && (
-                    <p
-                        id="products-error"
-                        className="mt-2 text-sm text-destructive"
-                    >
-                        {errorMessage(productError)}
-                    </p>
-                )}
-            </fieldset>{' '}
-            <Field
-                id="quantity"
-                label={f.quantity}
-                error={errorMessage(form.errors.quantity)}
-            >
-                <div className="flex gap-2">
-                    <Input
-                        id="quantity"
-                        inputMode="decimal"
-                        className="min-h-11 min-w-0 flex-1 bg-background"
-                        aria-invalid={Boolean(form.errors.quantity)}
-                        aria-describedby={
-                            form.errors.quantity ? 'quantity-error' : undefined
-                        }
-                        value={form.data.quantity}
-                        onChange={(event) =>
-                            form.setData('quantity', event.target.value)
-                        }
-                    />
-                    <select
-                        aria-label={f.unit}
-                        className="h-11 rounded-md border border-input bg-background px-3 text-sm"
-                        value={form.data.unit}
-                        onChange={(event) =>
-                            form.setData('unit', event.target.value)
-                        }
-                    >
-                        <option value="kg">{f.kg}</option>
-                        <option value="tonne">{f.tonne}</option>
-                    </select>
-                </div>
-            </Field>
-            <Field
-                id="delivery"
-                label={f.delivery}
-                error={errorMessage(form.errors.delivery)}
-            >
-                <Input
-                    className="min-h-11 bg-background"
-                    id="delivery"
-                    aria-invalid={Boolean(form.errors.delivery)}
-                    aria-describedby={
-                        form.errors.delivery ? 'delivery-error' : undefined
-                    }
-                    value={form.data.delivery}
-                    onChange={(event) =>
-                        form.setData('delivery', event.target.value)
-                    }
-                />
-            </Field>
-            <FormHeading number="03" title={f.notesTitle} />
-            <Field
-                id="message"
-                label={f.message}
-                className="sm:col-span-2"
-                error={errorMessage(form.errors.message)}
-            >
-                <Textarea
-                    className="bg-background"
+            </div>
+            <div hidden={stage !== 2} className="quote-panel">
+                <dl className="quote-summary sm:col-span-2">
+                    {[
+                        [f.company, form.data.company],
+                        [
+                            f.contact,
+                            [
+                                form.data.contact,
+                                form.data.email,
+                                form.data.phone,
+                                form.data.country,
+                            ]
+                                .filter(Boolean)
+                                .join(' · '),
+                        ],
+                        [f.products, selectedNames],
+                        [
+                            f.quantity,
+                            form.data.quantity &&
+                                form.data.quantity + ' ' + form.data.unit,
+                        ],
+                        [f.delivery, form.data.delivery],
+                    ].map(
+                        ([label, value]) =>
+                            value && (
+                                <div key={label}>
+                                    <dt>{label}</dt>
+                                    <dd>{value}</dd>
+                                </div>
+                            ),
+                    )}
+                </dl>
+                <Field
                     id="message"
-                    rows={4}
-                    aria-invalid={Boolean(form.errors.message)}
-                    aria-describedby={
-                        form.errors.message ? 'message-error' : undefined
-                    }
-                    value={form.data.message}
-                    onChange={(event) =>
-                        form.setData('message', event.target.value)
-                    }
-                />
-            </Field>
-            <div
-                aria-hidden="true"
-                className="absolute -left-[9999px] h-px w-px overflow-hidden"
-            >
-                <label htmlFor="website">Website</label>
-                <input
-                    id="website"
-                    name="website"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={form.data.website}
-                    onChange={(event) =>
-                        form.setData('website', event.target.value)
-                    }
-                />
-            </div>
-            <div className="sm:col-span-2">
-                <label className="flex cursor-pointer items-start gap-3 text-sm">
-                    <Checkbox
-                        className="mt-0.5"
-                        checked={form.data.consent}
-                        onCheckedChange={(checked) =>
-                            form.setData('consent', checked === true)
-                        }
-                        aria-invalid={Boolean(form.errors.consent)}
+                    label={f.message}
+                    className="sm:col-span-2"
+                    error={errorMessage(form.errors.message)}
+                >
+                    <Textarea
+                        className="bg-background"
+                        id="message"
+                        rows={4}
+                        aria-invalid={Boolean(form.errors.message)}
                         aria-describedby={
-                            form.errors.consent ? 'consent-error' : undefined
+                            form.errors.message ? 'message-error' : undefined
+                        }
+                        value={form.data.message}
+                        onChange={(event) =>
+                            form.setData('message', event.target.value)
                         }
                     />
-                    <span>{f.consent}</span>
-                </label>
-                {form.errors.consent && (
-                    <p
-                        id="consent-error"
-                        className="mt-2 text-sm text-destructive"
-                    >
-                        {errorMessage(form.errors.consent)}
-                    </p>
-                )}
-            </div>
+                </Field>
+                <div
+                    aria-hidden="true"
+                    className="absolute -left-[9999px] h-px w-px overflow-hidden"
+                >
+                    <label htmlFor="website">Website</label>
+                    <input
+                        id="website"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={form.data.website}
+                        onChange={(event) =>
+                            form.setData('website', event.target.value)
+                        }
+                    />
+                </div>
+                <div className="sm:col-span-2">
+                    <label className="flex cursor-pointer items-start gap-3 text-sm">
+                        <Checkbox
+                            className="mt-0.5"
+                            checked={form.data.consent}
+                            onCheckedChange={(checked) =>
+                                form.setData('consent', checked === true)
+                            }
+                            aria-invalid={Boolean(form.errors.consent)}
+                            aria-describedby={
+                                form.errors.consent
+                                    ? 'consent-error'
+                                    : undefined
+                            }
+                        />
+                        <span>{f.consent}</span>
+                    </label>
+                    {form.errors.consent && (
+                        <p
+                            id="consent-error"
+                            className="mt-2 text-sm text-destructive"
+                        >
+                            {errorMessage(form.errors.consent)}
+                        </p>
+                    )}
+                </div>
+            </div>{' '}
             {serverError && (
                 <p
                     role="alert"
@@ -346,26 +442,39 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                     {f.errors[serverError]}
                 </p>
             )}
-            <div className="sm:col-span-2">
+            <div className="quote-actions">
+                {stage > 0 && (
+                    <button
+                        type="button"
+                        disabled={form.processing}
+                        onClick={() => goTo(stage - 1)}
+                    >
+                        <ArrowLeft className="size-4" />
+                        {f.backLabel}
+                    </button>
+                )}
                 <Button
                     type="submit"
                     size="lg"
-                    disabled={form.processing || Boolean(preview)}
+                    disabled={
+                        form.processing || (stage === 2 && Boolean(preview))
+                    }
                     className="w-full sm:w-auto"
                 >
-                    {form.processing ? f.sending : f.submit}
+                    {stage < 2 ? (
+                        <>
+                            {f.continueLabel}
+                            <ArrowRight />
+                        </>
+                    ) : (
+                        <>
+                            {form.processing ? f.sending : f.submit}
+                            <ArrowUpRight />
+                        </>
+                    )}
                 </Button>
             </div>
         </form>
-    );
-}
-
-function FormHeading({ number, title }: { number: string; title: string }) {
-    return (
-        <h3 className="flex items-baseline gap-4 text-xl tracking-tight sm:col-span-2">
-            <span className="text-sm font-bold text-brand-rust">{number}</span>
-            {title}
-        </h3>
     );
 }
 

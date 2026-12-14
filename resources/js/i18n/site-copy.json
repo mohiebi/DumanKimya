@@ -234,6 +234,9 @@
             "submit": "Send request",
             "sending": "Sending…",
             "required": "Required",
+            "continueLabel": "Continue",
+            "backLabel": "Back",
+            "reviewTitle": "Review your request",
             "detailsTitle": "Your contact details",
             "materialsTitle": "Materials and delivery",
             "notesTitle": "Additional details",
@@ -282,7 +285,7 @@
             },
             "certificates": {
                 "title": "Certificates — Duman Kimya",
-                "description": "Download Duman Kimya quality and compliance certificates as PDF."
+                "description": "View Duman Kimya quality and compliance certificates."
             },
             "about": {
                 "title": "About — Duman Kimya",
@@ -545,6 +548,9 @@
             "submit": "Talebi gönder",
             "sending": "Gönderiliyor…",
             "required": "Zorunlu",
+            "continueLabel": "Devam et",
+            "backLabel": "Geri",
+            "reviewTitle": "Talebinizi kontrol edin",
             "detailsTitle": "İletişim bilgileriniz",
             "materialsTitle": "Ürünler ve teslimat",
             "notesTitle": "Ek bilgiler",
@@ -593,7 +599,7 @@
             },
             "certificates": {
                 "title": "Sertifikalar — Duman Kimya",
-                "description": "Duman Kimya kalite ve uygunluk sertifikalarını PDF olarak indirin."
+                "description": "Duman Kimya kalite ve uygunluk sertifikalarını inceleyin."
             },
             "about": {
                 "title": "Hakkımızda — Duman Kimya",

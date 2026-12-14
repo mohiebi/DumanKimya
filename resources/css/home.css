@@ -542,23 +542,6 @@
 .home-finale .home-glass {
     background: transparent;
 }
-.finale-light {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    margin-bottom: -100svh;
-    overflow: clip;
-    z-index: -1;
-    pointer-events: none;
-    mask-image: linear-gradient(transparent, black 23%, black 75%, transparent);
-}
-.finale-light img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 75% center;
-    opacity: 0.14;
-}
 .home-finale .home-contact::after {
     content: '';
     position: absolute;
@@ -573,31 +556,9 @@
 }
 @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-        .home-finale {
-            view-timeline-name: --closing;
-        }
-        .finale-light img {
-            animation: closing-light linear both;
-            animation-timeline: --closing;
-            animation-range: contain;
-        }
         .home-finale .glass-art {
             animation-name: glass-current;
         }
-    }
-}
-@keyframes closing-light {
-    from {
-        opacity: 0;
-        transform: translateX(12%) scale(1.32);
-    }
-    48% {
-        opacity: 0.28;
-        transform: translateX(-1%) scale(1.12);
-    }
-    to {
-        opacity: 0;
-        transform: translateX(-14%) scale(1.36);
     }
 }
 @keyframes glass-current {
@@ -678,4 +639,39 @@
     display: block;
     height: 3.5rem;
     background: linear-gradient(var(--catalogue-fold), var(--studio));
+}
+
+.home-scenes {
+    background: var(--studio);
+}
+.home-scenes :is(.home-finale, .home-materials) {
+    background: transparent;
+}
+.home-scenes .home-quality {
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.53) 25% 80%,
+        transparent
+    );
+}
+.home-scenes .home-work::before {
+    display: block;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.87),
+        rgba(0, 0, 0, 0.73) 45%,
+        transparent
+    );
+}
+.home-scenes .morph-layer::after {
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.1));
+}
+@media (max-width: 55.999rem) {
+    .home-scenes .home-glass::before {
+        display: block;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.87) 38%);
+    }
+    .home-scenes .home-work::before {
+        transform: none;
+    }
 }

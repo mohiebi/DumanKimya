@@ -1,3 +1,5 @@
+import { ScrollMorph } from './ScrollMorph';
+import flow from '@/assets/glass-flow.webp';
 import {
     ArrowDown,
     ArrowUpRight,
@@ -8,7 +10,6 @@ import {
 } from 'lucide-react';
 import productionWide from '@/assets/facility/ergene-production-wide.webp';
 import ibcStacks from '@/assets/facility/ibc-stacks.webp';
-import officeEntry from '@/assets/facility/office-entry.webp';
 import officeWide from '@/assets/facility/office-wide.webp';
 import officePortrait from '@/assets/facility/office-portrait.webp';
 import { PageHeader } from './PageHeader';
@@ -49,9 +50,10 @@ function Operations({
         <section
             id={id}
             tabIndex={-1}
+            data-scene={showLink ? flow : undefined}
             className="home-work home-glass site-section site-dark"
         >
-            <GlassArt />
+            {!showLink && <GlassArt />}
             <div className="home-work-body container-page">
                 <SectionHeading
                     title={d.corporate.operationsTitle}
@@ -184,52 +186,58 @@ export function HomePage({ lang }: { lang: Lang }) {
                 </div>
                 <FacilityTour fullWidth />
             </section>
-            <section
-                id="products"
-                tabIndex={-1}
-                className="home-materials home-glass site-dark"
-                aria-labelledby="home-products-title"
-            >
-                <GlassArt src={liquidPhoto} />
-                <div className="container-page site-section">
-                    <div className="material-index">
-                        <p className="mb-5 site-kicker">{d.nav.products}</p>
-                        <h2 id="home-products-title" className="site-heading">
-                            {d.home.productsTitle}
-                        </h2>
-                        <p className="mt-4 mb-8 text-hero-muted">
-                            {d.home.productsSub}
-                        </p>
-                        <ProductList expandable />
-                        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-                            <LocalLink
-                                to={PATHS.catalogues[lang]}
-                                className="catalogue-primary"
+            <div className="morph-story home-scenes">
+                <ScrollMorph fallback={liquidPhoto} />
+                <section
+                    data-scene={liquidPhoto}
+                    id="products"
+                    tabIndex={-1}
+                    className="home-materials home-glass site-dark"
+                    aria-labelledby="home-products-title"
+                >
+                    <div className="container-page site-section">
+                        <div className="material-index">
+                            <p className="mb-5 site-kicker">{d.nav.products}</p>
+                            <h2
+                                id="home-products-title"
+                                className="site-heading"
                             >
-                                {d.catalogues.title}
-                                <ArrowUpRight
-                                    aria-hidden="true"
-                                    className="size-4"
-                                />
-                            </LocalLink>
-                            <LocalLink
-                                to={PATHS.products[lang]}
-                                className="catalogue-text-link"
-                            >
-                                {d.cta.browse}
-                                <ArrowUpRight
-                                    aria-hidden="true"
-                                    className="size-4"
-                                />
-                            </LocalLink>
+                                {d.home.productsTitle}
+                            </h2>
+                            <p className="mt-4 mb-8 text-hero-muted">
+                                {d.home.productsSub}
+                            </p>
+                            <ProductList expandable />
+                            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+                                <LocalLink
+                                    to={PATHS.catalogues[lang]}
+                                    className="catalogue-primary"
+                                >
+                                    {d.catalogues.title}
+                                    <ArrowUpRight
+                                        aria-hidden="true"
+                                        className="size-4"
+                                    />
+                                </LocalLink>
+                                <LocalLink
+                                    to={PATHS.products[lang]}
+                                    className="catalogue-text-link"
+                                >
+                                    {d.cta.browse}
+                                    <ArrowUpRight
+                                        aria-hidden="true"
+                                        className="size-4"
+                                    />
+                                </LocalLink>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </section>
-            <QuoteBand>
-                <Operations id="operations" showLink />
-                <CertificateCarousel />
-            </QuoteBand>
+                </section>
+                <QuoteBand>
+                    <Operations id="operations" showLink />
+                    <CertificateCarousel />
+                </QuoteBand>
+            </div>
         </div>
     );
 }
@@ -418,23 +426,6 @@ export function AboutPage({ lang }: { lang: Lang }) {
                             className="object-cover"
                             fetchPriority="high"
                         />
-                        <div className="company-inset">
-                            <img
-                                src={
-                                    pages.about?.shared?.gallery6
-                                        ? photos.gallery[6]
-                                        : officeEntry
-                                }
-                                alt={
-                                    pages.about?.shared?.gallery6
-                                        ? d.about.gallery[6]
-                                        : lang === 'tr'
-                                          ? 'İdari bina girişi'
-                                          : 'Office entrance'
-                                }
-                                className="object-cover"
-                            />
-                        </div>
                     </figure>
                 </div>
             </header>

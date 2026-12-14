@@ -13,11 +13,11 @@ $editorialEntries = [
     ],
 ];
 
-$defaultMenu = ['about', 'facility', 'industries', 'products', 'certificates', 'catalogues', 'articles', 'contact'];
+$defaultMenu = ['home', 'about', 'facility', 'industries', 'products', 'certificates', 'catalogues', 'articles', 'contact'];
 
 return [
     'public_product_ids' => ['liquid-caustic-soda', 'hydrogen-peroxide', 'citric-acid-monohydrate', 'calcium-chloride'],
-    'navigation_destinations' => ['home', ...$defaultMenu, 'privacy', 'custom'],
+    'navigation_destinations' => [...$defaultMenu, 'privacy', 'custom'],
 
     'legacy_news_items' => [
         [

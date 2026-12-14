@@ -28,14 +28,15 @@ test('menu drafts preview privately and publishing applies the new order and des
 
     $this->actingAs($editor)->get($edit)->assertInertia(fn ($page) => $page
         ->where('definition.title', 'Main menu')
-        ->has('definition.defaultItems', 8)
-        ->where('definition.defaultItems.0.shared.destination', 'about'));
+        ->has('definition.defaultItems', 9)
+        ->where('definition.defaultItems.0.shared.destination', 'home'));
     $this->post($save, ['content' => ['items' => $items], 'publish' => false])->assertRedirect($edit);
     $draft = DB::table('cms_page_revisions')->where('page', 'navigation')->value('id');
 
     $this->get(route('site.en.home'))->assertInertia(fn ($page) => $page
-        ->has('cmsPages.navigation.items', 8)
-        ->where('cmsPages.navigation.items.0.shared.destination', 'about'));
+        ->has('cmsPages.navigation.items', 9)
+        ->where('cmsPages.navigation.items.0.shared.destination', 'home')
+        ->where('cmsPages.navigation.items.1.shared.destination', 'about'));
     $this->get(route('cms.pages.preview', ['navigation', 'tr']))
         ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
         ->assertInertia(fn ($page) => $page
