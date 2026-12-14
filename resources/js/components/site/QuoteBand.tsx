@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import glassDrop from '@/assets/glass-drop.webp';
-import glassFlow from '@/assets/glass-flow.webp';
+import { GlassArt } from './GlassArt';
 import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/site/ui/button';
 import { PATHS } from '@/i18n/config';
@@ -25,13 +25,7 @@ export function QuoteBand({ children }: { children?: ReactNode }) {
             )}
             {children}
             <div className="home-contact home-glass">
-                <img
-                    className="glass-art"
-                    src={glassFlow}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                />
+                <GlassArt />
                 <section id="contact" className="site-dark">
                     <div className="container-page flex flex-col gap-7 py-14 md:py-18">
                         <div>

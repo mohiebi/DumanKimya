@@ -1,4 +1,4 @@
-import glassFlow from '@/assets/glass-flow.webp';
+import { GlassArt } from './GlassArt';
 import type { ReactNode } from 'react';
 import { Breadcrumbs } from './Breadcrumbs';
 
@@ -15,12 +15,7 @@ export function PageHeader({
 }) {
     return (
         <header className="public-intro home-glass site-dark">
-            <img
-                className="glass-art"
-                src={glassFlow}
-                alt=""
-                decoding="async"
-            />
+            <GlassArt eager />
             <div className="container-page pt-6 pb-12 md:pt-8 md:pb-20">
                 <Breadcrumbs items={crumbs} />
                 <div

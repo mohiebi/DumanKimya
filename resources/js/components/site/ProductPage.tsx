@@ -1,7 +1,7 @@
-import glassFlow from '@/assets/glass-flow.webp';
 import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react';
 import { publishedIndustries } from '@/data/industries';
-import { productArtwork } from '@/data/product-artwork';
+import { materialImage } from '@/data/product-artwork';
+import { MaterialThumbnail } from './MaterialThumbnail';
 import { productPath, type Product } from '@/data/products';
 import { PATHS, type Lang } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
@@ -48,7 +48,7 @@ export function ProductPage({
         ['product-quote', d.cta.quote],
     ];
     const documentRequest = `${contact.emailHref}?subject=${encodeURIComponent(`${d.corporate.documentRequest} — ${product.name[lang]}`)}`;
-    const artwork = productArtwork[product.id] ?? glassFlow;
+    const artwork = materialImage(product.id);
 
     return (
         <>
@@ -304,13 +304,8 @@ export function ProductPage({
                                         viewTransition
                                     >
                                         <span className="flex items-center gap-4 text-sm font-bold text-primary">
-                                            <img
-                                                src={
-                                                    productArtwork[item.id] ??
-                                                    glassFlow
-                                                }
-                                                loading="lazy"
-                                                alt=""
+                                            <MaterialThumbnail
+                                                id={item.id}
                                                 className="h-14 w-20 object-cover"
                                             />
                                             {item.formula}

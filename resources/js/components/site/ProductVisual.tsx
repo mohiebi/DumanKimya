@@ -1,6 +1,5 @@
-import glassFlow from '@/assets/glass-flow.webp';
 import type { ReactNode } from 'react';
-import { productArtwork } from '@/data/product-artwork';
+import { materialImage } from '@/data/product-artwork';
 import type { Product } from '@/data/products';
 
 export function ProductVisual({
@@ -16,7 +15,7 @@ export function ProductVisual({
         <div className="product-visual site-dark">
             <div className="product-visual-media" aria-hidden="true">
                 {products.map((product) => {
-                    const source = productArtwork[product.id] ?? glassFlow;
+                    const source = materialImage(product.id);
 
                     return (
                         <img

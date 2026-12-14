@@ -24,11 +24,14 @@ import { LocalLink } from './LocalLink';
 export function CertificatesPage({ lang }: { lang: Lang }) {
     const { d, pages, preview, contact } = useLang();
     const labels = d.certificates;
+    const [selectedId, setSelectedId] = useState<string>();
     const certificates = publishedCertificates(
         pages.certificates,
         preview === 'certificates',
     );
 
+    const selected =
+        certificates.find((item) => item.id === selectedId) ?? certificates[0];
     return (
         <>
             <PageHeader
@@ -56,20 +59,37 @@ export function CertificatesPage({ lang }: { lang: Lang }) {
                         {String(certificates.length).padStart(2, '0')}
                     </span>
                 </h2>
-                {certificates.length > 0 ? (
-                    <ul className="archive grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-                        {certificates.map((certificate) => (
+                {selected ? (
+                    <div className="document-library">
+                        <div className="document-index">
+                            {certificates.map((item, index) => (
+                                <button
+                                    type="button"
+                                    key={item.id}
+                                    aria-pressed={selected.id === item.id}
+                                    aria-controls="document-preview"
+                                    onClick={() => setSelectedId(item.id)}
+                                >
+                                    <span aria-hidden="true">
+                                        {String(index + 1).padStart(2, '0')}
+                                    </span>
+                                    {item.title[lang] ||
+                                        item.title[lang === 'tr' ? 'en' : 'tr']}
+                                </button>
+                            ))}
+                        </div>
+                        <ul id="document-preview" aria-live="polite">
                             <CertificateCard
-                                key={certificate.id}
-                                certificate={certificate}
+                                key={selected.id}
+                                certificate={selected}
                                 lang={lang}
                                 labels={labels}
                                 downloadLabel={d.cta.download}
                                 requestLabel={d.products.notAvailable}
                                 emailHref={contact.emailHref}
                             />
-                        ))}
-                    </ul>
+                        </ul>
+                    </div>
                 ) : (
                     <div className="flex min-h-44 flex-wrap items-center justify-between gap-5 border-y bg-surface-alt px-6 py-8 md:px-10">
                         <p className="text-muted-foreground">

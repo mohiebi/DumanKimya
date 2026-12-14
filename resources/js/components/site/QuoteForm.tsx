@@ -83,16 +83,51 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
 
     if (form.wasSuccessful) {
         return (
-            <div
+            <article
+                className="quote-letter"
                 role="status"
-                className="flex items-start gap-3 rounded-lg border border-primary/30 bg-accent p-6"
+                tabIndex={-1}
+                ref={(node) => {
+                    node?.focus();
+                }}
             >
-                <CheckCircle2
-                    className="mt-0.5 size-6 shrink-0 text-primary"
-                    aria-hidden="true"
-                />
-                <p className="text-base font-medium text-ink">{f.success}</p>
-            </div>
+                <p className="site-kicker">
+                    <CheckCircle2 className="size-5" aria-hidden="true" />
+                    {f.received}
+                </p>
+                <p className="mt-10 text-3xl tracking-tight">
+                    {f.greeting} {form.data.contact.trim()},
+                </p>
+                <p className="mt-5 max-w-lg text-lg leading-relaxed">
+                    {f.success}
+                </p>
+                <p className="mt-8">
+                    {f.signoff}
+                    <br />
+                    <strong>{f.team}</strong>
+                </p>
+                <dl className="mt-10 grid gap-3 border-t pt-5 text-sm">
+                    <div>
+                        <dt className="font-bold">{f.email}</dt>
+                        <dd>{form.data.email}</dd>
+                    </div>
+                    <div>
+                        <dt className="font-bold">{f.products}</dt>
+                        <dd>
+                            {[
+                                ...catalog
+                                    .filter((item) =>
+                                        form.data.products.includes(item.id),
+                                    )
+                                    .map((item) => item.name[lang]),
+                                ...(form.data.products.includes('other')
+                                    ? [f.other]
+                                    : []),
+                            ].join(', ')}
+                        </dd>
+                    </div>
+                </dl>
+            </article>
         );
     }
 
@@ -113,9 +148,10 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
         <form
             onSubmit={submit}
             noValidate
-            className="grid gap-5 sm:grid-cols-2"
+            className="quote-sheet grid gap-5 sm:grid-cols-2"
             lang={lang}
         >
+            <FormHeading number="01" title={f.detailsTitle} />
             {fields.map(({ name, autoComplete, ...attributes }) => (
                 <Field
                     key={name}
@@ -141,40 +177,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                     />
                 </Field>
             ))}
-
-            <Field
-                id="quantity"
-                label={f.quantity}
-                error={errorMessage(form.errors.quantity)}
-            >
-                <div className="flex gap-2">
-                    <Input
-                        id="quantity"
-                        inputMode="decimal"
-                        className="min-h-11 min-w-0 flex-1 bg-background"
-                        aria-invalid={Boolean(form.errors.quantity)}
-                        aria-describedby={
-                            form.errors.quantity ? 'quantity-error' : undefined
-                        }
-                        value={form.data.quantity}
-                        onChange={(event) =>
-                            form.setData('quantity', event.target.value)
-                        }
-                    />
-                    <select
-                        aria-label={f.unit}
-                        className="h-11 rounded-md border border-input bg-background px-3 text-sm"
-                        value={form.data.unit}
-                        onChange={(event) =>
-                            form.setData('unit', event.target.value)
-                        }
-                    >
-                        <option value="kg">{f.kg}</option>
-                        <option value="tonne">{f.tonne}</option>
-                    </select>
-                </div>
-            </Field>
-
+            <FormHeading number="02" title={f.materialsTitle} />
             <fieldset
                 className="sm:col-span-2"
                 aria-describedby={productError ? 'products-error' : undefined}
@@ -223,12 +226,42 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                         {errorMessage(productError)}
                     </p>
                 )}
-            </fieldset>
-
+            </fieldset>{' '}
+            <Field
+                id="quantity"
+                label={f.quantity}
+                error={errorMessage(form.errors.quantity)}
+            >
+                <div className="flex gap-2">
+                    <Input
+                        id="quantity"
+                        inputMode="decimal"
+                        className="min-h-11 min-w-0 flex-1 bg-background"
+                        aria-invalid={Boolean(form.errors.quantity)}
+                        aria-describedby={
+                            form.errors.quantity ? 'quantity-error' : undefined
+                        }
+                        value={form.data.quantity}
+                        onChange={(event) =>
+                            form.setData('quantity', event.target.value)
+                        }
+                    />
+                    <select
+                        aria-label={f.unit}
+                        className="h-11 rounded-md border border-input bg-background px-3 text-sm"
+                        value={form.data.unit}
+                        onChange={(event) =>
+                            form.setData('unit', event.target.value)
+                        }
+                    >
+                        <option value="kg">{f.kg}</option>
+                        <option value="tonne">{f.tonne}</option>
+                    </select>
+                </div>
+            </Field>
             <Field
                 id="delivery"
                 label={f.delivery}
-                className="sm:col-span-2"
                 error={errorMessage(form.errors.delivery)}
             >
                 <Input
@@ -244,6 +277,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                     }
                 />
             </Field>
+            <FormHeading number="03" title={f.notesTitle} />
             <Field
                 id="message"
                 label={f.message}
@@ -264,7 +298,6 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                     }
                 />
             </Field>
-
             <div
                 aria-hidden="true"
                 className="absolute -left-[9999px] h-px w-px overflow-hidden"
@@ -281,7 +314,6 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                     }
                 />
             </div>
-
             <div className="sm:col-span-2">
                 <label className="flex cursor-pointer items-start gap-3 text-sm">
                     <Checkbox
@@ -306,7 +338,6 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                     </p>
                 )}
             </div>
-
             {serverError && (
                 <p
                     role="alert"
@@ -315,7 +346,6 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                     {f.errors[serverError]}
                 </p>
             )}
-
             <div className="sm:col-span-2">
                 <Button
                     type="submit"
@@ -327,6 +357,15 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                 </Button>
             </div>
         </form>
+    );
+}
+
+function FormHeading({ number, title }: { number: string; title: string }) {
+    return (
+        <h3 className="flex items-baseline gap-4 text-xl tracking-tight sm:col-span-2">
+            <span className="text-sm font-bold text-brand-rust">{number}</span>
+            {title}
+        </h3>
     );
 }
 

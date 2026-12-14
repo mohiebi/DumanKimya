@@ -629,7 +629,6 @@
 .public-intro :is(h1, p) {
     text-shadow: 0 2px 12px var(--studio);
 }
-.company-intro,
 .story-intro {
     background:
         linear-gradient(
@@ -664,7 +663,8 @@
 .public-site #main:has(.facility-showcase) .public-intro > .container-page {
     padding-bottom: clamp(3rem, 6vw, 6rem);
 }
-.public-site #main:not(:has(.home-finale, .catalogue-reader))::after {
+.public-site
+    #main:not(:has(.home-finale, .catalogue-reader, .contact-desk))::after {
     content: '';
     display: block;
     height: clamp(5rem, 12vw, 11rem);

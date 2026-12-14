@@ -1,5 +1,4 @@
-import glassFlow from '@/assets/glass-flow.webp';
-import { productArtwork } from '@/data/product-artwork';
+import { MaterialThumbnail } from './MaterialThumbnail';
 import { ArrowRight, ArrowUpRight, BookOpen } from 'lucide-react';
 import { useState } from 'react';
 import { productPath, type Product } from '@/data/products';
@@ -109,14 +108,9 @@ export function ProductsPage({ lang }: { lang: Lang }) {
                                                         });
                                                 }}
                                             >
-                                                <img
-                                                    alt=""
+                                                <MaterialThumbnail
+                                                    id={product.id}
                                                     className="material-swatch"
-                                                    src={
-                                                        productArtwork[
-                                                            product.id
-                                                        ] ?? glassFlow
-                                                    }
                                                 />
                                                 <span>
                                                     {product.name[lang]}

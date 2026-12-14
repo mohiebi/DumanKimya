@@ -12,7 +12,7 @@ import officeEntry from '@/assets/facility/office-entry.webp';
 import officeWide from '@/assets/facility/office-wide.webp';
 import officePortrait from '@/assets/facility/office-portrait.webp';
 import { PageHeader } from './PageHeader';
-import glassFlow from '@/assets/glass-flow.webp';
+import { GlassArt } from './GlassArt';
 import liquidPhoto from '@/assets/products/liquid-caustic-soda.webp';
 import { aboutPhotos } from '@/data/facility';
 import { publishedIndustries } from '@/data/industries';
@@ -20,7 +20,7 @@ import { productPath } from '@/data/products';
 import { PATHS, type Lang } from '@/i18n/config';
 import { DICT } from '@/i18n/dict';
 import { useLang } from '@/i18n/use-lang';
-import { cn } from '@/lib/utils';
+import { SectionHeading } from './SectionHeading';
 import { Breadcrumbs } from './Breadcrumbs';
 import { CertificateCarousel } from './CertificatesPage';
 import { EditorialHero } from './EditorialHero';
@@ -37,35 +37,6 @@ const home = (lang: Lang) => ({
     to: PATHS.home[lang],
 });
 
-function SectionHeading({
-    title,
-    label,
-    sub,
-}: {
-    title: string;
-    label?: string;
-    sub?: string;
-}) {
-    return (
-        <div
-            className={cn(
-                'mb-8 grid gap-4 md:mb-10',
-                sub && 'lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-12',
-            )}
-        >
-            <div>
-                {label && <p className="mb-4 site-kicker">{label}</p>}
-                <h2 className="site-heading">{title}</h2>
-            </div>
-            {sub && (
-                <p className="max-w-sm leading-relaxed text-muted-foreground">
-                    {sub}
-                </p>
-            )}
-        </div>
-    );
-}
-
 function Operations({
     id,
     showLink = false,
@@ -80,13 +51,7 @@ function Operations({
             tabIndex={-1}
             className="home-work home-glass site-section site-dark"
         >
-            <img
-                className="glass-art"
-                src={glassFlow}
-                alt=""
-                loading="lazy"
-                decoding="async"
-            />
+            <GlassArt />
             <div className="home-work-body container-page">
                 <SectionHeading
                     title={d.corporate.operationsTitle}
@@ -225,13 +190,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 className="home-materials home-glass site-dark"
                 aria-labelledby="home-products-title"
             >
-                <img
-                    src={liquidPhoto}
-                    className="glass-art"
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                />
+                <GlassArt src={liquidPhoto} />
                 <div className="container-page site-section">
                     <div className="material-index">
                         <p className="mb-5 site-kicker">{d.nav.products}</p>
@@ -424,8 +383,8 @@ export function AboutPage({ lang }: { lang: Lang }) {
             <header className="company-intro site-dark">
                 <div className="container-page pt-10">
                     <Breadcrumbs items={[home(lang), { label: d.nav.about }]} />
-                    <div className="mt-10 grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]">
-                        <h1 className="text-[clamp(3rem,8vw,8rem)] leading-[0.94] font-normal tracking-[-0.055em] wrap-anywhere">
+                    <div className="company-lead">
+                        <h1 className="site-heading wrap-anywhere">
                             {d.about.title}
                         </h1>
                         <div>
@@ -444,7 +403,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
                             </a>
                         </div>
                     </div>
-                    <figure className="company-collage">
+                    <figure className="company-panorama">
                         <img
                             src={
                                 pages.about?.shared?.gallery3
@@ -459,21 +418,23 @@ export function AboutPage({ lang }: { lang: Lang }) {
                             className="object-cover"
                             fetchPriority="high"
                         />
-                        <img
-                            src={
-                                pages.about?.shared?.gallery6
-                                    ? photos.gallery[6]
-                                    : officeEntry
-                            }
-                            alt={
-                                pages.about?.shared?.gallery6
-                                    ? d.about.gallery[6]
-                                    : lang === 'tr'
-                                      ? 'İdari bina girişi'
-                                      : 'Office entrance'
-                            }
-                            className="object-cover"
-                        />
+                        <div className="company-inset">
+                            <img
+                                src={
+                                    pages.about?.shared?.gallery6
+                                        ? photos.gallery[6]
+                                        : officeEntry
+                                }
+                                alt={
+                                    pages.about?.shared?.gallery6
+                                        ? d.about.gallery[6]
+                                        : lang === 'tr'
+                                          ? 'İdari bina girişi'
+                                          : 'Office entrance'
+                                }
+                                className="object-cover"
+                            />
+                        </div>
                     </figure>
                 </div>
             </header>
@@ -694,12 +655,12 @@ export function ContactPage({ lang }: { lang: Lang }) {
                     <ArrowDown className="size-4" aria-hidden="true" />
                 </a>
             </PageHeader>
-            <div className="container-page grid items-start gap-10 site-section lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div className="contact-desk container-page grid items-start gap-10 site-section lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
                 <section
                     id="contact-quote"
                     tabIndex={-1}
                     aria-labelledby="form-title"
-                    className="min-w-0 border-y border-t-4 border-t-brand-orange py-7 md:py-10 lg:col-start-2 lg:row-start-1"
+                    className="min-w-0 lg:col-start-2 lg:row-start-1"
                 >
                     <h2
                         id="form-title"
