@@ -211,9 +211,61 @@
     z-index: -2;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    container-type: size;
     mask-image: linear-gradient(transparent, black 19%, black 83%, transparent);
     pointer-events: none;
+}
+.glass-scene {
+    position: absolute;
+    top: 50%;
+    left: 74%;
+    width: min(96cqw, 335cqh);
+    translate: -74% -50%;
+}
+.glass-scene > img:first-child {
+    width: 100%;
+}
+.glass-sign {
+    position: absolute;
+    translate: -50% -50%;
+    width: 5.8%;
+    padding: 0.65%;
+    background: var(--brand-charcoal);
+}
+[data-art='facility'] .glass-sign {
+    left: 88%;
+    top: 55%;
+}
+[data-art='dispatch'] .glass-sign {
+    left: 65%;
+    top: 46%;
+    width: 9%;
+}
+[data-art='sales'] .glass-sign,
+[data-art='samples'] .glass-sign {
+    width: 4.2%;
+    background: transparent;
+    padding: 0;
+    left: 75.4%;
+    top: 48%;
+}
+[data-art='samples'] .glass-sign {
+    left: 64.4%;
+    top: 56%;
+}
+@media (min-width: 56rem) {
+    .home-work .glass-scene {
+        left: 25%;
+    }
+}
+@media (max-width: 55.999rem) {
+    .glass-scene {
+        left: 50%;
+        width: min(185cqw, 310cqh);
+    }
+    .public-intro:has(.glass-art) {
+        padding-top: clamp(13rem, 48vw, 22rem);
+    }
 }
 .home-glass::before {
     content: '';
@@ -230,9 +282,7 @@
 .home-materials {
     min-height: min(94svh, 65rem);
 }
-.home-materials .glass-art {
-    object-position: 68% center;
-}
+
 .material-index {
     max-width: 39rem;
     width: 51%;
@@ -252,9 +302,7 @@
 .home-work::before {
     transform: scaleX(-1);
 }
-.home-work .glass-art {
-    object-position: 36% center;
-}
+
 .home-work-body {
     display: grid;
     grid-template-columns: 52% minmax(0, 1fr);
@@ -428,10 +476,7 @@
 .home-contact a:hover {
     background: var(--brand-yellow);
 }
-.home-contact .glass-art {
-    rotate: 180deg;
-    object-position: 36% center;
-}
+
 @media (max-width: 55.999rem) {
     .home-work-body {
         display: block;
@@ -461,16 +506,12 @@
     .home-contact {
         padding-top: clamp(13rem, 48vw, 22rem);
     }
-    .home-work .glass-art {
-        object-position: 10% center;
-    }
+
     .home-work-body,
     .home-materials > .container-page {
         padding-top: 2rem;
     }
-    .home-contact .glass-art {
-        object-position: 10% center;
-    }
+
     .home-contact #contact {
         min-height: auto;
     }
@@ -575,10 +616,6 @@
     }
 }
 
-.public-intro .glass-art {
-    rotate: 180deg;
-    object-position: 30% center;
-}
 .public-intro > .container-page {
     padding-block: clamp(2rem, 5vw, 5rem) clamp(4rem, 9vw, 9rem);
 }
@@ -596,7 +633,7 @@
             var(--studio) 38%,
             color-mix(in srgb, var(--studio) 80%, transparent)
         ),
-        url('../js/assets/glass-flow.webp') center / cover;
+        url('../js/assets/products/hydrogen-peroxide.webp') center / cover;
 }
 .public-site :is(.public-intro, .company-intro, .story-intro) nav {
     color: var(--hero-muted);
@@ -606,12 +643,7 @@
 }
 @media (max-width: 55.999rem) {
     .public-intro.home-glass::before {
-        display: block;
-        background: linear-gradient(
-            90deg,
-            var(--studio),
-            color-mix(in srgb, var(--studio) 66%, transparent)
-        );
+        display: none;
     }
 }
 
@@ -631,7 +663,7 @@
     background:
         linear-gradient(var(--brand-white), transparent 90%),
         linear-gradient(transparent 25%, var(--studio)),
-        url('../js/assets/glass-flow.webp') center 55% / cover;
+        url('../js/assets/products/liquid-caustic-soda.webp') center 55% / cover;
 }
 .catalogue-reader::after {
     content: '';

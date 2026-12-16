@@ -17,6 +17,7 @@ export function ArticlesPage() {
     return (
         <>
             <PageHeader
+                art="journal"
                 title={d.articles.title}
                 sub={d.articles.sub}
                 crumbs={[

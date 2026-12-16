@@ -12,6 +12,7 @@ export function CataloguesPreview() {
     return (
         <>
             <PageHeader
+                art="samples"
                 title={d.catalogues.title}
                 sub={d.catalogues.sub}
                 crumbs={[

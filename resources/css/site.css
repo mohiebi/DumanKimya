@@ -1305,16 +1305,7 @@ button.certificate-matte:focus-visible .certificate-expand {
 .product-data-list li:hover {
     background: color-mix(in srgb, var(--brand-amber) 7%, transparent);
 }
-.product-visual-media::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: url('../js/assets/glass-flow.webp') center / cover;
-    transform: rotate(180deg);
-    opacity: 0.22;
-    mix-blend-mode: screen;
-}
+
 .product-visual-media::after {
     z-index: 2;
 }

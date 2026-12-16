@@ -18,7 +18,7 @@ export function QuoteBand({ children }: { children?: ReactNode }) {
                 data-scene={children ? glassFlow : undefined}
                 className="home-contact home-glass"
             >
-                {!children && <GlassArt />}
+                <GlassArt art="sales" />
                 <section id="contact" className="site-dark">
                     <div className="container-page flex flex-col gap-7 py-14 md:py-18">
                         <div>

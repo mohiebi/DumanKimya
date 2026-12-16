@@ -34,6 +34,7 @@ export function CertificatesPage({ lang }: { lang: Lang }) {
     return (
         <>
             <PageHeader
+                art="quality"
                 title={labels.title}
                 sub={labels.sub}
                 crumbs={[

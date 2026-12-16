@@ -1,4 +1,4 @@
-import { GlassArt } from './GlassArt';
+import { GlassArt, type GlassVariant } from './GlassArt';
 import type { ReactNode } from 'react';
 import { Breadcrumbs } from './Breadcrumbs';
 
@@ -6,16 +6,18 @@ export function PageHeader({
     title,
     sub,
     crumbs,
+    art,
     children,
 }: {
     title: string;
     sub?: string;
     crumbs: { label: string; to?: string }[];
+    art?: GlassVariant;
     children?: ReactNode;
 }) {
     return (
         <header className="public-intro home-glass site-dark">
-            <GlassArt eager />
+            <GlassArt art={art} eager />
             <div className="container-page pt-6 pb-12 md:pt-8 md:pb-20">
                 <Breadcrumbs items={crumbs} />
                 <div

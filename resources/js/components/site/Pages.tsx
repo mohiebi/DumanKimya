@@ -51,7 +51,7 @@ function Operations({
             tabIndex={-1}
             className="home-work home-glass site-section site-dark"
         >
-            {!showLink && <GlassArt />}
+            {!showLink && <GlassArt art="dispatch" />}
             <div className="home-work-body container-page">
                 <SectionHeading
                     title={d.corporate.operationsTitle}
@@ -541,6 +541,7 @@ export function FacilityPage({ lang }: { lang: Lang }) {
     return (
         <>
             <PageHeader
+                art="facility"
                 title={d.facility.title}
                 sub={d.facility.sub}
                 crumbs={[home(lang), { label: d.nav.facility }]}
@@ -632,6 +633,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
     return (
         <>
             <PageHeader
+                art="sales"
                 title={d.contact.title}
                 sub={d.contact.sub}
                 crumbs={[home(lang), { label: d.nav.contact }]}
