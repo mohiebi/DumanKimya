@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react';
-import glassFlow from '@/assets/glass-flow.webp';
 import { GlassArt } from './GlassArt';
 import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/site/ui/button';
@@ -8,16 +6,12 @@ import { DICT } from '@/i18n/dict';
 import { useLang } from '@/i18n/use-lang';
 import { LocalLink } from './LocalLink';
 
-export function QuoteBand({ children }: { children?: ReactNode }) {
+export function QuoteBand() {
     const { lang, d } = useLang();
 
     return (
         <div className="home-finale">
-            {children}
-            <div
-                data-scene={children ? glassFlow : undefined}
-                className="home-contact home-glass"
-            >
+            <div className="home-contact home-glass">
                 <GlassArt art="sales" />
                 <section id="contact" className="site-dark">
                     <div className="container-page flex flex-col gap-7 py-14 md:py-18">

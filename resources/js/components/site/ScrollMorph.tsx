@@ -24,7 +24,14 @@ void main(){
     float front=0.16+uv.y*0.64+wave*0.08+ripple*0.03;
     float mixAmount=smoothstep(front-0.26,front+0.26,phase*1.6-0.3);
     if (continuous) {
-        mixAmount = phase + (0.5-front)*phase*(1.0-phase);
+        // Keep both materials registered as the crystal front follows the streams.
+        float edge = 0.41 + 0.38 * uv.x + 0.045 * wave + 0.025 * ripple;
+        mixAmount = smoothstep(edge - 0.26, edge + 0.26, phase * 1.2);
+        vec2 shift = vec2(0.18 * (1.0 - cropA.x), 0.0);
+        vec3 liquid = texture2D(first, (p-0.5)*cropA+0.5+shift).rgb;
+        vec3 crystal = texture2D(second, (p-0.5)*cropB+0.5+shift).rgb;
+        gl_FragColor = vec4(mix(liquid, crystal, mixAmount), 1.0);
+        return;
     }
     vec2 offset=bend*0.115;
     vec3 a=texture2D(first,(p-0.5+offset*mixAmount)*cropA+0.5).rgb;
@@ -166,9 +173,7 @@ function mountGlass(canvas: HTMLCanvasElement) {
                 gl.bindTexture(gl.TEXTURE_2D, textures[index]);
                 gl.uniform2f(
                     location,
-                    sections[index].classList.contains('home-contact')
-                        ? -Math.min(1, ratio)
-                        : Math.min(1, ratio),
+                    Math.min(1, ratio),
                     Math.min(1, 1 / ratio),
                 );
             });

@@ -679,8 +679,11 @@
 .home-scenes {
     background: var(--studio);
 }
-.home-scenes :is(.home-finale, .home-materials) {
+.home-scenes :is(.home-work, .home-materials) {
     background: transparent;
+}
+.home-scenes .morph-boundary {
+    mask-image: linear-gradient(black calc(100% - 12rem), transparent);
 }
 
 .home-scenes .home-work::before {

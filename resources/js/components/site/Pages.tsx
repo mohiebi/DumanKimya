@@ -13,7 +13,8 @@ import officeWide from '@/assets/facility/office-wide.webp';
 import officePortrait from '@/assets/facility/office-portrait.webp';
 import { PageHeader } from './PageHeader';
 import { GlassArt } from './GlassArt';
-import liquidPhoto from '@/assets/products/liquid-caustic-soda.webp';
+import liquidPhoto from '@/assets/home-liquid.webp';
+import crystalPhoto from '@/assets/home-crystal.webp';
 import { aboutPhotos } from '@/data/facility';
 import { publishedIndustries } from '@/data/industries';
 import { productPath } from '@/data/products';
@@ -231,11 +232,12 @@ export function HomePage({ lang }: { lang: Lang }) {
                         </div>
                     </div>
                 </section>
-                <QuoteBand>
+                <div data-scene={crystalPhoto}>
                     <Operations id="operations" showLink />
                     <CertificateCarousel />
-                </QuoteBand>
+                </div>
             </div>
+            <QuoteBand />
         </div>
     );
 }
