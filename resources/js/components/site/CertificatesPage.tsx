@@ -1,4 +1,3 @@
-import glassDrop from '@/assets/glass-drop.webp';
 import {
     ArrowLeft,
     ArrowRight,
@@ -155,7 +154,6 @@ export function CertificateCarousel() {
     }
     return (
         <section
-            data-scene={glassDrop}
             className="home-quality container-page site-dark"
             aria-labelledby={id + '-heading'}
         >

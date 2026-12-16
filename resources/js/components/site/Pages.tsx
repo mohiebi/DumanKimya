@@ -1,5 +1,4 @@
 import { ScrollMorph } from './ScrollMorph';
-import flow from '@/assets/glass-flow.webp';
 import {
     ArrowDown,
     ArrowUpRight,
@@ -50,7 +49,6 @@ function Operations({
         <section
             id={id}
             tabIndex={-1}
-            data-scene={showLink ? flow : undefined}
             className="home-work home-glass site-section site-dark"
         >
             {!showLink && <GlassArt />}

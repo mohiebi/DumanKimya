@@ -13,6 +13,7 @@ varying vec2 uv;
 uniform sampler2D first, second;
 uniform vec2 cropA, cropB;
 uniform float phase, progress;
+uniform bool continuous;
 
 // Use the same displacement on both sides of each chapter boundary.
 void main(){
@@ -22,6 +23,9 @@ void main(){
     vec2 p=uv+0.026*bend;
     float front=0.16+uv.y*0.64+wave*0.08+ripple*0.03;
     float mixAmount=smoothstep(front-0.26,front+0.26,phase*1.6-0.3);
+    if (continuous) {
+        mixAmount = phase + (0.5-front)*phase*(1.0-phase);
+    }
     vec2 offset=bend*0.115;
     vec3 a=texture2D(first,(p-0.5+offset*mixAmount)*cropA+0.5).rgb;
     vec3 b=texture2D(second,(p-0.5-offset*(1.0-mixAmount))*cropB+0.5).rgb;
@@ -73,6 +77,8 @@ function mountGlass(canvas: HTMLCanvasElement) {
         crops = [uniform('cropA'), uniform('cropB')];
     gl.uniform1i(uniform('first'), 0);
     gl.uniform1i(uniform('second'), 1);
+    const continuous = reader.classList.contains('home-scenes');
+    gl.uniform1i(uniform('continuous'), Number(continuous));
 
     const textures = sources.map(() => gl.createTexture());
     let frame = 0,
@@ -133,20 +139,25 @@ function mountGlass(canvas: HTMLCanvasElement) {
             );
             // Anchor each texture to its section, including variable-height mobile chapters.
             const center = height / 2;
-            const centers = sections.map((section) => {
-                const rect = section.getBoundingClientRect();
-                return rect.top + rect.height / 2;
-            });
+            const centers = continuous
+                ? []
+                : sections.map((section) => {
+                      const rect = section.getBoundingClientRect();
+                      return rect.top + rect.height / 2;
+                  });
             const next = centers.findIndex((y) => y > center);
-            const current =
-                next < 0 ? centers.length - 1 : Math.max(0, next - 1);
+            const current = continuous
+                ? 0
+                : next < 0
+                  ? centers.length - 1
+                  : Math.max(0, next - 1);
             const blend =
                 next > 0
                     ? (center - centers[current]) /
                       (centers[next] - centers[current])
                     : 0;
-            gl.uniform1f(progress, amount);
-            gl.uniform1f(phase, blend);
+            gl.uniform1f(progress, continuous ? amount * 0.4 : amount);
+            gl.uniform1f(phase, continuous ? amount : blend);
             crops.forEach((location, i) => {
                 const index = Math.min(current + i, images.length - 1);
                 const image = images[index];
