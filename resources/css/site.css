@@ -1251,8 +1251,8 @@ button.certificate-matte:focus-visible .certificate-expand {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: 5vw;
-    min-height: 78svh;
-    padding-block: clamp(3rem, 8vw, 9rem);
+    min-height: var(--page-banner-height);
+    padding-block: clamp(3rem, 5vw, 5rem);
 }
 .material-cover .product-visual-media::after {
     background:
@@ -1391,7 +1391,7 @@ button.certificate-matte:focus-visible .certificate-expand {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: clamp(38rem, 85svh, 64rem);
+    min-height: var(--page-banner-height);
 }
 .company-panorama,
 .company-panorama::after,

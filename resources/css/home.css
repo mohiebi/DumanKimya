@@ -620,8 +620,24 @@
     }
 }
 
-.public-intro > .container-page {
-    padding-block: clamp(2rem, 5vw, 5rem) clamp(4rem, 9vw, 9rem);
+.public-site {
+    --page-banner-height: clamp(36rem, 42vw, 42rem);
+}
+.public-intro {
+    align-items: start;
+}
+.public-intro > .container-page,
+.story-intro > .container-page {
+    min-height: var(--page-banner-height);
+    padding-block: clamp(2rem, 4vw, 5rem) 3rem;
+}
+@media (max-width: 55.999rem) {
+    .public-site {
+        --page-banner-height: calc(27rem + clamp(13rem, 48vw, 22rem));
+    }
+    .public-intro > .container-page {
+        min-height: 27rem;
+    }
 }
 .public-intro h1 {
     font-size: clamp(2.8rem, 7vw, 7.25rem);
@@ -656,9 +672,6 @@
     background: var(--studio);
 }
 
-.public-site #main:has(.facility-showcase) .public-intro > .container-page {
-    padding-bottom: clamp(3rem, 6vw, 6rem);
-}
 .public-site
     #main:not(:has(.home-finale, .catalogue-reader, .contact-desk))::after {
     content: '';
