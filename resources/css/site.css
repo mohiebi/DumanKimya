@@ -574,25 +574,11 @@
     place-items: center;
     overflow: hidden;
     padding: 1.25rem;
-    border: 1px solid var(--border);
-    background: color-mix(
-        in srgb,
-        var(--brand-charcoal) 6%,
-        var(--brand-white)
-    );
-}
-
-.certificate-card:nth-child(even) .certificate-matte {
-    background: color-mix(in srgb, var(--brand-orange) 6%, var(--brand-white));
+    background: transparent;
 }
 
 button.certificate-matte {
     cursor: zoom-in;
-    transition: border-color 220ms ease;
-}
-
-button.certificate-matte:hover {
-    border-color: var(--brand-orange);
 }
 
 .certificate-matte img {
@@ -1513,9 +1499,6 @@ button.certificate-matte:focus-visible .certificate-expand {
 #document-preview .certificate-matte {
     height: clamp(21rem, 56svh, 41rem);
     padding: clamp(1.25rem, 3vw, 2.5rem);
-    background:
-        linear-gradient(120deg, rgba(0, 0, 0, 0.36), rgba(0, 0, 0, 0.85)),
-        url('../js/assets/glass-flow.webp') center / cover;
 }
 #document-preview h3 {
     font-weight: 500;

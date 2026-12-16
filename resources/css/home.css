@@ -365,7 +365,6 @@
 }
 .home-quality .certificate-matte {
     height: clamp(22rem, 58svh, 40rem);
-    background: color-mix(in srgb, var(--brand-charcoal) 38%, transparent);
     padding: clamp(1rem, 2.5vw, 2.5rem);
 }
 .home-quality .certificate-matte:focus-visible {
@@ -647,13 +646,7 @@
 .home-scenes :is(.home-finale, .home-materials) {
     background: transparent;
 }
-.home-scenes .home-quality {
-    background: linear-gradient(
-        transparent,
-        rgba(0, 0, 0, 0.53) 25% 80%,
-        transparent
-    );
-}
+
 .home-scenes .home-work::before {
     display: block;
     background: linear-gradient(
