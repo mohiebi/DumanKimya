@@ -828,3 +828,124 @@
         transform: none;
     }
 }
+.glass-motion {
+    position: absolute;
+    inset: 0 0 0 50%;
+    width: 50%;
+    height: 100%;
+    opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+    [data-playing] .glass-motion {
+        opacity: 1;
+    }
+    [data-playing] .turning-leaf {
+        animation: turn-leaf 2.4s ease-in-out 450ms both;
+    }
+    [data-playing] .warehouse-light,
+    [data-playing] .truck-lamps,
+    [data-playing] .bay-reflection {
+        fill: #ffce89;
+        filter: drop-shadow(0 0 5px #ff9900);
+        animation: light-up 2s ease-out both;
+    }
+    [data-playing] .truck-lamps {
+        fill: white;
+        animation-delay: 600ms;
+    }
+    [data-playing] .bay-light {
+        fill: #ffbd71;
+        animation: open-bay 2.2s ease-in-out 1.2s both;
+    }
+    [data-playing] .bay-reflection {
+        animation-delay: 1.5s;
+    }
+    [data-playing] .tanker-hub {
+        transform-origin: 0 0;
+        animation: wheel-spin 2.8s ease-in-out 350ms both;
+    }
+    [data-playing] .sample-bubble {
+        --rise: -79px;
+        animation: bubble-rise 1.65s ease-in both;
+    }
+    [data-playing] .short-rise {
+        --rise: -23px;
+    }
+}
+@keyframes turn-leaf {
+    0%,
+    100% {
+        opacity: 0;
+    }
+    15%,
+    80% {
+        opacity: 1;
+    }
+    0% {
+        d: path('M277 281 C291 201 431 231 501 162 C397 137 286 168 277 281 Z');
+    }
+    32% {
+        d: path('M277 281 C285 170 376 139 417 53 C306 88 261 117 277 281 Z');
+    }
+    52% {
+        d: path('M277 281 C253 181 327 100 284 31 C246 94 231 139 277 281 Z');
+    }
+    75% {
+        d: path('M277 281 C255 203 133 224 121 98 C227 98 266 140 277 281 Z');
+    }
+    100% {
+        d: path('M277 281 C245 225 169 225 55 163 C176 133 264 203 277 281 Z');
+    }
+}
+@keyframes light-up {
+    from {
+        opacity: 0;
+    }
+    30% {
+        opacity: 0.95;
+    }
+    to {
+        opacity: 0.38;
+    }
+}
+@keyframes open-bay {
+    from {
+        clip-path: inset(100% 0 0) fill-box;
+        opacity: 0;
+    }
+    to {
+        clip-path: inset(0) fill-box;
+        opacity: 0.48;
+    }
+}
+@keyframes wheel-spin {
+    0% {
+        opacity: 0;
+        transform: rotate(0deg);
+    }
+    15%,
+    80% {
+        opacity: 0.88;
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(540deg);
+    }
+}
+@keyframes bubble-rise {
+    from {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+    30% {
+        opacity: 0.9;
+        transform: translate(3px, calc(var(--rise)*0.3));
+    }
+    80% {
+        opacity: 0.75;
+    }
+    to {
+        opacity: 0;
+        transform: translate(-2px, var(--rise));
+    }
+}

@@ -6,6 +6,7 @@ import journal from '@/assets/glass-journal.webp';
 import sales from '@/assets/glass-sales.webp';
 import quality from '@/assets/glass-quality.webp';
 import samples from '@/assets/glass-samples.webp';
+import { GlassMotion } from './GlassMotion';
 
 const artwork = { facility, dispatch, journal, sales, quality, samples };
 export type GlassVariant = keyof typeof artwork;
@@ -20,7 +21,7 @@ export function GlassArt({
     const scene = useRef<HTMLDivElement>(null);
     useEffect(() => {
         const element = scene.current;
-        if (!element || (art !== 'sales' && art !== 'quality')) return;
+        if (!element) return;
         const image = element.querySelector('img');
         if (!image || !('IntersectionObserver' in window)) return;
         let visible = false;
@@ -65,6 +66,7 @@ export function GlassArt({
                     loading={eager ? 'eager' : 'lazy'}
                     decoding="async"
                 />
+                <GlassMotion art={art} />
                 {art === 'sales' && (
                     <>
                         <img
