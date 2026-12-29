@@ -1,6 +1,15 @@
 <?php
 
 return [
+    'assistant' => [
+        'key' => env('DUMAN_AI_KEY'),
+        'model' => env('DUMAN_AI_MODEL', 'gpt-4.1-mini'),
+        'faq' => [
+            'How do I request a quote?' => 'Specify your materials, company, contact name and email. Review and consent before sending. Quantity and delivery details are optional.',
+            'Can I request a meeting?' => 'Include your preferred time and time zone in the request. Sales must confirm the appointment.',
+        ],
+    ],
+
 
     /*
     |--------------------------------------------------------------------------

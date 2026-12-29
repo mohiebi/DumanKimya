@@ -45,6 +45,7 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'salesAssistant' => filled(config('services.assistant.key')),
             'canManageQuotes' => $request->user()?->can('manage-quotes') ?? false,
             'canManageCms' => $request->user()?->can('manage-cms') ?? false,
             'canManageStaff' => $request->user()?->can('manage-staff') ?? false,

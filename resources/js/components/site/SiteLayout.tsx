@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { useLang } from '@/i18n/use-lang';
 import { edit } from '@/routes/cms/pages';
+import { SalesAssistant } from './SalesAssistant';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { WhatsAppButton } from './WhatsAppButton';
@@ -45,6 +46,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <CookieBanner />
             <Footer />
             <WhatsAppButton />
+            {!preview && <SalesAssistant key={lang} />}
         </div>
     );
 }

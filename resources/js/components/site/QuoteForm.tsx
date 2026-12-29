@@ -33,11 +33,33 @@ const fields = [
     required?: boolean;
 }[];
 
-export function QuoteForm({ preselect }: { preselect?: ProductId }) {
+export type QuoteDraft = {
+    company: string;
+    contact: string;
+    email: string;
+    phone: string;
+    country: string;
+    quantity: string;
+    unit: 'kg' | 'tonne';
+    products: string[];
+    delivery: string;
+    message: string;
+};
+
+export function QuoteForm({
+    preselect,
+    draft,
+    onSent,
+}: {
+    preselect?: ProductId;
+    draft?: QuoteDraft;
+    onSent?: () => void;
+}) {
+    const prefix = draft ? 'assistant-' : '';
     const { lang, d, preview, catalog } = useLang();
     const f = d.form;
     const steps = [f.detailsTitle, f.materialsTitle, f.reviewTitle];
-    const [stage, setStage] = useState(0);
+    const [stage, setStage] = useState(draft ? 2 : 0);
     const [missingProduct, setMissingProduct] = useState(false);
     const heading = useRef<HTMLHeadingElement>(null);
     function goTo(index: number) {
@@ -56,6 +78,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
         products: preselect ? [preselect] : [],
         delivery: '',
         message: '',
+        ...draft,
         consent: false,
         website: '',
         language: lang,
@@ -95,6 +118,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
 
         try {
             await form.submit(store(), {
+                onSuccess: () => { onSent?.(); },
                 onError: (errors) => {
                     const keys = Object.keys(errors);
                     if (fields.some((field) => keys.includes(field.name)))
@@ -203,19 +227,19 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                 {fields.map(({ name, autoComplete, ...attributes }) => (
                     <Field
                         key={name}
-                        id={name}
+                        id={prefix + name}
                         label={f[name]}
                         required={'required' in attributes}
                         error={errorMessage(form.errors[name])}
                     >
                         <Input
                             className="min-h-11 bg-background"
-                            id={name}
+                            id={prefix + name}
                             name={name}
                             autoComplete={autoComplete}
                             aria-invalid={Boolean(form.errors[name])}
                             aria-describedby={
-                                form.errors[name] ? `${name}-error` : undefined
+                                form.errors[name] ? `${prefix}${name}-error` : undefined
                             }
                             value={form.data[name]}
                             onChange={(event) =>
@@ -230,7 +254,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                 <fieldset
                     className="sm:col-span-2"
                     aria-describedby={
-                        productError ? 'products-error' : undefined
+                        productError ? prefix + 'products-error' : undefined
                     }
                 >
                     <legend className="mb-3 text-sm font-medium text-ink">
@@ -279,7 +303,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                     </div>
                     {productError && (
                         <p
-                            id="products-error"
+                            id={prefix + 'products-error'}
                             className="mt-2 text-sm text-destructive"
                         >
                             {errorMessage(productError)}
@@ -287,19 +311,19 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                     )}
                 </fieldset>{' '}
                 <Field
-                    id="quantity"
+                    id={prefix + 'quantity'}
                     label={f.quantity}
                     error={errorMessage(form.errors.quantity)}
                 >
                     <div className="flex gap-2">
                         <Input
-                            id="quantity"
+                            id={prefix + 'quantity'}
                             inputMode="decimal"
                             className="min-h-11 min-w-0 flex-1 bg-background"
                             aria-invalid={Boolean(form.errors.quantity)}
                             aria-describedby={
                                 form.errors.quantity
-                                    ? 'quantity-error'
+                                    ? prefix + 'quantity-error'
                                     : undefined
                             }
                             value={form.data.quantity}
@@ -321,16 +345,16 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                     </div>
                 </Field>
                 <Field
-                    id="delivery"
+                    id={prefix + 'delivery'}
                     label={f.delivery}
                     error={errorMessage(form.errors.delivery)}
                 >
                     <Input
                         className="min-h-11 bg-background"
-                        id="delivery"
+                        id={prefix + 'delivery'}
                         aria-invalid={Boolean(form.errors.delivery)}
                         aria-describedby={
-                            form.errors.delivery ? 'delivery-error' : undefined
+                            form.errors.delivery ? prefix + 'delivery-error' : undefined
                         }
                         value={form.data.delivery}
                         onChange={(event) =>
@@ -372,18 +396,18 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                     )}
                 </dl>
                 <Field
-                    id="message"
+                    id={prefix + 'message'}
                     label={f.message}
                     className="sm:col-span-2"
                     error={errorMessage(form.errors.message)}
                 >
                     <Textarea
                         className="bg-background"
-                        id="message"
+                        id={prefix + 'message'}
                         rows={4}
                         aria-invalid={Boolean(form.errors.message)}
                         aria-describedby={
-                            form.errors.message ? 'message-error' : undefined
+                            form.errors.message ? prefix + 'message-error' : undefined
                         }
                         value={form.data.message}
                         onChange={(event) =>
@@ -395,9 +419,9 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                     aria-hidden="true"
                     className="absolute -left-[9999px] h-px w-px overflow-hidden"
                 >
-                    <label htmlFor="website">Website</label>
+                    <label htmlFor={prefix + 'website'}>Website</label>
                     <input
-                        id="website"
+                        id={prefix + 'website'}
                         name="website"
                         tabIndex={-1}
                         autoComplete="off"
@@ -418,7 +442,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                             aria-invalid={Boolean(form.errors.consent)}
                             aria-describedby={
                                 form.errors.consent
-                                    ? 'consent-error'
+                                    ? prefix + 'consent-error'
                                     : undefined
                             }
                         />
@@ -426,7 +450,7 @@ export function QuoteForm({ preselect }: { preselect?: ProductId }) {
                     </label>
                     {form.errors.consent && (
                         <p
-                            id="consent-error"
+                            id={prefix + 'consent-error'}
                             className="mt-2 text-sm text-destructive"
                         >
                             {errorMessage(form.errors.consent)}
