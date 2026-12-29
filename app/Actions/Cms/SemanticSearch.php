@@ -2,6 +2,7 @@
 
 namespace App\Actions\Cms;
 
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -9,6 +10,8 @@ use Illuminate\Validation\ValidationException;
 
 class SemanticSearch
 {
+    private const MIN_SIMILARITY = 0.32;
+
     /** @param list<string> $texts
      * @return list<list<float>>
      */
@@ -59,9 +62,24 @@ class SemanticSearch
         }
         DB::transaction(function () use ($rows, $vectors): void {
             foreach ($rows as $index => $row) {
-                DB::table('assistant_passages')->where('id', $row->id)->update(['embedding' => json_encode($vectors[$index], JSON_THROW_ON_ERROR)]);
+                $updated = DB::table('assistant_passages')->where('id', $row->id)->whereNull('embedding')
+                    ->update(['embedding' => json_encode($vectors[$index], JSON_THROW_ON_ERROR)]);
+                $driver = DB::connection()->getDriverName();
+                if ($updated && in_array($driver, ['pgsql', 'mariadb'], true)) {
+                    $expression = $driver === 'pgsql' ? 'embedding::text::vector' : 'vec_fromtext(embedding)';
+                    DB::table('assistant_vectors')->insertUsing(['passage_id', 'embedding'],
+                        DB::table('assistant_passages')->select('id')->selectRaw($expression)->where('id', $row->id));
+                }
             }
         });
+    }
+
+    /** @param list<float> $vector */
+    public function nearest(Builder $passages, array $vector): Builder
+    {
+        return $passages->join('assistant_vectors as v', 'v.passage_id', '=', 'p.id')
+            ->whereVectorSimilarTo('v.embedding', $vector, minSimilarity: self::MIN_SIMILARITY)
+            ->select('s.title', 'p.excerpt')->limit(4);
     }
 
     /** @return list<array{title:string,excerpt:string}> */
@@ -74,16 +92,24 @@ class SemanticSearch
         if (! $query) {
             return [];
         }
+        $passages = DB::table('assistant_passages as p')->join('assistant_sources as s', 'p.source_id', '=', 's.id')
+            ->where('s.published', true)->whereNotNull('p.embedding');
         $best = [];
-        $rows = DB::table('assistant_passages as p')->join('assistant_sources as s', 'p.source_id', '=', 's.id')
-            ->where('s.published', true)->whereNotNull('p.embedding')->select('s.title', 'p.excerpt', 'p.embedding')->cursor();
+        if (in_array(DB::connection()->getDriverName(), ['pgsql', 'mariadb'], true)) {
+            foreach ($this->nearest($passages, $query)->get() as $row) {
+                $best[] = ['title' => $row->title, 'excerpt' => $row->excerpt];
+            }
+
+            return $best;
+        }
+        $rows = $passages->select('s.title', 'p.excerpt', 'p.embedding')->cursor();
         foreach ($rows as $row) {
             $vector = json_decode($row->embedding, true, flags: JSON_THROW_ON_ERROR);
             $score = 0.0;
             foreach ($query as $i => $value) {
                 $score += $value * $vector[$i];
             }
-            if ($score >= 0.32) {
+            if ($score >= self::MIN_SIMILARITY) {
                 $best[] = ['score' => $score, 'title' => $row->title, 'excerpt' => $row->excerpt];
                 usort($best, fn (array $a, array $b): int => $b['score'] <=> $a['score']);
                 $best = array_slice($best, 0, 4);
