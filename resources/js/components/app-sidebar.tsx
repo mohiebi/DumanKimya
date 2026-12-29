@@ -14,7 +14,12 @@ import {
     SidebarMenuItem,
     useSidebar,
 } from '@/components/ui/sidebar';
-import { cmsPages, quoteRequests, staffManagement } from '@/lib/cms-navigation';
+import {
+    cmsPages,
+    knowledgeBase,
+    quoteRequests,
+    staffManagement,
+} from '@/lib/cms-navigation';
 import { dashboard } from '@/routes';
 import type { NavItem } from '@/types';
 
@@ -23,12 +28,18 @@ const overview: NavItem[] = [
 ];
 
 export function AppSidebar() {
-    const { canManageQuotes, canManageCms, canManageStaff, cmsNavigation } =
-        usePage().props;
+    const {
+        canManageQuotes,
+        canManageCms,
+        canManageStaff,
+        canManageKnowledge,
+        cmsNavigation,
+    } = usePage().props;
     const { isMobile, setOpenMobile } = useSidebar();
     const pages = canManageCms ? cmsPages(cmsNavigation) : [];
     const operations = [
         ...(canManageQuotes ? [quoteRequests] : []),
+        ...(canManageKnowledge ? [knowledgeBase] : []),
         ...(canManageStaff ? [staffManagement] : []),
     ];
 

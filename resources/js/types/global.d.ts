@@ -15,6 +15,7 @@ declare module '@inertiajs/core' {
             canManageCms: boolean;
             canManageQuotes: boolean;
             canManageStaff: boolean;
+            canManageKnowledge: boolean;
             cmsNavigation: { key: string; title: string }[];
             [key: string]: unknown;
         };

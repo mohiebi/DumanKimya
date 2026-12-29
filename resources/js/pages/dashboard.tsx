@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { heroPhoto } from '@/data/facility';
 import {
     cmsPages,
+    knowledgeBase,
     quoteRequests,
     staffManagement,
     type CmsDestination,
@@ -11,11 +12,17 @@ import { dashboard } from '@/routes';
 import { edit } from '@/routes/cms/pages';
 
 export default function Dashboard() {
-    const { canManageCms, canManageQuotes, canManageStaff, cmsNavigation } =
-        usePage().props;
+    const {
+        canManageCms,
+        canManageQuotes,
+        canManageStaff,
+        canManageKnowledge,
+        cmsNavigation,
+    } = usePage().props;
     const pages = canManageCms ? cmsPages(cmsNavigation) : [];
     const operations = [
         ...(canManageQuotes ? [quoteRequests] : []),
+        ...(canManageKnowledge ? [knowledgeBase] : []),
         ...(canManageStaff ? [staffManagement] : []),
     ];
 

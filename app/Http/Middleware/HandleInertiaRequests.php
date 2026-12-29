@@ -49,6 +49,7 @@ class HandleInertiaRequests extends Middleware
             'canManageQuotes' => $request->user()?->can('manage-quotes') ?? false,
             'canManageCms' => $request->user()?->can('manage-cms') ?? false,
             'canManageStaff' => $request->user()?->can('manage-staff') ?? false,
+            'canManageKnowledge' => $request->user()?->can('manage-knowledge') ?? false,
             'cmsNavigation' => fn () => $request->user()?->can('manage-cms')
                 ? collect(config()->array('cms.pages'))->map(fn (array $page, string $key) => ['key' => $key, 'title' => $page['title']])->values()->all()
                 : [],

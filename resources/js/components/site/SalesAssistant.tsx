@@ -6,7 +6,7 @@ import { useLang } from '@/i18n/use-lang';
 import { chat } from '@/routes/sales-assistant';
 import { QuoteForm, type QuoteDraft } from './QuoteForm';
 
-type Turn = { customer: boolean; text: string };
+type Turn = { customer: boolean; text: string; sources?: string[] };
 
 export function SalesAssistant() {
     const { lang, d } = useLang();
@@ -56,9 +56,15 @@ export function SalesAssistant() {
                 }),
             });
             if (!response.ok) throw new Error();
-            const data: { reply: string; draft: QuoteDraft | null } =
-                await response.json();
-            setTurns((old) => [...old, { customer: false, text: data.reply }]);
+            const data: {
+                reply: string;
+                draft: QuoteDraft | null;
+                sources: string[];
+            } = await response.json();
+            setTurns((old) => [
+                ...old,
+                { customer: false, text: data.reply, sources: data.sources },
+            ]);
             setDraft(data.draft);
         } catch {
             setTurns((old) => old.slice(0, -1));
@@ -130,6 +136,21 @@ export function SalesAssistant() {
                                 }
                             >
                                 {turn.text}
+                                {turn.sources && turn.sources.length > 0 && (
+                                    <span className="mt-2 block border-t border-brand-charcoal/20 pt-2 text-xs">
+                                        <strong>
+                                            {tr ? 'Kaynaklar' : 'Sources'}
+                                        </strong>
+                                        {turn.sources.map((source) => (
+                                            <span
+                                                className="block"
+                                                key={source}
+                                            >
+                                                {source}
+                                            </span>
+                                        ))}
+                                    </span>
+                                )}
                             </p>
                         ))}
                         {busy && <p>{tr ? 'Yazıyor…' : 'Typing…'}</p>}
@@ -185,8 +206,8 @@ export function SalesAssistant() {
                     </form>
                     <p className="px-4 pb-3 text-xs">
                         {tr
-                            ? 'Mesajlar OpenAI tarafından işlenir. '
-                            : 'Messages are processed by OpenAI. '}
+                            ? 'Mesajlar OpenAI tarafından işlenir. Yanıtlanamayan soruların özetleri kaydedilebilir. '
+                            : 'Messages are processed by OpenAI. Unanswered questions may be saved as summaries. '}
                         <a className="underline" href={PATHS.privacy[lang]}>
                             {tr ? 'Gizlilik' : 'Privacy'}
                         </a>

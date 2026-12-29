@@ -1,5 +1,6 @@
 import {
     Building2,
+    BookOpenCheck,
     BookOpen,
     Factory,
     FileBadge,
@@ -14,6 +15,7 @@ import {
     type LucideIcon,
 } from 'lucide-react';
 import { NAV, type PageKey } from '@/i18n/config';
+import { index as knowledgeIndex } from '@/routes/cms/knowledge';
 import { edit } from '@/routes/cms/pages';
 import { index as quotesIndex } from '@/routes/cms/quotes';
 import { index as staffIndex } from '@/routes/cms/staff';
@@ -94,6 +96,13 @@ export function cmsPages(navigation: CmsPageLink[]): CmsDestination[] {
         return [{ ...details, title: page.title, href: edit(key) }];
     });
 }
+
+export const knowledgeBase: CmsDestination = {
+    title: 'AI knowledge base',
+    description: 'Manage FAQs, notes and PDFs for the sales assistant.',
+    href: knowledgeIndex(),
+    icon: BookOpenCheck,
+};
 
 export const quoteRequests: CmsDestination = {
     title: 'Quote requests',

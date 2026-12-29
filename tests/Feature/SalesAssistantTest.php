@@ -56,7 +56,7 @@ it('withholds an incomplete draft even if the assistant asks for review', functi
     Http::fake(['api.openai.com/*' => Http::response(['choices' => [['message' => ['content' => json_encode($answer)]]]])]);
 
     $this->postJson(route('sales-assistant.chat'), $this->chat)
-        ->assertOk()->assertExactJson(['reply' => 'Your email?', 'draft' => null]);
+        ->assertOk()->assertExactJson(['reply' => 'Your email?', 'draft' => null, 'sources' => []]);
     $this->assertDatabaseCount('quote_requests', 0);
 });
 

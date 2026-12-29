@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\InitialPasswordController;
+use App\Http\Controllers\Cms\AssistantKnowledgeController;
 use App\Http\Controllers\Cms\PageEditorController;
 use App\Http\Controllers\Cms\PageMediaController;
 use App\Http\Controllers\Cms\QuoteInboxController;
@@ -92,6 +93,14 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::prefix('dashboard/knowledge')->name('cms.knowledge.')->middleware('can:manage-knowledge')->group(function () {
+        Route::get('/', [AssistantKnowledgeController::class, 'index'])->name('index');
+        Route::post('embed', [AssistantKnowledgeController::class, 'embed'])->name('embed');
+        Route::delete('questions/{question}', [AssistantKnowledgeController::class, 'resolve'])->whereNumber('question')->name('resolve');
+        Route::post('/', [AssistantKnowledgeController::class, 'store'])->name('store');
+        Route::patch('{source}', [AssistantKnowledgeController::class, 'update'])->whereNumber('source')->name('update');
+        Route::delete('{source}', [AssistantKnowledgeController::class, 'destroy'])->whereNumber('source')->name('destroy');
+    });
     Route::prefix('dashboard/content')->name('cms.pages.')->middleware('can:manage-cms')->group(function () {
         Route::get('{page}', [PageEditorController::class, 'edit'])->name('edit');
         Route::post('{page}', [PageEditorController::class, 'store'])->name('store');
