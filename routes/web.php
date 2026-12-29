@@ -6,6 +6,7 @@ use App\Http\Controllers\Cms\PageMediaController;
 use App\Http\Controllers\Cms\QuoteInboxController;
 use App\Http\Controllers\Cms\StaffController;
 use App\Http\Controllers\QuoteRequestController;
+use App\Http\Controllers\SalesAssistantController;
 use App\Http\Controllers\SiteHomeController;
 use App\Http\Controllers\SiteProductController;
 use App\Http\Controllers\SiteResourceController;
@@ -76,6 +77,9 @@ foreach ($localizedSegments as $lang => $segments) {
             ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->defaults('lang', $lang)->name('news-entry-legacy');
     });
 }
+
+Route::post('sales-assistant', SalesAssistantController::class)
+    ->middleware('throttle:10,1')->name('sales-assistant.chat');
 
 Route::post('quote-requests', QuoteRequestController::class)->name('quote-requests.store');
 Route::get('site-media/{page}/{asset}', [PageMediaController::class, 'show'])
