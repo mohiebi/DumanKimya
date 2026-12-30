@@ -8,6 +8,13 @@ use Illuminate\Support\Facades\Storage;
 
 uses(LazilyRefreshDatabase::class);
 
+test('the document center lists published catalogue titles without exposing upload paths', function () {
+    $this->withoutVite()->get(route('site.en.home'))->assertInertia(fn ($page) => $page
+        ->where('documentCatalogues.0.id', 'product-catalogue')
+        ->where('documentCatalogues.0.en', 'Duman Kimya Product Catalogue')
+        ->missing('documentCatalogues.0.pdf'));
+});
+
 test('bilingual editorial drafts stay private until both versions are published', function () {
     $this->withoutVite();
     $section = 'articles';

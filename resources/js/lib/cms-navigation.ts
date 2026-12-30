@@ -43,7 +43,8 @@ const pageDetails: Record<
     },
     products: {
         icon: FlaskConical,
-        description: 'Catalog, specifications, and product documents.',
+        description:
+            'Product finder, search keywords, inquiry labels and document center files.',
     },
     industries: {
         icon: Factory,
@@ -106,7 +107,8 @@ export const knowledgeBase: CmsDestination = {
 
 export const quoteRequests: CmsDestination = {
     title: 'Quote requests',
-    description: 'Review inquiries and update their status.',
+    description:
+        'Review individual materials, packaging and quantities, then update inquiry status.',
     href: quotesIndex(),
     icon: Mail,
 };

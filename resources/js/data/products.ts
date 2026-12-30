@@ -13,6 +13,8 @@ export interface Product {
     slug: Localized;
     name: Localized;
     formula: string;
+    finderKeywords: Localized;
+    documentVersion: string;
     summary: Localized;
     applications: Record<Lang, string[]>;
     customers: Localized;
@@ -52,6 +54,11 @@ export function productFromEntry(
         slug: { en: en?.slug ?? id, tr: tr?.slug ?? id },
         name: { en: en?.name ?? '', tr: tr?.name ?? '' },
         formula: shared?.formula ?? '',
+        finderKeywords: {
+            en: en.finderKeywords ?? '',
+            tr: tr.finderKeywords ?? '',
+        },
+        documentVersion: shared?.documentVersion ?? '',
         summary: { en: en?.summary ?? '', tr: tr?.summary ?? '' },
         applications: {
             en: applicationLines(en?.applications),

@@ -46,6 +46,14 @@ class HandleInertiaRequests extends Middleware
                 'user' => $request->user(),
             ],
             'salesAssistant' => filled(config('services.assistant.key')),
+            'documentCatalogues' => fn () => $request->routeIs('site.*')
+                ? collect(app(ResourceLibrary::class)->published('catalogues')['items'] ?? [])
+                    ->map(fn (array $entry): array => [
+                        'id' => $entry['id'],
+                        'en' => filled($entry['en']['pdf'] ?? null) ? $entry['en']['title'] : null,
+                        'tr' => filled($entry['tr']['pdf'] ?? null) ? $entry['tr']['title'] : null,
+                    ])->values()->all()
+                : [],
             'canManageQuotes' => $request->user()?->can('manage-quotes') ?? false,
             'canManageCms' => $request->user()?->can('manage-cms') ?? false,
             'canManageStaff' => $request->user()?->can('manage-staff') ?? false,
