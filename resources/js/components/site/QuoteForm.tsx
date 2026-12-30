@@ -118,7 +118,9 @@ export function QuoteForm({
 
         try {
             await form.submit(store(), {
-                onSuccess: () => { onSent?.(); },
+                onSuccess: () => {
+                    onSent?.();
+                },
                 onError: (errors) => {
                     const keys = Object.keys(errors);
                     if (fields.some((field) => keys.includes(field.name)))
@@ -239,7 +241,9 @@ export function QuoteForm({
                             autoComplete={autoComplete}
                             aria-invalid={Boolean(form.errors[name])}
                             aria-describedby={
-                                form.errors[name] ? `${prefix}${name}-error` : undefined
+                                form.errors[name]
+                                    ? `${prefix}${name}-error`
+                                    : undefined
                             }
                             value={form.data[name]}
                             onChange={(event) =>
@@ -354,7 +358,9 @@ export function QuoteForm({
                         id={prefix + 'delivery'}
                         aria-invalid={Boolean(form.errors.delivery)}
                         aria-describedby={
-                            form.errors.delivery ? prefix + 'delivery-error' : undefined
+                            form.errors.delivery
+                                ? prefix + 'delivery-error'
+                                : undefined
                         }
                         value={form.data.delivery}
                         onChange={(event) =>
@@ -407,7 +413,9 @@ export function QuoteForm({
                         rows={4}
                         aria-invalid={Boolean(form.errors.message)}
                         aria-describedby={
-                            form.errors.message ? prefix + 'message-error' : undefined
+                            form.errors.message
+                                ? prefix + 'message-error'
+                                : undefined
                         }
                         value={form.data.message}
                         onChange={(event) =>
