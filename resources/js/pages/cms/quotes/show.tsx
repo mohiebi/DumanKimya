@@ -9,6 +9,12 @@ type Quote = {
     phone: string | null;
     country: string | null;
     products: string[];
+    items: {
+        id: string;
+        quantity: string | null;
+        unit: string;
+        packaging: string | null;
+    }[];
     quantity: string | null;
     quantity_unit: string | null;
     delivery: string | null;
@@ -35,6 +41,12 @@ export default function QuoteDetails({ quote }: { quote: Quote }) {
         ['Phone', quote.phone],
         ['Country', quote.country],
         ['Products', quote.products.map(productName).join(', ')],
+        ...quote.items.map((item) => [
+            productName(item.id),
+            [item.quantity && item.quantity + ' ' + item.unit, item.packaging]
+                .filter(Boolean)
+                .join(' · ') || 'Quantity on request',
+        ]),
         [
             'Quantity',
             [quote.quantity, quote.quantity_unit].filter(Boolean).join(' '),

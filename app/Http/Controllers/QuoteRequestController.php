@@ -47,6 +47,7 @@ class QuoteRequestController extends Controller
                 'phone' => $quote['phone'] ?? null,
                 'country' => $quote['country'] ?? null,
                 'products' => json_encode($quote['products'], JSON_THROW_ON_ERROR),
+                'items' => isset($quote['items']) ? json_encode($quote['items'], JSON_THROW_ON_ERROR) : null,
                 'quantity' => $quantity,
                 'quantity_unit' => $quantity === null ? null : $quote['unit'],
                 'delivery' => $quote['delivery'] ?? null,

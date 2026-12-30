@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\DB;
 
@@ -22,6 +23,28 @@ function quoteRequestPayload(): array
         'sourceProduct' => 'calcium-chloride',
     ];
 }
+
+test('individual material quantities and packaging reach the admin inbox', function () {
+    $items = [
+        ['id' => 'calcium-chloride', 'quantity' => '12.5', 'unit' => 'kg', 'packaging' => 'Bag'],
+        ['id' => 'liquid-caustic-soda', 'quantity' => '3', 'unit' => 'tonne', 'packaging' => 'Bulk'],
+    ];
+    $data = [...quoteRequestPayload(), 'quantity' => null, 'products' => array_column($items, 'id'), 'items' => $items];
+    $this->postJson(route('quote-requests.store'), $data)->assertCreated();
+    $this->withoutVite()->actingAs(User::factory()->create(['cms_role' => 'admin']))
+        ->get(route('cms.quotes.show', DB::table('quote_requests')->value('id')))
+        ->assertInertia(fn ($page) => $page->where('quote.items', $items)->where('quote.quantity', null));
+});
+
+test('an inquiry rejects conflicting or invalid item details', function () {
+    $item = ['id' => 'calcium-chloride', 'quantity' => '2', 'unit' => 'kg'];
+    $data = [...quoteRequestPayload(), 'quantity' => null];
+    foreach ([['id' => 'liquid-caustic-soda'], ['quantity' => '0'], ['unit' => 'liter'], ['packaging' => str_repeat('a', 151)]] as $change) {
+        $this->postJson(route('quote-requests.store'), [...$data, 'items' => [[...$item, ...$change]]])->assertUnprocessable();
+    }
+    $this->postJson(route('quote-requests.store'), [...quoteRequestPayload(), 'items' => [$item]])->assertJsonValidationErrors('quantity');
+    $this->assertDatabaseCount('quote_requests', 0);
+});
 
 test('stores a localized quote with its normalized email and quantity', function () {
     $response = $this->postJson(route('quote-requests.store'), quoteRequestPayload());
