@@ -1,4 +1,5 @@
 import { MaterialThumbnail } from './MaterialThumbnail';
+import type { InquiryItem } from './ProductTools';
 import { useHttp } from '@inertiajs/react';
 import {
     ArrowLeft,
@@ -34,6 +35,7 @@ const fields = [
 }[];
 
 export type QuoteDraft = {
+    items?: InquiryItem[];
     company: string;
     contact: string;
     email: string;
@@ -48,14 +50,16 @@ export type QuoteDraft = {
 
 export function QuoteForm({
     preselect,
+    inquiry,
     draft,
     onSent,
 }: {
     preselect?: ProductId;
+    inquiry?: InquiryItem[];
     draft?: QuoteDraft;
     onSent?: () => void;
 }) {
-    const prefix = draft ? 'assistant-' : '';
+    const prefix = inquiry ? 'inquiry-' : draft ? 'assistant-' : '';
     const { lang, d, preview, catalog } = useLang();
     const f = d.form;
     const steps = [f.detailsTitle, f.materialsTitle, f.reviewTitle];
@@ -79,6 +83,13 @@ export function QuoteForm({
         delivery: '',
         message: '',
         ...draft,
+        ...(inquiry
+            ? {
+                  products: inquiry.map((row) => row.id),
+                  items: inquiry,
+                  quantity: '',
+              }
+            : {}),
         consent: false,
         website: '',
         language: lang,
@@ -127,7 +138,9 @@ export function QuoteForm({
                         goTo(0);
                     else if (
                         keys.some((key) =>
-                            /^(products|delivery|quantity|unit)/.test(key),
+                            /^(items|products|delivery|quantity|unit)/.test(
+                                key,
+                            ),
                         )
                     )
                         goTo(1);
@@ -148,12 +161,34 @@ export function QuoteForm({
         }
     }
 
-    const selectedNames = [
-        ...catalog
-            .filter((item) => form.data.products.includes(item.id))
-            .map((item) => item.name[lang]),
-        ...(form.data.products.includes('other') ? [f.other] : []),
-    ].join(', ');
+    const lines = form.data.items;
+    function editItem(id: string, patch: Partial<InquiryItem>) {
+        if (lines)
+            form.setData(
+                'items',
+                lines.map((row) =>
+                    row.id === id ? { ...row, ...patch } : row,
+                ),
+            );
+    }
+    const selectedNames = lines
+        ? lines
+              .map((row) =>
+                  [
+                      catalog.find((p) => p.id === row.id)?.name[lang],
+                      row.quantity && row.quantity + ' ' + row.unit,
+                      row.packaging,
+                  ]
+                      .filter(Boolean)
+                      .join(' · '),
+              )
+              .join('; ')
+        : [
+              ...catalog
+                  .filter((item) => form.data.products.includes(item.id))
+                  .map((item) => item.name[lang]),
+              ...(form.data.products.includes('other') ? [f.other] : []),
+          ].join(', ');
     if (form.wasSuccessful) {
         return (
             <article
@@ -255,99 +290,170 @@ export function QuoteForm({
                 ))}
             </div>
             <div hidden={stage !== 1} className="quote-panel">
-                <fieldset
-                    className="sm:col-span-2"
-                    aria-describedby={
-                        productError ? prefix + 'products-error' : undefined
-                    }
-                >
-                    <legend className="mb-3 text-sm font-medium text-ink">
-                        {f.products}{' '}
-                        <span className="text-primary" aria-hidden="true">
-                            *
-                        </span>
-                    </legend>
-                    <div className="grid gap-2.5 sm:grid-cols-2">
-                        {products.map(({ id, label }) => {
-                            const checked = form.data.products.includes(id);
-
-                            return (
-                                <label
-                                    key={id}
-                                    className={cn(
-                                        'flex min-h-11 cursor-pointer items-center gap-3 rounded-md border bg-background px-3 py-2.5 text-sm transition-colors',
-                                        checked && 'border-primary bg-accent',
-                                    )}
-                                >
-                                    <Checkbox
-                                        checked={checked}
-                                        onCheckedChange={(selected) =>
-                                            form.setData(
-                                                'products',
-                                                selected === true
-                                                    ? [
-                                                          ...form.data.products,
-                                                          id,
-                                                      ]
-                                                    : form.data.products.filter(
-                                                          (value) =>
-                                                              value !== id,
-                                                      ),
-                                            )
-                                        }
-                                    />
-                                    <MaterialThumbnail
-                                        id={id}
-                                        className="quote-sample"
-                                    />
-                                    <span>{label}</span>
-                                </label>
-                            );
-                        })}
-                    </div>
-                    {productError && (
-                        <p
-                            id={prefix + 'products-error'}
-                            className="mt-2 text-sm text-destructive"
+                {lines ? (
+                    lines.map((row) => (
+                        <fieldset
+                            key={row.id}
+                            className="grid gap-3 sm:col-span-2 sm:grid-cols-3"
                         >
-                            {errorMessage(productError)}
-                        </p>
-                    )}
-                </fieldset>{' '}
-                <Field
-                    id={prefix + 'quantity'}
-                    label={f.quantity}
-                    error={errorMessage(form.errors.quantity)}
-                >
-                    <div className="flex gap-2">
-                        <Input
-                            id={prefix + 'quantity'}
-                            inputMode="decimal"
-                            className="min-h-11 min-w-0 flex-1 bg-background"
-                            aria-invalid={Boolean(form.errors.quantity)}
+                            <legend className="mb-2 font-bold">
+                                {
+                                    catalog.find((p) => p.id === row.id)?.name[
+                                        lang
+                                    ]
+                                }
+                            </legend>
+                            <label>
+                                {f.quantity}
+                                <Input
+                                    inputMode="decimal"
+                                    maxLength={20}
+                                    value={row.quantity}
+                                    onChange={(event) =>
+                                        editItem(row.id, {
+                                            quantity: event.target.value,
+                                        })
+                                    }
+                                />
+                            </label>
+                            <label>
+                                {f.unit}
+                                <select
+                                    className="block h-10 w-full rounded-md border bg-background"
+                                    value={row.unit}
+                                    onChange={(event) =>
+                                        editItem(row.id, {
+                                            unit: event.target.value,
+                                        })
+                                    }
+                                >
+                                    <option value="kg">{f.kg}</option>
+                                    <option value="tonne">{f.tonne}</option>
+                                </select>
+                            </label>
+                            <label>
+                                {d.products.packaging}
+                                <Input
+                                    maxLength={150}
+                                    value={row.packaging}
+                                    onChange={(event) =>
+                                        editItem(row.id, {
+                                            packaging: event.target.value,
+                                        })
+                                    }
+                                />
+                            </label>
+                        </fieldset>
+                    ))
+                ) : (
+                    <>
+                        <fieldset
+                            className="sm:col-span-2"
                             aria-describedby={
-                                form.errors.quantity
-                                    ? prefix + 'quantity-error'
+                                productError
+                                    ? prefix + 'products-error'
                                     : undefined
                             }
-                            value={form.data.quantity}
-                            onChange={(event) =>
-                                form.setData('quantity', event.target.value)
-                            }
-                        />
-                        <select
-                            aria-label={f.unit}
-                            className="h-11 rounded-md border border-input bg-background px-3 text-sm"
-                            value={form.data.unit}
-                            onChange={(event) =>
-                                form.setData('unit', event.target.value)
-                            }
                         >
-                            <option value="kg">{f.kg}</option>
-                            <option value="tonne">{f.tonne}</option>
-                        </select>
-                    </div>
-                </Field>
+                            <legend className="mb-3 text-sm font-medium text-ink">
+                                {f.products}{' '}
+                                <span
+                                    className="text-primary"
+                                    aria-hidden="true"
+                                >
+                                    *
+                                </span>
+                            </legend>
+                            <div className="grid gap-2.5 sm:grid-cols-2">
+                                {products.map(({ id, label }) => {
+                                    const checked =
+                                        form.data.products.includes(id);
+
+                                    return (
+                                        <label
+                                            key={id}
+                                            className={cn(
+                                                'flex min-h-11 cursor-pointer items-center gap-3 rounded-md border bg-background px-3 py-2.5 text-sm transition-colors',
+                                                checked &&
+                                                    'border-primary bg-accent',
+                                            )}
+                                        >
+                                            <Checkbox
+                                                checked={checked}
+                                                onCheckedChange={(selected) =>
+                                                    form.setData(
+                                                        'products',
+                                                        selected === true
+                                                            ? [
+                                                                  ...form.data
+                                                                      .products,
+                                                                  id,
+                                                              ]
+                                                            : form.data.products.filter(
+                                                                  (value) =>
+                                                                      value !==
+                                                                      id,
+                                                              ),
+                                                    )
+                                                }
+                                            />
+                                            <MaterialThumbnail
+                                                id={id}
+                                                className="quote-sample"
+                                            />
+                                            <span>{label}</span>
+                                        </label>
+                                    );
+                                })}
+                            </div>
+                            {productError && (
+                                <p
+                                    id={prefix + 'products-error'}
+                                    className="mt-2 text-sm text-destructive"
+                                >
+                                    {errorMessage(productError)}
+                                </p>
+                            )}
+                        </fieldset>{' '}
+                        <Field
+                            id={prefix + 'quantity'}
+                            label={f.quantity}
+                            error={errorMessage(form.errors.quantity)}
+                        >
+                            <div className="flex gap-2">
+                                <Input
+                                    id={prefix + 'quantity'}
+                                    inputMode="decimal"
+                                    className="min-h-11 min-w-0 flex-1 bg-background"
+                                    aria-invalid={Boolean(form.errors.quantity)}
+                                    aria-describedby={
+                                        form.errors.quantity
+                                            ? prefix + 'quantity-error'
+                                            : undefined
+                                    }
+                                    value={form.data.quantity}
+                                    onChange={(event) =>
+                                        form.setData(
+                                            'quantity',
+                                            event.target.value,
+                                        )
+                                    }
+                                />
+                                <select
+                                    aria-label={f.unit}
+                                    className="h-11 rounded-md border border-input bg-background px-3 text-sm"
+                                    value={form.data.unit}
+                                    onChange={(event) =>
+                                        form.setData('unit', event.target.value)
+                                    }
+                                >
+                                    <option value="kg">{f.kg}</option>
+                                    <option value="tonne">{f.tonne}</option>
+                                </select>
+                            </div>
+                        </Field>
+                    </>
+                )}
                 <Field
                     id={prefix + 'delivery'}
                     label={f.delivery}
@@ -369,6 +475,16 @@ export function QuoteForm({
                     />
                 </Field>
             </div>
+            {lines &&
+                Object.keys(form.errors).some(
+                    (k) => k.startsWith('items') || k.startsWith('products'),
+                ) && (
+                    <p role="alert">
+                        {lang === 'tr'
+                            ? 'Listeyi ve miktarları kontrol edin.'
+                            : 'Check your list and quantities.'}
+                    </p>
+                )}
             <div hidden={stage !== 2} className="quote-panel">
                 <dl className="quote-summary sm:col-span-2">
                     {[

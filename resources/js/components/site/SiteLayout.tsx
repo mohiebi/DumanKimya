@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { useLang } from '@/i18n/use-lang';
 import { edit } from '@/routes/cms/pages';
 import { SalesAssistant } from './SalesAssistant';
+import { ProductTools } from './ProductTools';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { WhatsAppButton } from './WhatsAppButton';
@@ -40,13 +41,15 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 </p>
             )}
             <Header key={pathname} />
-            <main id="main" tabIndex={-1} className="flex-1">
-                {children}
-            </main>
-            <CookieBanner />
-            <Footer />
-            <WhatsAppButton />
-            {!preview && <SalesAssistant key={lang} />}
+            <ProductTools>
+                <main id="main" tabIndex={-1} className="flex-1">
+                    {children}
+                </main>
+                <CookieBanner />
+                <Footer />
+                <WhatsAppButton />
+                {!preview && <SalesAssistant key={lang} />}
+            </ProductTools>
         </div>
     );
 }

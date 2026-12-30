@@ -4,12 +4,18 @@ import { useEffect, useRef, useState } from 'react';
 import { PATHS } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
 import { chat } from '@/routes/sales-assistant';
+import { ProductLinks } from './ProductTools';
 import { QuoteForm, type QuoteDraft } from './QuoteForm';
 
-type Turn = { customer: boolean; text: string; sources?: string[] };
+type Turn = {
+    customer: boolean;
+    text: string;
+    sources?: string[];
+    recommendations?: string[];
+};
 
 export function SalesAssistant() {
-    const { lang, d } = useLang();
+    const { lang, d, catalog } = useLang();
     const enabled = usePage<{ salesAssistant: boolean }>().props.salesAssistant;
     const tr = lang === 'tr';
     const title = tr ? 'Yapay zekâ satış asistanı' : 'AI sales assistant';
@@ -28,6 +34,20 @@ export function SalesAssistant() {
         if (log.current) log.current.scrollTop = log.current.scrollHeight;
     }, [turns, busy]);
 
+    useEffect(() => {
+        function ask(event: Event) {
+            if (
+                event instanceof CustomEvent &&
+                typeof event.detail === 'string' &&
+                !busy
+            ) {
+                setMessage(event.detail.slice(0, 1200));
+                panel.current?.showModal();
+            }
+        }
+        window.addEventListener('duman:ask', ask);
+        return () => window.removeEventListener('duman:ask', ask);
+    }, [busy]);
     if (!enabled) return null;
 
     async function send(text: string) {
@@ -60,10 +80,16 @@ export function SalesAssistant() {
                 reply: string;
                 draft: QuoteDraft | null;
                 sources: string[];
+                recommendations: string[];
             } = await response.json();
             setTurns((old) => [
                 ...old,
-                { customer: false, text: data.reply, sources: data.sources },
+                {
+                    customer: false,
+                    text: data.reply,
+                    sources: data.sources,
+                    recommendations: data.recommendations,
+                },
             ]);
             setDraft(data.draft);
         } catch {
@@ -126,7 +152,7 @@ export function SalesAssistant() {
                                 </button>
                             ))}
                         {turns.map((turn, i) => (
-                            <p
+                            <div
                                 key={i}
                                 className={
                                     'rounded-xl p-3 [overflow-wrap:anywhere] whitespace-pre-wrap ' +
@@ -151,7 +177,19 @@ export function SalesAssistant() {
                                         ))}
                                     </span>
                                 )}
-                            </p>
+                                {catalog
+                                    .filter((p) =>
+                                        turn.recommendations?.includes(p.id),
+                                    )
+                                    .map((p) => (
+                                        <div
+                                            key={p.id}
+                                            className="mt-3 border-t pt-2"
+                                        >
+                                            <ProductLinks product={p} />
+                                        </div>
+                                    ))}
+                            </div>
                         ))}
                         {busy && <p>{tr ? 'Yazıyor…' : 'Typing…'}</p>}
                         {failed && (

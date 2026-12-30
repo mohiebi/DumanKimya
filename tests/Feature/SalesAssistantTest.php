@@ -14,6 +14,22 @@ beforeEach(function () {
     ];
 });
 
+it('returns only published recommendations and transfers item quantities into the review', function () {
+    $item = ['id' => 'calcium-chloride', 'quantity' => '5', 'unit' => 'kg', 'packaging' => 'Bag'];
+    $draft = [...$this->draft, 'products' => [$item['id']], 'items' => [$item]];
+    $answer = ['reply' => 'Please review', 'review' => true, 'draft' => $draft, 'recommendations' => [$item['id']]];
+    $sequence = Http::sequence();
+    foreach ([$answer, [...$answer, 'recommendations' => ['not-published']], [...$answer, 'draft' => [...$draft, 'products' => ['other']]]] as $reply) {
+        $sequence->push(['choices' => [['message' => ['content' => json_encode($reply)]]]]);
+    }
+    Http::fake(['api.openai.com/*' => $sequence]);
+    $this->postJson(route('sales-assistant.chat'), $this->chat)->assertOk()
+        ->assertJsonPath('recommendations.0', $item['id'])->assertJsonPath('draft.items.0', $item);
+    $this->postJson(route('sales-assistant.chat'), $this->chat)->assertStatus(502);
+    $this->postJson(route('sales-assistant.chat'), $this->chat)->assertStatus(502);
+    $this->assertDatabaseCount('quote_requests', 0);
+});
+
 it('stays disabled without a key', function () {
     config(['services.assistant.key' => null]);
     $this->postJson(route('sales-assistant.chat'), $this->chat)->assertNotFound();
@@ -56,7 +72,7 @@ it('withholds an incomplete draft even if the assistant asks for review', functi
     Http::fake(['api.openai.com/*' => Http::response(['choices' => [['message' => ['content' => json_encode($answer)]]]])]);
 
     $this->postJson(route('sales-assistant.chat'), $this->chat)
-        ->assertOk()->assertExactJson(['reply' => 'Your email?', 'draft' => null, 'sources' => []]);
+        ->assertOk()->assertExactJson(['reply' => 'Your email?', 'draft' => null, 'sources' => [], 'recommendations' => []]);
     $this->assertDatabaseCount('quote_requests', 0);
 });
 

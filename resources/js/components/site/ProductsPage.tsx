@@ -1,4 +1,5 @@
 import { MaterialThumbnail } from './MaterialThumbnail';
+import { AddProduct } from './ProductTools';
 import { ArrowRight, ArrowUpRight, BookOpen } from 'lucide-react';
 import { useState } from 'react';
 import { productPath, type Product } from '@/data/products';
@@ -189,6 +190,7 @@ export function ProductsPage({ lang }: { lang: Lang }) {
                                             aria-hidden="true"
                                         />
                                     </LocalLink>
+                                    <AddProduct id={selected.id} />
                                 </div>
                             </ProductVisual>
                         </div>

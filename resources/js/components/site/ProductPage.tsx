@@ -8,6 +8,7 @@ import { useLang } from '@/i18n/use-lang';
 import { previewProduct } from '@/routes/cms/pages';
 import { Breadcrumbs } from './Breadcrumbs';
 import { LocalLink } from './LocalLink';
+import { AddProduct } from './ProductTools';
 import { QuoteForm } from './QuoteForm';
 
 export function ProductPage({
@@ -77,6 +78,7 @@ export function ProductPage({
                             <h1 className="mt-8 site-heading wrap-anywhere">
                                 {product.name[lang]}
                             </h1>
+                            <AddProduct id={product.id} />
                             <p className="mt-5 text-lg">
                                 {product.summary[lang]}
                             </p>
