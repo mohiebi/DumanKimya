@@ -6,7 +6,7 @@ import {
     Pause,
     Play,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import factoryExterior from '@/assets/facility/factory-exterior.webp';
 import warehousePortrait from '@/assets/facility/warehouse-portrait.webp';
 import hall from '@/assets/facility/hall-sunlight.webp';
@@ -24,6 +24,26 @@ export function Hero() {
     const h = d.home;
     const [active, setActive] = useState(0);
     const [paused, setPaused] = useState(Boolean(preview));
+    const hero = useRef<HTMLElement>(null);
+    const [visible, setVisible] = useState(false);
+
+    useEffect(() => {
+        const element = hero.current;
+        if (!element) return;
+        let inView = false;
+        const sync = () => setVisible(inView && !document.hidden);
+        const observer = new IntersectionObserver(([entry]) => {
+            inView = entry.isIntersecting;
+            sync();
+        });
+        observer.observe(element);
+        document.addEventListener('visibilitychange', sync);
+        return () => {
+            observer.disconnect();
+            document.removeEventListener('visibilitychange', sync);
+        };
+    }, []);
+
     const tr = lang === 'tr';
     const slides = [
         {
@@ -77,7 +97,9 @@ export function Hero() {
 
     return (
         <section
+            ref={hero}
             className="home-hero site-dark"
+            data-playing={visible && !paused}
             aria-label={h.sections}
             onKeyDown={(event) => {
                 if (event.key === 'ArrowRight') select(active + 1);
@@ -160,11 +182,6 @@ export function Hero() {
                         progress={
                             <i
                                 aria-hidden="true"
-                                style={{
-                                    animationPlayState: paused
-                                        ? 'paused'
-                                        : 'running',
-                                }}
                                 onAnimationEnd={() =>
                                     setActive((active + 1) % count)
                                 }

@@ -1,7 +1,6 @@
 import { QuoteBand } from '@/components/site/QuoteBand';
 import { ArrowLeft } from 'lucide-react';
 import { ArticleBody } from '@/components/site/ArticlesPage';
-import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { LocalLink } from '@/components/site/LocalLink';
 import { articleImage } from '@/data/articles';
 import { PATHS, type Lang } from '@/i18n/config';
@@ -37,16 +36,6 @@ export default function SiteResource({
                 <div className="story-progress" aria-hidden="true" />
                 <header className="story-intro site-dark">
                     <div className="container-page pt-10">
-                        <Breadcrumbs
-                            items={[
-                                { label: d.nav.home, to: PATHS.home[lang] },
-                                {
-                                    label: d.nav.articles,
-                                    to: PATHS.articles[lang],
-                                },
-                                { label: title ?? '' },
-                            ]}
-                        />
                         <div className="mx-auto max-w-5xl py-10 md:py-20">
                             <h1 className="site-heading wrap-anywhere">
                                 {title}

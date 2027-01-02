@@ -778,12 +778,6 @@ button.certificate-matte:focus-visible .certificate-expand {
 .gallery-index {
     min-width: 0;
 }
-.gallery-index nav {
-    color: var(--hero-muted);
-}
-.gallery-index nav a:hover {
-    color: var(--brand-amber);
-}
 .gallery-index .catalog-selector li[data-active='true'] {
     --selector-background: var(--brand-charcoal);
 }
@@ -1264,12 +1258,6 @@ button.certificate-matte:focus-visible .certificate-expand {
 .material-identity .product-formula {
     font-size: clamp(2rem, 14cqi, 9rem);
 }
-.material-cover nav {
-    color: var(--hero-muted);
-}
-.material-cover nav a:hover {
-    color: var(--brand-amber);
-}
 :is(.material-cover, .material-gallery) h1,
 .product-content .product-section-title {
     font-weight: 550;
@@ -1386,7 +1374,7 @@ button.certificate-matte:focus-visible .certificate-expand {
 .company-intro > .container-page {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
     min-height: var(--page-banner-height);
 }
 .company-panorama,
@@ -1412,7 +1400,7 @@ button.certificate-matte:focus-visible .certificate-expand {
         linear-gradient(0deg, rgba(0, 0, 0, 0.65), transparent 60%);
 }
 .company-lead {
-    padding-block: 6rem;
+    padding-block: clamp(3rem, 5vw, 5rem);
     width: min(58%, 45rem);
 }
 .company-lead h1 {

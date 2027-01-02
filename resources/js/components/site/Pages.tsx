@@ -22,7 +22,6 @@ import { PATHS, type Lang } from '@/i18n/config';
 import { DICT } from '@/i18n/dict';
 import { useLang } from '@/i18n/use-lang';
 import { SectionHeading } from './SectionHeading';
-import { Breadcrumbs } from './Breadcrumbs';
 import { CertificateCarousel } from './CertificatesPage';
 import { EditorialHero } from './EditorialHero';
 import { FacilityTour } from './FacilityTour';
@@ -32,11 +31,6 @@ import { LogoReveal } from './LogoReveal';
 import { ProductList } from './ProductList';
 import { QuoteBand } from './QuoteBand';
 import { QuoteForm } from './QuoteForm';
-
-const home = (lang: Lang) => ({
-    label: DICT[lang].nav.home,
-    to: PATHS.home[lang],
-});
 
 function Operations({
     id,
@@ -257,7 +251,6 @@ export function IndustriesPage({ lang }: { lang: Lang }) {
                         : d.industries.title
                 }
                 summary={d.industries.sub}
-                breadcrumbs={[home(lang), { label: d.nav.industries }]}
             >
                 <a
                     href={
@@ -391,7 +384,6 @@ export function AboutPage({ lang }: { lang: Lang }) {
         <>
             <header className="company-intro site-dark">
                 <div className="container-page pt-10">
-                    <Breadcrumbs items={[home(lang), { label: d.nav.about }]} />
                     <div className="company-lead">
                         <h1 className="site-heading wrap-anywhere">
                             {d.about.title}
@@ -538,7 +530,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
 
 const siteGrounds = [1, 3, 4, 6];
 
-export function FacilityPage({ lang }: { lang: Lang }) {
+export function FacilityPage() {
     const { d } = useLang();
 
     return (
@@ -547,7 +539,6 @@ export function FacilityPage({ lang }: { lang: Lang }) {
                 art="facility"
                 title={d.facility.title}
                 sub={d.facility.sub}
-                crumbs={[home(lang), { label: d.nav.facility }]}
             />
             <div className="home-company facility-showcase site-dark">
                 <FacilityTour id="facility-tour" fullWidth />
@@ -635,12 +626,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
 
     return (
         <>
-            <PageHeader
-                art="sales"
-                title={d.contact.title}
-                sub={d.contact.sub}
-                crumbs={[home(lang), { label: d.nav.contact }]}
-            >
+            <PageHeader art="sales" title={d.contact.title} sub={d.contact.sub}>
                 <a
                     href="#contact-quote"
                     className="catalogue-primary mt-6 lg:hidden"
@@ -750,11 +736,7 @@ export function PrivacyPage({ lang }: { lang: Lang }) {
 
     return (
         <>
-            <PageHeader
-                title={d.privacy.title}
-                art="journal"
-                crumbs={[home(lang), { label: d.nav.privacy }]}
-            >
+            <PageHeader title={d.privacy.title} art="journal">
                 <nav
                     className="mt-7 flex flex-wrap gap-3 text-sm font-bold"
                     aria-label={d.privacy.title}

@@ -57,10 +57,17 @@
 }
 .hero-scene img {
     object-position: center 40%;
-    transition: transform 8s linear;
 }
 .hero-scene[data-current='true'] img {
-    transform: scale(1.045);
+    animation: hero-zoom 7s linear both;
+}
+.home-hero[data-playing='false'] :is(.hero-deck i, .hero-scene img) {
+    animation-play-state: paused;
+}
+@keyframes hero-zoom {
+    from {
+        transform: scale(1.045);
+    }
 }
 .home-hero::after {
     content: '';
@@ -903,12 +910,6 @@
             color-mix(in srgb, var(--studio) 80%, transparent)
         ),
         url('../js/assets/products/hydrogen-peroxide.webp') center / cover;
-}
-.public-site :is(.public-intro, .company-intro, .story-intro) nav {
-    color: var(--hero-muted);
-}
-.public-site :is(.public-intro, .company-intro, .story-intro) nav a:hover {
-    color: var(--brand-amber);
 }
 @media (max-width: 55.999rem) {
     .public-intro.home-glass::before {

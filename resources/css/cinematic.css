@@ -8,8 +8,7 @@
     background: transparent;
 }
 .public-site .site-header > div,
-.hero-glass,
-.site-crumbs {
+.hero-glass {
     background:
         linear-gradient(175deg, #ffffff17, transparent 50%),
         color-mix(in srgb, var(--hero-bg) 76%, transparent);
@@ -191,19 +190,7 @@
     ) {
     font-weight: 700;
 }
-.site-crumbs {
-    width: fit-content;
-    max-width: 100%;
-    padding: 0.65rem 1rem;
-    font-size: 0.8125rem;
-    overflow-wrap: anywhere;
-}
-.site-crumbs li {
-    min-width: 0;
-}
-.site-crumbs [aria-current] {
-    font-weight: 700;
-}
+
 :is(.public-intro, .company-intro, .operations-cover, .story-intro)
     > .container-page,
 .gallery-grid,
@@ -243,6 +230,15 @@
 .public-site .product-content :is(section[id], div[id]) {
     scroll-margin-top: 10rem;
 }
+.public-site main .quote-sheet :is(h3, input, select, textarea, button) {
+    scroll-margin-block: 7rem 5rem;
+}
+.public-site
+    .product-content
+    .quote-sheet
+    :is(h3, input, select, textarea, button) {
+    scroll-margin-top: 10rem;
+}
 #document-preview,
 .story-photo,
 #industry-index > .lg\:sticky {
@@ -278,7 +274,7 @@
         .home-contact a,
         .quote-actions button[type='submit'],
         #industry-index article a,
-        .public-intro nav:not(.site-crumbs) a,
+        .public-intro nav a,
         .company-lead a
     ) {
     border-radius: 99rem;
@@ -291,7 +287,7 @@
     main
     :is(
         .material-link,
-        .public-intro nav:not(.site-crumbs) a,
+        .public-intro nav a,
         .company-lead a,
         .quote-actions button[type='submit']
     ) {
@@ -311,7 +307,7 @@
         .home-contact a,
         .quote-actions button[type='submit'],
         #industry-index article a,
-        .public-intro nav:not(.site-crumbs) a,
+        .public-intro nav a,
         .company-lead a
     ):is(:hover, :focus-visible) {
     transform: translateY(-3px);
@@ -379,7 +375,6 @@
 @media (max-width: 63.999rem) {
     .gallery-index .catalog-selector li {
         transform: perspective(42rem) rotateY(12deg) scale(0.94);
-        transition: transform 0.52s var(--ease);
     }
     .gallery-index .catalog-selector li[data-active='true'] {
         transform: none;
@@ -443,6 +438,7 @@
     --destructive: var(--brand-amber);
 }
 .public-site
+    main
     .quote-sheet
     :is(input:not([type='hidden'], [type='checkbox']), textarea, select) {
     color: var(--ink);
@@ -452,6 +448,7 @@
     padding-inline: 0.75rem;
 }
 .public-site
+    main
     .quote-sheet
     :is(input, textarea, select):is(:focus-visible, [aria-invalid='true']) {
     border-color: var(--brand-amber);
@@ -459,15 +456,14 @@
 .quote-sheet fieldset label {
     border-radius: 0.8rem;
 }
-.quote-progress li:is([aria-current], [data-complete='true']) {
+main .quote-progress li:is([aria-current], [data-complete='true']) {
     color: var(--brand-amber);
 }
-.public-site .quote-actions button[type='submit'] svg {
+.public-site main .quote-actions button[type='submit'] svg {
     color: inherit;
 }
 @media (prefers-reduced-motion: no-preference) {
-    .public-site main:not(:has(.home-page)) h1,
-    .public-site .site-crumbs {
+    .public-site main:not(:has(.home-page)) h1 {
         animation: product-rise 0.72s var(--ease) both;
     }
     .public-site main:not(:has(.home-page)) h1 + p {
@@ -512,12 +508,9 @@
     @supports (animation-timeline: view()) {
         :is(
             .company-story,
-            .facility-grounds figure,
-            .journal-grid li,
             .product-technical-grid section,
             #industry-index article,
-            .catalogue-downloads li,
-            .story > figure
+            .catalogue-downloads li
         ) {
             animation: product-rise linear both;
             animation-timeline: view();

@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { articleImage } from '@/data/articles';
-import { PATHS } from '@/i18n/config';
+
 import { articlePath } from '@/i18n/paths';
 import { useLang, type PageEntry } from '@/i18n/use-lang';
 import { cn } from '@/lib/utils';
@@ -20,10 +20,6 @@ export function ArticlesPage() {
                 art="journal"
                 title={d.articles.title}
                 sub={d.articles.sub}
-                crumbs={[
-                    { label: d.nav.home, to: PATHS.home[lang] },
-                    { label: d.nav.articles },
-                ]}
             />
             <div className="container-page site-section">
                 {lead ? (

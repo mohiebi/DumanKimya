@@ -6,7 +6,6 @@ import { productPath, type Product } from '@/data/products';
 import { PATHS, type Lang } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
 import { previewProduct } from '@/routes/cms/pages';
-import { Breadcrumbs } from './Breadcrumbs';
 import { LocalLink } from './LocalLink';
 import { QuoteForm } from './QuoteForm';
 
@@ -64,17 +63,7 @@ export function ProductPage({
                     </div>
                     <div className="material-intro container-page">
                         <div className="min-w-0">
-                            <Breadcrumbs
-                                items={[
-                                    { label: d.nav.home, to: PATHS.home[lang] },
-                                    {
-                                        label: d.nav.products,
-                                        to: PATHS.products[lang],
-                                    },
-                                    { label: product.name[lang] },
-                                ]}
-                            />
-                            <h1 className="mt-8 site-heading wrap-anywhere">
+                            <h1 className="site-heading wrap-anywhere">
                                 {product.name[lang]}
                             </h1>
                             <p className="mt-5 text-lg">

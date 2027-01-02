@@ -7,7 +7,6 @@ import { productPath, type Product } from '@/data/products';
 import { PATHS, type Lang } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
 import { previewProduct } from '@/routes/cms/pages';
-import { Breadcrumbs } from './Breadcrumbs';
 import { LocalLink } from './LocalLink';
 import { ProductVisual } from './ProductVisual';
 import { QuoteBand } from './QuoteBand';
@@ -29,15 +28,7 @@ export function ProductsPage({ lang }: { lang: Lang }) {
             >
                 <div className="gallery-grid container-page">
                     <div className="gallery-index">
-                        <Breadcrumbs
-                            items={[
-                                { label: d.nav.home, to: PATHS.home[lang] },
-                                { label: d.nav.products },
-                            ]}
-                        />
-                        <h1 className="mt-8 site-heading">
-                            {d.products.title}
-                        </h1>
+                        <h1 className="site-heading">{d.products.title}</h1>
                         <p className="mt-3 max-w-md text-hero-muted">
                             {d.products.sub}
                         </p>
