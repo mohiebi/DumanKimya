@@ -27,51 +27,7 @@
     content: '';
 }
 
-.public-site:has(.home-page) .site-header {
-    position: sticky;
-    top: 1rem;
-    margin: 1rem auto -5rem;
-    height: 4rem;
-    width: min(94%, 83rem);
-    background: transparent;
-}
-.public-site:has(.home-page) .site-header::after {
-    display: none;
-}
-.public-site:has(.home-page) .site-header > div,
-.hero-glass {
-    background:
-        linear-gradient(175deg, #ffffff17, transparent 50%),
-        color-mix(in srgb, var(--hero-bg) 76%, transparent);
-    backdrop-filter: blur(26px) saturate(1.7);
-    border: 1px solid #ffffff38;
-    box-shadow:
-        inset 0 1px #ffffff24,
-        0 10px 36px #0003;
-    border-radius: 2.1rem;
-}
-.public-site:has(.home-page) .site-header > div {
-    min-height: 4rem;
-    padding-inline: 1.4rem;
-    max-height: calc(100dvh - 2rem);
-    overflow: auto;
-}
-.home-page [id] {
-    scroll-margin-top: 7rem;
-}
-@media (min-width: 64rem) and (max-width: 75rem) {
-    .public-site:has(.home-page) .site-header ul {
-        column-gap: 0.8rem;
-    }
-    .public-site:has(.home-page) .menu-link {
-        font-size: 0.8rem;
-    }
-    .public-site:has(.home-page) .site-header img {
-        width: 8rem;
-    }
-}
 .home-hero {
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
     isolation: isolate;
     position: relative;
     overflow: clip;
@@ -94,7 +50,6 @@
     opacity: 1;
 }
 .hero-scene img,
-.hero-deck img,
 .home-chapters img {
     height: 100%;
     width: 100%;
@@ -169,94 +124,6 @@
     justify-items: center;
     gap: 1.7rem;
 }
-.hero-deck {
-    width: 96%;
-    max-width: 37rem;
-    aspect-ratio: 2.35;
-    display: grid;
-    place-items: center;
-    touch-action: pan-y pinch-zoom;
-}
-.hero-deck button {
-    grid-area: 1/1;
-    position: relative;
-    width: 31%;
-    aspect-ratio: 0.73;
-    border-radius: clamp(0.6rem, 1.2vw, 1.2rem);
-    overflow: hidden;
-    box-shadow: 0 12px 28px #0006;
-    cursor: pointer;
-    background: var(--brand-charcoal);
-    transition:
-        transform 0.72s var(--ease),
-        filter 0.42s;
-    transform: perspective(55rem) translateX(var(--shift)) rotateY(var(--turn))
-        scale(var(--size));
-    filter: brightness(0.72);
-}
-.hero-deck [data-offset='0'] {
-    --shift: 0%;
-    --turn: 0deg;
-    --size: 1;
-    z-index: 3;
-    outline: 2px solid var(--brand-amber);
-    filter: none;
-}
-.hero-deck [data-offset='-1'],
-.hero-deck [data-offset='1'] {
-    --size: 0.92;
-    z-index: 2;
-}
-.hero-deck [data-offset='-2'],
-.hero-deck [data-offset='2'] {
-    --size: 0.82;
-    z-index: 1;
-}
-.hero-deck [data-offset='-1'] {
-    --shift: -72%;
-    --turn: 32deg;
-}
-.hero-deck [data-offset='1'] {
-    --shift: 72%;
-    --turn: -32deg;
-}
-.hero-deck [data-offset='-2'] {
-    --shift: -129%;
-    --turn: 36deg;
-}
-.hero-deck [data-offset='2'] {
-    --shift: 129%;
-    --turn: -36deg;
-}
-.hero-deck button:is(:hover, :focus-visible) {
-    filter: brightness(1.08);
-}
-.hero-deck button:focus-visible {
-    outline: 3px solid white;
-    outline-offset: 3px;
-}
-.hero-deck img,
-.home-chapters img {
-    position: absolute;
-    inset: 0;
-    transition: transform 0.5s var(--ease, ease-out);
-}
-.hero-deck button:hover img,
-.home-chapters a:is(:hover, :focus-visible) img {
-    transform: scale(1.04);
-}
-.hero-deck span {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(145deg, #000a, transparent 50%);
-    text-align: left;
-    padding: 6%;
-    font-size: clamp(1rem, 2vw, 2rem);
-    font-weight: 900;
-}
-.hero-deck [aria-pressed='true'] span {
-    color: var(--brand-amber);
-}
 .hero-controls button {
     width: 2.75rem;
     height: 2.75rem;
@@ -305,6 +172,12 @@
 }
 .home-chapters img {
     z-index: -2;
+    position: absolute;
+    inset: 0;
+    transition: transform 0.5s var(--ease);
+}
+.home-chapters a:is(:hover, :focus-visible) img {
+    transform: scale(1.04);
 }
 .home-chapters a::before {
     content: '';
@@ -343,10 +216,6 @@
         gap: 0.5rem;
         min-height: 2.8rem;
     }
-    .public-site:has(.home-page) .site-header > div {
-        padding-inline: 1rem;
-        background-color: color-mix(in srgb, var(--hero-bg) 92%, transparent);
-    }
 }
 @media (max-width: 47.999rem) {
     .home-facility-reveal {
@@ -370,10 +239,6 @@
     }
 }
 @media (max-width: 22.5rem) {
-    .public-site:has(.home-page) .site-header > div {
-        padding-inline: 0.75rem;
-        column-gap: 0.25rem;
-    }
     .hero-action {
         padding-inline: 0.55rem;
         gap: 0.25rem;
@@ -1056,16 +921,6 @@
     background: var(--studio);
 }
 
-.public-site
-    #main:not(:has(.home-finale, .catalogue-reader, .contact-desk))::after {
-    content: '';
-    display: block;
-    height: clamp(5rem, 12vw, 11rem);
-    background:
-        linear-gradient(var(--brand-white), transparent 90%),
-        linear-gradient(transparent 25%, var(--studio)),
-        url('../js/assets/products/liquid-caustic-soda.webp') center 55% / cover;
-}
 .catalogue-reader::after {
     content: '';
     display: block;

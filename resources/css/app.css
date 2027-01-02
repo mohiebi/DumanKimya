@@ -6,6 +6,7 @@
 @import './catalogue.css';
 @import './logo-reveal.css';
 @import './home.css';
+@import './cinematic.css';
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';

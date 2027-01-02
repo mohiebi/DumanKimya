@@ -23,9 +23,7 @@ export function EditorialHero({
                 fetchPriority="high"
             />
             <div className="container-page flex min-h-[clamp(29rem,72svh,51rem)] flex-col pt-5 pb-[clamp(3rem,8vw,7rem)]">
-                <div className="w-fit border border-brand-white/20 bg-hero-bg/90 px-3 py-2 [&_nav]:text-hero-muted [&_nav_a:hover]:text-brand-amber">
-                    <Breadcrumbs items={breadcrumbs} />
-                </div>
+                <Breadcrumbs items={breadcrumbs} />
                 <div className="my-auto pt-12 text-center">
                     <span
                         className="mx-auto mb-5 block h-1 w-12 bg-brand-orange"

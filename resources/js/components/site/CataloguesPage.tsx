@@ -40,7 +40,7 @@ export function CatalogueDownloads({ entries }: { entries: PageEntry[] }) {
     }
 
     return (
-        <ul className="grid gap-5 md:grid-cols-2">
+        <ul className="catalogue-downloads grid gap-5 md:grid-cols-2">
             {entries.map((entry) => {
                 const { title, summary, pdf } = entry[lang];
 

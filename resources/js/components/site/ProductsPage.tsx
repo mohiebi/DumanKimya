@@ -1,6 +1,8 @@
 import { MaterialThumbnail } from './MaterialThumbnail';
 import { ArrowRight, ArrowUpRight, BookOpen } from 'lucide-react';
 import { useState } from 'react';
+import { materialImage } from '@/data/product-artwork';
+import { CoverFlow } from './CoverFlow';
 import { productPath, type Product } from '@/data/products';
 import { PATHS, type Lang } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
@@ -147,6 +149,32 @@ export function ProductsPage({ lang }: { lang: Lang }) {
                             <ProductVisual
                                 products={catalog}
                                 selected={selected}
+                                picker={
+                                    catalog.length > 1 && (
+                                        <div className="product-picker hidden lg:block">
+                                            <CoverFlow
+                                                active={catalog.indexOf(
+                                                    selected,
+                                                )}
+                                                items={catalog.map(
+                                                    (product) => ({
+                                                        label: product.name[
+                                                            lang
+                                                        ],
+                                                        image: materialImage(
+                                                            product.id,
+                                                        ),
+                                                    }),
+                                                )}
+                                                onSelect={(index) =>
+                                                    setSelectedId(
+                                                        catalog[index].id,
+                                                    )
+                                                }
+                                            />
+                                        </div>
+                                    )
+                                }
                             >
                                 <div
                                     key={`summary-${selected.id}`}

@@ -11,7 +11,7 @@ export function Breadcrumbs({
     return (
         <nav
             aria-label={d.breadcrumb}
-            className="text-sm text-muted-foreground"
+            className="site-crumbs text-sm text-muted-foreground"
         >
             <ol className="flex flex-wrap items-center gap-1">
                 {items.map((it, i) => (

@@ -6,7 +6,7 @@ import {
     Pause,
     Play,
 } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import factoryExterior from '@/assets/facility/factory-exterior.webp';
 import warehousePortrait from '@/assets/facility/warehouse-portrait.webp';
 import hall from '@/assets/facility/hall-sunlight.webp';
@@ -16,6 +16,7 @@ import liquid from '@/assets/home-liquid.webp';
 import { heroPhoto } from '@/data/facility';
 import { PATHS } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
+import { CoverFlow } from './CoverFlow';
 import { LocalLink } from './LocalLink';
 
 export function Hero() {
@@ -23,7 +24,6 @@ export function Hero() {
     const h = d.home;
     const [active, setActive] = useState(0);
     const [paused, setPaused] = useState(Boolean(preview));
-    const start = useRef<number | null>(null);
     const tr = lang === 'tr';
     const slides = [
         {
@@ -152,59 +152,25 @@ export function Hero() {
                     </div>
                 </div>
                 <div className="hero-picker">
-                    <div
-                        className="hero-deck"
-                        onTouchStart={(event) => {
-                            start.current = event.touches[0].clientX;
-                        }}
-                        onTouchEnd={(event) => {
-                            if (start.current === null) return;
-                            const delta =
-                                event.changedTouches[0].clientX - start.current;
-                            if (Math.abs(delta) > 40)
-                                select(active - Math.sign(delta));
-                            start.current = null;
-                        }}
-                    >
-                        {slides.map(({ image, label }, index) => {
-                            const offset =
-                                ((index - active + count + 2) % count) - 2;
-                            return (
-                                <button
-                                    type="button"
-                                    key={index}
-                                    data-offset={offset}
-                                    aria-label={label}
-                                    aria-pressed={active === index}
-                                    onFocus={(event) => {
-                                        if (
-                                            event.currentTarget.matches(
-                                                ':focus-visible',
-                                            )
-                                        )
-                                            setPaused(true);
-                                    }}
-                                    onClick={() => select(index)}
-                                >
-                                    <img src={image} alt="" draggable={false} />
-                                    <span aria-hidden="true">0{index + 1}</span>
-                                    {index === active && (
-                                        <i
-                                            aria-hidden="true"
-                                            style={{
-                                                animationPlayState: paused
-                                                    ? 'paused'
-                                                    : 'running',
-                                            }}
-                                            onAnimationEnd={() =>
-                                                setActive((index + 1) % count)
-                                            }
-                                        />
-                                    )}
-                                </button>
-                            );
-                        })}
-                    </div>
+                    <CoverFlow
+                        items={slides}
+                        active={active}
+                        onSelect={select}
+                        onKeyboardFocus={() => setPaused(true)}
+                        progress={
+                            <i
+                                aria-hidden="true"
+                                style={{
+                                    animationPlayState: paused
+                                        ? 'paused'
+                                        : 'running',
+                                }}
+                                onAnimationEnd={() =>
+                                    setActive((active + 1) % count)
+                                }
+                            />
+                        }
+                    />
                     <div className="hero-controls hero-glass">
                         <button
                             type="button"

@@ -750,25 +750,23 @@ export function PrivacyPage({ lang }: { lang: Lang }) {
 
     return (
         <>
-            <section className="container-page grid items-start gap-10 site-section lg:grid-cols-[1fr_1.7fr]">
-                <header className="lg:sticky lg:top-10">
-                    <Breadcrumbs
-                        items={[home(lang), { label: d.nav.privacy }]}
-                    />
-                    <h1 className="my-8 text-4xl font-normal tracking-tight md:text-5xl">
-                        {d.privacy.title}
-                    </h1>
-                    <nav
-                        className="flex flex-wrap gap-6 text-sm font-bold text-brand-rust underline"
-                        aria-label={d.privacy.title}
-                    >
-                        <a href="#policy">{d.nav.privacy}</a>
-                        <a href="#privacy-contact">{d.nav.contact}</a>
-                    </nav>
-                </header>
+            <PageHeader
+                title={d.privacy.title}
+                art="journal"
+                crumbs={[home(lang), { label: d.nav.privacy }]}
+            >
+                <nav
+                    className="mt-7 flex flex-wrap gap-3 text-sm font-bold"
+                    aria-label={d.privacy.title}
+                >
+                    <a href="#policy">{d.nav.privacy}</a>
+                    <a href="#privacy-contact">{d.nav.contact}</a>
+                </nav>
+            </PageHeader>
+            <section className="container-page site-section">
                 <div
                     id="policy"
-                    className="grid max-w-[65ch] gap-5 border-l-2 border-brand-orange pl-5 text-lg leading-relaxed sm:pl-8"
+                    className="mx-auto grid max-w-[65ch] gap-5 border-l-2 border-brand-orange pl-5 text-lg leading-relaxed sm:pl-8"
                 >
                     {d.privacy.body
                         .filter((paragraph) => paragraph !== placeholder)
