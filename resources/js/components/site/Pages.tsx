@@ -92,10 +92,10 @@ function Operations({
 export function HomePage({ lang }: { lang: Lang }) {
     const { d } = useLang();
     const chapters = [
-        { id: 'company', label: d.nav.about },
-        { id: 'products', label: d.nav.products },
-        { id: 'operations', label: d.nav.industries },
-        { id: 'contact', label: d.nav.contact },
+        { id: 'company', label: d.nav.about, image: officeWide },
+        { id: 'products', label: d.nav.products, image: liquidPhoto },
+        { id: 'operations', label: d.nav.industries, image: ibcStacks },
+        { id: 'contact', label: d.nav.contact, image: productionWide },
     ];
 
     return (
@@ -110,12 +110,13 @@ export function HomePage({ lang }: { lang: Lang }) {
                 className="home-chapters bg-hero-bg site-dark"
             >
                 <ul className="container-page grid grid-cols-2 sm:grid-cols-4">
-                    {chapters.map(({ id, label }, index) => (
-                        <li key={id} className="border-t border-brand-white/20">
+                    {chapters.map(({ id, label, image }, index) => (
+                        <li key={id}>
                             <a
                                 href={`#${id}`}
                                 className="flex min-h-14 items-center justify-between gap-2 px-2 text-sm font-bold text-hero-muted hover:text-brand-amber sm:px-5"
                             >
+                                <img src={image} alt="" loading="lazy" />
                                 <span
                                     className="text-xs text-brand-amber"
                                     aria-hidden="true"
@@ -183,7 +184,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                         ))}
                     </dl>
                 </div>
-                <FacilityTour fullWidth />
+                <FacilityTour id="tour" fullWidth />
             </section>
             <div className="morph-story home-scenes">
                 <ScrollMorph fallback={liquidPhoto} />
