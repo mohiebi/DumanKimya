@@ -181,12 +181,22 @@ function mountGlass(canvas: HTMLCanvasElement) {
             canvas.dataset.ready = 'true';
         });
     };
-    const observer = new ResizeObserver(queue);
+    const resize = new ResizeObserver(queue);
+    const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+            resize.observe(reader);
+            window.addEventListener('scroll', queue, { passive: true });
+            queue();
+        } else {
+            resize.disconnect();
+            window.removeEventListener('scroll', queue);
+        }
+    });
     observer.observe(reader);
-    window.addEventListener('scroll', queue, { passive: true });
     return () => {
         delete canvas.dataset.ready;
         cancelAnimationFrame(frame);
+        resize.disconnect();
         observer.disconnect();
         window.removeEventListener('scroll', queue);
         images.forEach((image) => {
@@ -210,10 +220,19 @@ export function ScrollMorph({ fallback }: { fallback: string }) {
             canvas.hidden = motion.matches;
             dispose = motion.matches ? undefined : mountGlass(canvas);
         };
-        sync();
-        motion.addEventListener('change', sync);
-        canvas.addEventListener('webglcontextrestored', sync);
+        const preload = new IntersectionObserver(
+            ([entry]) => {
+                if (!entry.isIntersecting) return;
+                preload.disconnect();
+                sync();
+                motion.addEventListener('change', sync);
+                canvas.addEventListener('webglcontextrestored', sync);
+            },
+            { rootMargin: '480px 0px' },
+        );
+        preload.observe(canvas);
         return () => {
+            preload.disconnect();
             dispose?.();
             motion.removeEventListener('change', sync);
             canvas.removeEventListener('webglcontextrestored', sync);

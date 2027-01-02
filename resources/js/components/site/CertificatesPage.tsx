@@ -33,15 +33,7 @@ export function CertificatesPage({ lang }: { lang: Lang }) {
         certificates.find((item) => item.id === selectedId) ?? certificates[0];
     return (
         <>
-            <PageHeader
-                art="quality"
-                title={labels.title}
-                sub={labels.sub}
-                crumbs={[
-                    { label: d.nav.home, to: PATHS.home[lang] },
-                    { label: d.nav.certificates },
-                ]}
-            />
+            <PageHeader art="quality" title={labels.title} sub={labels.sub} />
             <section
                 id="certificate-documents"
                 aria-labelledby="certificate-documents-title"

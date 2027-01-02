@@ -680,15 +680,6 @@ button.certificate-matte:focus-visible .certificate-expand {
     view-transition-name: site-navigation;
 }
 
-.site-header::after {
-    position: absolute;
-    inset: 100% 0 auto;
-    height: 3.5rem;
-    pointer-events: none;
-    background: linear-gradient(var(--brand-charcoal), transparent);
-    content: '';
-}
-
 .menu-link {
     position: relative;
 }
@@ -786,12 +777,6 @@ button.certificate-matte:focus-visible .certificate-expand {
 }
 .gallery-index {
     min-width: 0;
-}
-.gallery-index nav {
-    color: var(--hero-muted);
-}
-.gallery-index nav a:hover {
-    color: var(--brand-amber);
 }
 .gallery-index .catalog-selector li[data-active='true'] {
     --selector-background: var(--brand-charcoal);
@@ -1063,11 +1048,11 @@ button.certificate-matte:focus-visible .certificate-expand {
         letter-spacing: 0.06em;
         margin: 0 0 0 1rem;
     }
-    .story header > div {
+    .story-intro > .container-page > div {
         max-width: none;
         display: grid;
-        grid-template-columns: 1.45fr 1fr;
-        gap: 4rem;
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+        gap: clamp(2rem, 5vw, 5rem);
         align-items: end;
     }
     .story header p {
@@ -1273,12 +1258,6 @@ button.certificate-matte:focus-visible .certificate-expand {
 .material-identity .product-formula {
     font-size: clamp(2rem, 14cqi, 9rem);
 }
-.material-cover nav {
-    color: var(--hero-muted);
-}
-.material-cover nav a:hover {
-    color: var(--brand-amber);
-}
 :is(.material-cover, .material-gallery) h1,
 .product-content .product-section-title {
     font-weight: 550;
@@ -1327,7 +1306,7 @@ button.certificate-matte:focus-visible .certificate-expand {
         padding-block: 2rem 0;
     }
     .catalog-spotlight {
-        margin-inline: calc((100% - 100vw)/2);
+        margin-inline: calc(-1 * clamp(2rem, 3.9vw, 3.5rem));
     }
     .material-gallery .product-visual-media::after {
         background: linear-gradient(
@@ -1336,6 +1315,11 @@ button.certificate-matte:focus-visible .certificate-expand {
             rgba(0, 0, 0, 0.7) 58%,
             transparent
         );
+    }
+}
+@media (max-width: 47.999rem) {
+    .catalog-spotlight {
+        margin-inline: -1.25rem;
     }
 }
 @keyframes material-focus {
@@ -1390,7 +1374,7 @@ button.certificate-matte:focus-visible .certificate-expand {
 .company-intro > .container-page {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
     min-height: var(--page-banner-height);
 }
 .company-panorama,
@@ -1416,7 +1400,7 @@ button.certificate-matte:focus-visible .certificate-expand {
         linear-gradient(0deg, rgba(0, 0, 0, 0.65), transparent 60%);
 }
 .company-lead {
-    padding-block: 6rem;
+    padding-block: clamp(3rem, 5vw, 5rem);
     width: min(58%, 45rem);
 }
 .company-lead h1 {

@@ -1,5 +1,5 @@
 import { Download, FileText } from 'lucide-react';
-import { PATHS } from '@/i18n/config';
+
 import { useLang, type PageEntry } from '@/i18n/use-lang';
 import { preview as previewMedia } from '@/routes/cms/pages/media';
 import { catalogueDownload as downloadEn } from '@/routes/site/en';
@@ -7,7 +7,7 @@ import { catalogueDownload as downloadTr } from '@/routes/site/tr';
 import { PageHeader } from './PageHeader';
 
 export function CataloguesPreview() {
-    const { d, lang, pages } = useLang();
+    const { d, pages } = useLang();
 
     return (
         <>
@@ -15,10 +15,6 @@ export function CataloguesPreview() {
                 art="samples"
                 title={d.catalogues.title}
                 sub={d.catalogues.sub}
-                crumbs={[
-                    { label: d.nav.home, to: PATHS.home[lang] },
-                    { label: d.nav.catalogues },
-                ]}
             />
             <section className="container-page site-section">
                 <CatalogueDownloads entries={pages.catalogues?.items ?? []} />
@@ -40,7 +36,7 @@ export function CatalogueDownloads({ entries }: { entries: PageEntry[] }) {
     }
 
     return (
-        <ul className="grid gap-5 md:grid-cols-2">
+        <ul className="catalogue-downloads grid gap-5 md:grid-cols-2">
             {entries.map((entry) => {
                 const { title, summary, pdf } = entry[lang];
 

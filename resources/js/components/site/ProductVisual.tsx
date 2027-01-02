@@ -5,10 +5,12 @@ import type { Product } from '@/data/products';
 export function ProductVisual({
     products,
     selected,
+    picker,
     children,
 }: {
     products: Product[];
     selected: Product;
+    picker?: ReactNode;
     children?: ReactNode;
 }) {
     return (
@@ -34,6 +36,7 @@ export function ProductVisual({
                 })}
             </div>
             <div className="product-visual-caption">
+                {picker}
                 {selected.formula && (
                     <p
                         key={`formula-${selected.id}`}

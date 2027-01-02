@@ -1,11 +1,12 @@
 import { MaterialThumbnail } from './MaterialThumbnail';
 import { ArrowRight, ArrowUpRight, BookOpen } from 'lucide-react';
 import { useState } from 'react';
+import { materialImage } from '@/data/product-artwork';
+import { CoverFlow } from './CoverFlow';
 import { productPath, type Product } from '@/data/products';
 import { PATHS, type Lang } from '@/i18n/config';
 import { useLang } from '@/i18n/use-lang';
 import { previewProduct } from '@/routes/cms/pages';
-import { Breadcrumbs } from './Breadcrumbs';
 import { LocalLink } from './LocalLink';
 import { ProductVisual } from './ProductVisual';
 import { QuoteBand } from './QuoteBand';
@@ -27,15 +28,7 @@ export function ProductsPage({ lang }: { lang: Lang }) {
             >
                 <div className="gallery-grid container-page">
                     <div className="gallery-index">
-                        <Breadcrumbs
-                            items={[
-                                { label: d.nav.home, to: PATHS.home[lang] },
-                                { label: d.nav.products },
-                            ]}
-                        />
-                        <h1 className="mt-8 site-heading">
-                            {d.products.title}
-                        </h1>
+                        <h1 className="site-heading">{d.products.title}</h1>
                         <p className="mt-3 max-w-md text-hero-muted">
                             {d.products.sub}
                         </p>
@@ -147,6 +140,32 @@ export function ProductsPage({ lang }: { lang: Lang }) {
                             <ProductVisual
                                 products={catalog}
                                 selected={selected}
+                                picker={
+                                    catalog.length > 1 && (
+                                        <div className="product-picker hidden lg:block">
+                                            <CoverFlow
+                                                active={catalog.indexOf(
+                                                    selected,
+                                                )}
+                                                items={catalog.map(
+                                                    (product) => ({
+                                                        label: product.name[
+                                                            lang
+                                                        ],
+                                                        image: materialImage(
+                                                            product.id,
+                                                        ),
+                                                    }),
+                                                )}
+                                                onSelect={(index) =>
+                                                    setSelectedId(
+                                                        catalog[index].id,
+                                                    )
+                                                }
+                                            />
+                                        </div>
+                                    )
+                                }
                             >
                                 <div
                                     key={`summary-${selected.id}`}

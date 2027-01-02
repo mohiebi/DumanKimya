@@ -22,7 +22,6 @@ import { PATHS, type Lang } from '@/i18n/config';
 import { DICT } from '@/i18n/dict';
 import { useLang } from '@/i18n/use-lang';
 import { SectionHeading } from './SectionHeading';
-import { Breadcrumbs } from './Breadcrumbs';
 import { CertificateCarousel } from './CertificatesPage';
 import { EditorialHero } from './EditorialHero';
 import { FacilityTour } from './FacilityTour';
@@ -32,11 +31,6 @@ import { LogoReveal } from './LogoReveal';
 import { ProductList } from './ProductList';
 import { QuoteBand } from './QuoteBand';
 import { QuoteForm } from './QuoteForm';
-
-const home = (lang: Lang) => ({
-    label: DICT[lang].nav.home,
-    to: PATHS.home[lang],
-});
 
 function Operations({
     id,
@@ -92,10 +86,10 @@ function Operations({
 export function HomePage({ lang }: { lang: Lang }) {
     const { d } = useLang();
     const chapters = [
-        { id: 'company', label: d.nav.about },
-        { id: 'products', label: d.nav.products },
-        { id: 'operations', label: d.nav.industries },
-        { id: 'contact', label: d.nav.contact },
+        { id: 'company', label: d.nav.about, image: officeWide },
+        { id: 'products', label: d.nav.products, image: liquidPhoto },
+        { id: 'operations', label: d.nav.industries, image: ibcStacks },
+        { id: 'contact', label: d.nav.contact, image: productionWide },
     ];
 
     return (
@@ -110,12 +104,13 @@ export function HomePage({ lang }: { lang: Lang }) {
                 className="home-chapters bg-hero-bg site-dark"
             >
                 <ul className="container-page grid grid-cols-2 sm:grid-cols-4">
-                    {chapters.map(({ id, label }, index) => (
-                        <li key={id} className="border-t border-brand-white/20">
+                    {chapters.map(({ id, label, image }, index) => (
+                        <li key={id}>
                             <a
                                 href={`#${id}`}
                                 className="flex min-h-14 items-center justify-between gap-2 px-2 text-sm font-bold text-hero-muted hover:text-brand-amber sm:px-5"
                             >
+                                <img src={image} alt="" loading="lazy" />
                                 <span
                                     className="text-xs text-brand-amber"
                                     aria-hidden="true"
@@ -183,7 +178,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                         ))}
                     </dl>
                 </div>
-                <FacilityTour fullWidth />
+                <FacilityTour id="tour" fullWidth />
             </section>
             <div className="morph-story home-scenes">
                 <ScrollMorph fallback={liquidPhoto} />
@@ -256,7 +251,6 @@ export function IndustriesPage({ lang }: { lang: Lang }) {
                         : d.industries.title
                 }
                 summary={d.industries.sub}
-                breadcrumbs={[home(lang), { label: d.nav.industries }]}
             >
                 <a
                     href={
@@ -390,7 +384,6 @@ export function AboutPage({ lang }: { lang: Lang }) {
         <>
             <header className="company-intro site-dark">
                 <div className="container-page pt-10">
-                    <Breadcrumbs items={[home(lang), { label: d.nav.about }]} />
                     <div className="company-lead">
                         <h1 className="site-heading wrap-anywhere">
                             {d.about.title}
@@ -537,7 +530,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
 
 const siteGrounds = [1, 3, 4, 6];
 
-export function FacilityPage({ lang }: { lang: Lang }) {
+export function FacilityPage() {
     const { d } = useLang();
 
     return (
@@ -546,7 +539,6 @@ export function FacilityPage({ lang }: { lang: Lang }) {
                 art="facility"
                 title={d.facility.title}
                 sub={d.facility.sub}
-                crumbs={[home(lang), { label: d.nav.facility }]}
             />
             <div className="home-company facility-showcase site-dark">
                 <FacilityTour id="facility-tour" fullWidth />
@@ -634,12 +626,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
 
     return (
         <>
-            <PageHeader
-                art="sales"
-                title={d.contact.title}
-                sub={d.contact.sub}
-                crumbs={[home(lang), { label: d.nav.contact }]}
-            >
+            <PageHeader art="sales" title={d.contact.title} sub={d.contact.sub}>
                 <a
                     href="#contact-quote"
                     className="catalogue-primary mt-6 lg:hidden"
@@ -749,25 +736,19 @@ export function PrivacyPage({ lang }: { lang: Lang }) {
 
     return (
         <>
-            <section className="container-page grid items-start gap-10 site-section lg:grid-cols-[1fr_1.7fr]">
-                <header className="lg:sticky lg:top-10">
-                    <Breadcrumbs
-                        items={[home(lang), { label: d.nav.privacy }]}
-                    />
-                    <h1 className="my-8 text-4xl font-normal tracking-tight md:text-5xl">
-                        {d.privacy.title}
-                    </h1>
-                    <nav
-                        className="flex flex-wrap gap-6 text-sm font-bold text-brand-rust underline"
-                        aria-label={d.privacy.title}
-                    >
-                        <a href="#policy">{d.nav.privacy}</a>
-                        <a href="#privacy-contact">{d.nav.contact}</a>
-                    </nav>
-                </header>
+            <PageHeader title={d.privacy.title} art="journal">
+                <nav
+                    className="mt-7 flex flex-wrap gap-3 text-sm font-bold"
+                    aria-label={d.privacy.title}
+                >
+                    <a href="#policy">{d.nav.privacy}</a>
+                    <a href="#privacy-contact">{d.nav.contact}</a>
+                </nav>
+            </PageHeader>
+            <section className="container-page site-section">
                 <div
                     id="policy"
-                    className="grid max-w-[65ch] gap-5 border-l-2 border-brand-orange pl-5 text-lg leading-relaxed sm:pl-8"
+                    className="mx-auto grid max-w-[65ch] gap-5 border-l-2 border-brand-orange pl-5 text-lg leading-relaxed sm:pl-8"
                 >
                     {d.privacy.body
                         .filter((paragraph) => paragraph !== placeholder)
